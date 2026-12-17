@@ -1,8 +1,42 @@
 # Employee attrition: who leaves, and why
 
+[![Course](https://img.shields.io/badge/course-Data%20Mining-1f6feb?style=flat-square)](#what-the-project-asks)
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)](#running-it)
+[![pandas](https://img.shields.io/badge/pandas-2.x-150458?style=flat-square&logo=pandas&logoColor=white)](#running-it)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](#running-it)
+[![Live site](https://img.shields.io/badge/live%20site-yhmdy4115--ops.github.io-2ea043?style=flat-square)](https://yhmdy4115-ops.github.io/data-mining-hr-attrition/)
+
+**▶ Five-minute walkthrough:** [watch the video](https://drive.google.com/drive/folders/145YBCBlD1pK2S5wXuN_xOcV5xd5KpAUt)
+
 Course project for Data Mining. The question is which employees are likely to leave, and what in their record says so before the notice arrives. We took one company's HR records through the five KDD stages: integration, cleaning, transformation, the models, and the reading of the results. The notebook runs the whole thing on the real files, and it ends with the factors that separate the leavers from the people who stayed.
 
 The repository root holds the work itself: the notebook, the deck, the three data files, and the Streamlit app. The published site lives in `docs/`, which GitHub Pages serves as https://yhmdy4115-ops.github.io/data-mining-hr-attrition/.
+
+## What the project asks
+
+The course asks one question end to end: from a company's raw HR records, which employees are likely to leave, and what in their record says so before the notice arrives. The answer has to come out of the five KDD stages, in order, with the data work shown rather than assumed: integration, cleaning, transformation, the models, and the reading of the results.
+
+The deliverable is the whole chain, not only a model: the notebook that runs it on the real files, the figures it produces, the deck for the discussion, and a site that lets a reader walk the same material without opening Python. Of the 1,470 employees in the master file, 237 left, 16.1%. After cleaning, 1,271 employees are modelled with 37 features, and there the leaver class is 18.6%.
+
+## Contents
+
+- [What the project asks](#what-the-project-asks)
+- [The data](#the-data)
+- [The pipeline, stage by stage](#the-pipeline-stage-by-stage)
+  - [Exploring the data, and what it showed](#exploring-the-data-and-what-it-showed)
+  - [The three classifiers](#the-three-classifiers-on-the-same-25-test-set)
+  - [The decision tree, and its confusion matrix](#the-decision-tree-and-its-confusion-matrix)
+  - [What the tree splits on](#what-the-tree-splits-on)
+  - [Attrition by factor, and the chi-square test](#attrition-by-factor-and-the-chi-square-test)
+  - [K-means: groups of employees](#k-means-groups-of-employees)
+  - [Association rules](#association-rules)
+  - [Regression and PCA](#regression-and-pca)
+  - [Scoring one employee](#scoring-one-employee)
+- [What the analysis concludes](#what-the-analysis-concludes)
+- [The team](#the-team)
+- [What is in the repository](#what-is-in-the-repository)
+- [The site and the dashboard](#the-site-and-the-dashboard)
+- [Running it](#running-it)
 
 ## The data
 
@@ -69,6 +103,10 @@ The tree is capped at depth 4 and given `class_weight='balanced'`, so the small 
 | actually stayed (259) | 216 | 43 |
 | actually left (59) | 8 | 51 |
 
+![Decision tree confusion matrix](docs/assets/cm-tree.png)
+
+The tree's confusion matrix on the 25% test set: 51 of the 59 leavers caught, 43 people flagged who stayed.
+
 Accuracy 0.840, precision 0.543, recall 0.864, F1 0.667. It finds 51 of the 59 leavers, 11 more than KNN, and the price is 43 false alarms out of the 259 who stayed. For this problem that trade is the right way round: a missed leaver costs a replacement, a false alarm costs one conversation.
 
 ### What the tree splits on
@@ -86,6 +124,10 @@ Accuracy 0.840, precision 0.543, recall 0.864, F1 0.667. It finds 51 of the 59 l
 | ManagerRating | 0.030 |
 | RelationshipSatisfaction | 0.021 |
 
+![The fitted decision tree](docs/assets/tree.png)
+
+The fitted tree, depth 4: years since the last promotion first, then the training gap we built.
+
 One feature carries almost half the weight. The first question the tree asks is years since the last promotion, and the second branch on that path is the training gap we built, which is the one place where our own feature engineering earned its place in the model.
 
 We also printed the numbers behind the split choice: the entropy of the label is 0.694, and the information gain is 0.0438 for `OverTime`, 0.0271 for `MaritalStatus` and 0.0133 for `BusinessTravel`.
@@ -98,6 +140,10 @@ Chi-square against the label, on the cleaned table:
 | --- | --- | --- | --- |
 | Department x attrition | 12.349 | 2 | 0.0021 |
 | OverTime x attrition | 81.782 | 1 | below 0.001 |
+
+![Attrition by factor](docs/assets/factors.png)
+
+Attrition by the factors a manager can act on: overtime, stock options, tenure.
 
 Department is significant but weak in practice (Human Resources 22.6%, Sales 24.1%, Technology 15.9%). Overtime is the strong one. The same numbers read the way a manager asks for them:
 
@@ -124,6 +170,10 @@ The label is not used here, so the clusters come only from the five numeric colu
 | 1 | 662 | 24.2 | 65,776 | 3.3 | 29.9 |
 | 2 | 440 | 34.8 | 106,551 | 8.4 | 4.8 |
 
+![The three employee clusters](docs/assets/clusters.png)
+
+Three clusters on the five numeric columns after z-scaling: the young, lower paid group leaves at 29.9%, the long serving group at 4.8%.
+
 The clusters are mostly a pay and age split, and the attrition follows it: the young, lower paid group holds 29.9%, the long serving group 4.8%. Nobody is assigned a cluster by the label, so that gap is something the features found on their own.
 
 ### Association rules
@@ -138,6 +188,10 @@ Every employee became one basket of conditions (works overtime, travels frequent
 | first year, single -> left | 0.055 | 0.722 | 3.87 |
 | first year -> left | 0.095 | 0.691 | 3.71 |
 | overtime, single -> left | 0.055 | 0.534 | 2.87 |
+
+![Association rules](docs/assets/rules.png)
+
+The rules with `left` on the right hand side, by lift.
 
 The first rule is the one to quote: an employee in their first year with no stock options left 79.4% of the time, and that combination is 4.26 times more common among leavers than the base rate would suggest. The supports are low, which is honest about how rare that exact combination is.
 
@@ -202,6 +256,10 @@ Both are served from the `docs/` folder in this repository by GitHub Pages, whic
 - Case study: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/
 - Dashboard: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/dashboard.html
 
+![The dashboard](docs/assets/dash-salary.png)
+
+The dashboard's salary view: the same figures the notebook produces, at full size.
+
 The case study walks the five stages, shows the three models compared, lets you score an employee in the browser with the exported tree, and lists what the analysis cannot tell you. The dashboard is the same material arranged for reading at a glance, with the charts at full size.
 
 ## Running it
@@ -214,4 +272,3 @@ The app:
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
