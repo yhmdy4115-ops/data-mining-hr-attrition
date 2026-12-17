@@ -58,10 +58,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   font-weight: 800;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, #ffffff, #9fd0ff 60%, var(--cool));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .tile-label {
@@ -276,10 +273,7 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
   font-weight: 800;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(96deg, #ffffff, #ff9ab4 55%, var(--hot));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .big-pair i {
@@ -340,3 +334,78 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
 
   .card figure.narrow img { max-width: 100%; }
 }
+
+/* ==========================================================================
+   Presentation pass, dashboard side
+   ========================================================================== */
+
+:root { color-scheme: dark; }
+
+.card {
+  border-color: rgba(126, 158, 224, 0.16);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(123, 107, 255, 0.10), transparent 65%),
+    linear-gradient(180deg, rgba(14, 22, 38, 0.9), rgba(7, 12, 22, 0.85));
+}
+
+.card-h { color: #a7b8d6; }
+
+.card p, .card li, .card td { color: #c3cfe4; }
+
+.card caption { color: #a9b9d6; }
+
+.card .table-wrap {
+  border: 1px solid rgba(126, 158, 224, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.85), rgba(6, 10, 19, 0.8));
+  box-shadow: none;
+}
+
+.card .table-wrap caption {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(126, 158, 224, 0.14);
+  background: rgba(4, 7, 14, 0.35);
+}
+
+.cap { color: #b3c2da; }
+
+.tile {
+  border-color: rgba(126, 158, 224, 0.18);
+  background:
+    radial-gradient(280px 140px at 50% -20%, rgba(69, 168, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(16, 25, 44, 0.95), rgba(7, 12, 22, 0.9));
+}
+
+.tile-label { color: #94a5c3; }
+
+.kv-item {
+  border: 1px solid rgba(126, 158, 224, 0.14);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(12, 19, 34, 0.8), rgba(6, 10, 19, 0.75));
+}
+
+.kv-label { color: #94a5c3; }
+
+.big-pair span { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  .tile { border-radius: 14px; }
+}
+
+/* ---------- colour-mapped charts keep their real encoding ---------- */
+.card figure > img[src$="-cm.png"],
+figure:not(.code-panel) > img[src*="cm-tree"] {
+  filter: none;
+  mix-blend-mode: normal;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(126, 158, 224, 0.32), 0 26px 60px -40px #000;
+  max-width: 545px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+/* narrow cards: keep every table column inside the card */
+.card .table-wrap table { font-size: 0.76rem; }
+.card .table-wrap th,
+.card .table-wrap td { padding-left: 7px; padding-right: 7px; }

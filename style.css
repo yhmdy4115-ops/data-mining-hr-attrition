@@ -201,9 +201,13 @@ main {
 
 header {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding: 86px 0 58px;
   border-bottom: 1px solid var(--rule);
 }
+
+header > * { grid-column: 1; min-width: 0; }
 
 .kicker {
   margin: 0 0 18px;
@@ -222,10 +226,7 @@ h1 {
   letter-spacing: -0.035em;
   color: #ffffff;
   text-wrap: balance;
-  background: linear-gradient(105deg, #ffffff 12%, #cfe4ff 46%, #8fb7ff 78%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .lede {
@@ -253,12 +254,11 @@ section:last-of-type { border-bottom: 0; padding-bottom: 0; }
 
 /* decorative bar field in the hero: motion without content */
 .hero-art {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: min(38%, 420px);
-  height: 210px;
-  transform: translateY(-50%);
+  position: static;
+  width: 100%;
+  height: 120px;
+  margin-top: 28px;
+  transform: none;
   display: flex;
   align-items: flex-end;
   gap: 7px;
@@ -267,6 +267,17 @@ section:last-of-type { border-bottom: 0; padding-bottom: 0; }
   filter: blur(0.2px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+@media (min-width: 900px) {
+  header { grid-template-columns: minmax(0, 1fr) min(38%, 420px); column-gap: 48px; }
+  .hero-art {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    height: 210px;
+    margin-top: 0;
+  }
 }
 
 .hero-art span {
@@ -398,10 +409,7 @@ h2 {
   font-weight: 800;
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(96deg, #ffffff, #ff9ab4 55%, var(--hot));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 /* cool figures are the counts; the hot accent is kept for the leavers */
@@ -419,24 +427,15 @@ h2 {
 #kdd .stat-num,
 #tree .stat-num,
 #limits .stat-num {
-  background: linear-gradient(96deg, #ffffff, #a8d5ff 55%, var(--cool));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 #kdd .stat-num {
-  background: linear-gradient(96deg, #ffffff, #a8ffe9 55%, var(--cool-3));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 #tree .stat-num {
-  background: linear-gradient(96deg, #ffffff, #c3b6ff 55%, var(--cool-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .stat-label {
@@ -831,10 +830,7 @@ pre.code code { font: inherit; color: inherit; }
   font-weight: 800;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(96deg, #ffffff, #ff9ab4 50%, var(--hot));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .out-line {
@@ -1279,4 +1275,284 @@ html.js #nav li.in { opacity: 1; transform: none; }
   .team-name { font-size: 1.06rem; }
 
   .team-id { font-size: 0.92rem; padding: 6px 11px; }
+}
+
+/* ==========================================================================
+   Presentation pass: surfaces, exhibit frames, type rhythm, contrast
+   Every text block states its own colour so nothing can inherit a dark
+   colour from an older light-theme rule, and every chart or table sits in
+   one deliberate frame.
+   ========================================================================== */
+
+:root { color-scheme: dark; }
+
+body { color: #c3cfe4; }
+
+p, li, dd, dt, blockquote { color: #c3cfe4; }
+
+td { color: #d3dfef; }
+
+th { color: #9fb4d6; }
+
+caption, figcaption { color: #a9b9d6; }
+
+.lede { color: #bccbe3; }
+
+.stat-label { color: #c0cee6; }
+
+.note, p.note, .gap-line, .path li.leaf, footer, footer p { color: #94a5c3; }
+
+.tile-label, .kv-label { color: #94a5c3; }
+
+.card p, .card li, .card td { color: #c3cfe4; }
+
+/* the three weakest pairs on the page */
+#nav a span { color: #8b9cbd; }
+.code-file { color: #93a7c9; }
+.tok-comment { color: #8496b8; }
+
+/* ---------- one type rhythm across both pages ---------- */
+
+section { padding: 92px 0 40px; }
+
+section > h2 {
+  margin: 0 0 18px;
+  max-width: 18em;
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+}
+
+section > .say {
+  margin: 0 0 40px;
+  max-width: 26em;
+}
+
+section > .say::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 26px;
+  background: linear-gradient(90deg, rgba(126, 158, 224, 0.42), rgba(126, 158, 224, 0));
+}
+
+/* ---------- numbers: one treatment ---------- */
+
+.stat-num,
+.tile-num,
+.kv-num,
+.big-pair span,
+.out-num {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+.stat-num {
+  margin-bottom: 12px;
+  font-size: clamp(3.1rem, 5.6vw, 4.6rem);
+  line-height: 0.96;
+}
+
+/* ---------- exhibit frames: charts ---------- */
+
+figure:not(.code-panel) {
+  margin: 0 0 36px;
+  padding: 20px;
+  border: 1px solid rgba(126, 158, 224, 0.18);
+  border-radius: 18px;
+  background:
+    radial-gradient(760px 280px at 100% -30%, rgba(123, 107, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(15, 24, 42, 0.92), rgba(7, 12, 22, 0.9));
+  box-shadow: 0 44px 100px -80px #000, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+figure:not(.code-panel) > img,
+figure:not(.code-panel) > .scroll-x > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #05080f;
+  box-shadow: 0 0 0 1px rgba(126, 158, 224, 0.18);
+  filter: invert(1) hue-rotate(180deg) saturate(1.06) contrast(1.02);
+  mix-blend-mode: screen;
+}
+
+figure:not(.code-panel) > .scroll-x { padding-bottom: 10px; }
+
+figure.cm > img { max-width: 620px; margin: 0 auto; }
+
+figure:not(.code-panel) figcaption {
+  margin: 18px -20px 0;
+  padding: 14px 20px 16px;
+  border-top: 1px solid rgba(126, 158, 224, 0.16);
+  border-left: 0;
+  background: rgba(4, 7, 14, 0.45);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #a9b9d6;
+}
+
+/* charts that already sit inside a panel keep the panel as their frame */
+.card figure:not(.code-panel) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.card figure:not(.code-panel) figcaption {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  background: none;
+  border-top: 1px solid rgba(126, 158, 224, 0.14);
+  font-size: 0.86rem;
+}
+
+.grid3 figure:not(.code-panel) { padding: 14px; margin-bottom: 0; }
+
+.grid3 figure:not(.code-panel) figcaption {
+  margin: 12px -14px 0;
+  padding: 10px 14px 12px;
+  font-size: 0.8rem;
+}
+
+/* ---------- exhibit frames: tables ---------- */
+
+.table-wrap {
+  margin: 0 0 36px;
+  border: 1px solid rgba(126, 158, 224, 0.18);
+  border-radius: 18px;
+  background:
+    radial-gradient(760px 280px at 100% -30%, rgba(69, 168, 255, 0.10), transparent 70%),
+    linear-gradient(180deg, rgba(15, 24, 42, 0.92), rgba(7, 12, 22, 0.9));
+  box-shadow: 0 44px 100px -80px #000, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+caption {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(126, 158, 224, 0.16);
+  background: rgba(4, 7, 14, 0.45);
+  font-size: 0.88rem;
+}
+
+/* ---------- cards: quieter surface, headings keep the accent ---------- */
+
+.card {
+  border-color: rgba(126, 158, 224, 0.16);
+  background:
+    radial-gradient(520px 220px at 100% 0%, rgba(123, 107, 255, 0.10), transparent 65%),
+    linear-gradient(180deg, rgba(14, 22, 38, 0.9), rgba(7, 12, 22, 0.85));
+}
+
+.card-h { color: #a7b8d6; }
+
+/* ---------- entry point for the live notebook ---------- */
+
+.run-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 26px 0 0;
+}
+
+.run-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 22px 13px 16px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #04101f;
+  background-image: linear-gradient(96deg, #8fd8ff, #45a8ff 55%, #7b6bff);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  box-shadow: 0 18px 40px -22px rgba(69, 168, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+}
+
+.run-cta:hover {
+  color: #04101f;
+  background-size: 100% 100%;
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -20px rgba(69, 168, 255, 1), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.run-play {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(4, 16, 31, 0.16);
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+.run-note { font-size: 0.92rem; color: #94a5c3; }
+
+#nav li.nav-run { margin-top: 14px; }
+
+#nav li.nav-run a { color: #7fd4ff; font-weight: 600; }
+
+#nav li.nav-run a span { color: #7fd4ff; font-size: 0.72rem; }
+
+/* ---------- phone ---------- */
+
+@media (max-width: 899px) {
+  section { padding: 64px 0 30px; }
+
+  figure:not(.code-panel) {
+    padding: 14px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+  }
+
+  figure:not(.code-panel) figcaption {
+    margin: 14px -14px 0;
+    padding: 12px 14px 14px;
+    font-size: 0.86rem;
+  }
+
+  .table-wrap { border-radius: 15px; }
+
+  caption { padding: 14px 16px 12px; }
+
+  .run-row { gap: 12px; margin-top: 22px; }
+
+  .run-cta { font-size: 0.94rem; padding: 12px 18px 12px 14px; }
+
+  .run-note { font-size: 0.88rem; }
+}
+
+/* ---------- colour-mapped charts keep their real encoding ----------
+   The confusion matrices are the only exports that carry a continuous
+   colour map. Inverting them would flip the ramp, so they stay on a white
+   plate inside the same framed panel as every other exhibit. */
+figure.cm { max-width: none; }
+figure.cm > img,
+figure:not(.code-panel) > img[src*="cm-tree"],
+.card figure > img[src$="-cm.png"] {
+  filter: none;
+  mix-blend-mode: normal;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(126, 158, 224, 0.32), 0 26px 60px -40px #000;
+  max-width: 545px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+/* narrow cards: keep every table column inside the card */
+.card .table-wrap table { font-size: 0.76rem; }
+.card .table-wrap th,
+.card .table-wrap td { padding-left: 7px; padding-right: 7px; }
+@media (max-width: 620px) {
+  .table-wrap table { font-size: 0.73rem; }
+  .table-wrap th, .table-wrap td { padding-left: 7px; padding-right: 7px; }
 }

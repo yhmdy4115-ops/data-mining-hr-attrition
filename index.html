@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
 <link rel="stylesheet" href="style.css">
@@ -188,7 +189,7 @@ X <span class="tok-op">=</span> pd.<span class="tok-call">get_dummies</span>(dat
   <p>The split was 75/25, with the leaver share kept the same in both halves. The test set holds 318 employees, 59 of whom left. A model that always answers "stayed" is right 81.4% of the time, so accuracy on its own says very little.</p>
 
   <div class="table-wrap">
-    <table>
+    <table class="stack">
       <caption>On the 25% test set: 318 employees, 59 leavers. Precision and recall are read for the leaver class.</caption>
       <thead>
         <tr>
@@ -200,10 +201,10 @@ X <span class="tok-op">=</span> pd.<span class="tok-call">get_dummies</span>(dat
         </tr>
       </thead>
       <tbody>
-        <tr><td>Always "stayed"</td><td class="n">81.4%</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0 of 59</td></tr>
-        <tr><td>K-nearest neighbours, k=5</td><td class="n">86.8%</td><td class="n">0.63</td><td class="n">0.68</td><td class="n">40 of 59</td></tr>
-        <tr><td>Gaussian naive Bayes</td><td class="n">72.6%</td><td class="n">0.37</td><td class="n">0.70</td><td class="n">41 of 59</td></tr>
-        <tr><td>Decision tree, depth 4</td><td class="n">84.0%</td><td class="n">0.54</td><td class="n">0.86</td><td class="n">51 of 59</td></tr>
+        <tr><td class="name">Always "stayed"</td><td class="n" data-label="Accuracy">81.4%</td><td class="n" data-label="Precision">0.00</td><td class="n" data-label="Recall">0.00</td><td class="n" data-label="Leavers caught">0 of 59</td></tr>
+        <tr><td class="name">K-nearest neighbours, k=5</td><td class="n" data-label="Accuracy">86.8%</td><td class="n" data-label="Precision">0.63</td><td class="n" data-label="Recall">0.68</td><td class="n" data-label="Leavers caught">40 of 59</td></tr>
+        <tr><td class="name">Gaussian naive Bayes</td><td class="n" data-label="Accuracy">72.6%</td><td class="n" data-label="Precision">0.37</td><td class="n" data-label="Recall">0.70</td><td class="n" data-label="Leavers caught">41 of 59</td></tr>
+        <tr><td class="name">Decision tree, depth 4</td><td class="n" data-label="Accuracy">84.0%</td><td class="n" data-label="Precision">0.54</td><td class="n" data-label="Recall">0.86</td><td class="n" data-label="Leavers caught">51 of 59</td></tr>
       </tbody>
     </table>
   </div>
