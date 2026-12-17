@@ -13,3 +13,12 @@ The notebook runs the whole KDD pipeline: integrating five tables, cleaning, bui
 ## Running it
 
 Open the notebook and run all. The first cell installs `mlxtend`.
+
+## The demo app
+
+`app.py` is a small Streamlit page: it rebuilds the same pipeline and lets you score one employee through the fitted tree.
+
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
