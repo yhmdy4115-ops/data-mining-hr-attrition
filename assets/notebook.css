@@ -60,15 +60,45 @@
 .nb-cell-title { font-size: 0.8rem; color: var(--text-3); margin: 0; flex: 1 1 auto; }
 .nb-cell-tools { display: flex; gap: 8px; }
 
-.nb-code {
-  display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 16px 18px;
-  border: 0; border-radius: 0; background: var(--s-code); color: var(--text);
+/* The code is two boxes stacked: a coloured copy of the text underneath, and
+   the textarea on top with its own letters transparent. They share every font
+   metric and every padding, so the caret sits on the letters it is between. */
+.nb-code-wrap { position: relative; background: var(--s-code); }
+
+.nb-code, .nb-hl {
+  box-sizing: border-box; margin: 0; padding: 16px 18px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.84rem; line-height: 1.62; tab-size: 4; resize: vertical;
-  direction: ltr; text-align: left;
+  font-size: 0.84rem; line-height: 1.62; tab-size: 4;
+  direction: ltr; text-align: left; border: 0; border-radius: 0;
 }
 
+.nb-code {
+  display: block; width: 100%; position: relative; z-index: 2;
+  background: transparent; color: transparent; caret-color: var(--ink-strong);
+  resize: vertical; min-height: 76px; overflow: auto;
+}
+
+.nb-code::selection { background: rgba(69, 168, 255, 0.3); color: transparent; }
+
+.nb-hl {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  pointer-events: none; color: var(--text);
+  white-space: pre-wrap; overflow-wrap: break-word;
+}
+
+.nb-hl code { font: inherit; color: inherit; background: none; padding: 0; border: 0; }
+
 .nb-code:focus-visible { outline: 2px solid var(--cool); outline-offset: -2px; }
+
+/* the button that adds a cell at the end of the list */
+.nb-add { display: flex; justify-content: flex-start; padding: 4px 0 0; }
+
+.nb-add-btn {
+  border-style: dashed; border-color: var(--rule-strong); color: var(--text-2);
+}
+
+.nb-add-one { color: var(--text-3); }
+.nb-add-one:hover:not(:disabled) { color: var(--ink-strong); }
 
 .nb-out { padding: 0; border-top: 1px solid var(--rule-soft); }
 .nb-out:empty { display: none; }
@@ -111,7 +141,7 @@ main > header, main > section, .nb-cell { scroll-margin-top: 24px; }
   .nb-cell-head { flex-wrap: wrap; }
   .nb-cell-tools { width: 100%; }
   .nb-cell-tools .nb-btn { flex: 1 1 auto; }
-  .nb-code { font-size: 0.8rem; padding: 14px; }
+  .nb-code, .nb-hl { font-size: 0.8rem; padding: 14px; }
   .nb-status { padding: 16px; }
 }
 

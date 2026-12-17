@@ -69,13 +69,7 @@
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    if (themeBtn) {
-      themeBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      var label = themeBtn.querySelector('.tool-label');
-      if (label) label.textContent = theme === 'light' ? 'Dark' : 'Light';
-      themeBtn.setAttribute('aria-label',
-        theme === 'light' ? 'Switch to the dark theme' : 'Switch to the light theme');
-    }
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f7fc' : '#04060d');
   }
@@ -105,13 +99,7 @@
     var ar = lang === 'ar';
     root.setAttribute('lang', ar ? 'ar' : 'en');
     root.setAttribute('dir', ar ? 'rtl' : 'ltr');
-    if (langBtn) {
-      langBtn.setAttribute('aria-pressed', ar ? 'true' : 'false');
-      var label = langBtn.querySelector('.tool-label');
-      if (label) label.textContent = ar ? 'English' : 'العربية';
-      langBtn.setAttribute('aria-label', ar ? 'Switch to English' : 'Switch to Arabic');
-      langBtn.setAttribute('lang', ar ? 'en' : 'ar');
-    }
+    if (langBtn) langBtn.setAttribute('aria-pressed', ar ? 'true' : 'false');
     if (window.DM_I18N) window.DM_I18N.apply(ar);
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
@@ -125,4 +113,19 @@
   }
 
   applyLang(stored(LANG_KEY) === 'ar' ? 'ar' : 'en');
+})();
+
+/* The phone layout pins the two display controls in a row under the section
+   strip, and that strip's height depends on how many sections it lists, so the
+   row is told where to sit rather than guessing. */
+(function () {
+  function navHeight() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var h = Math.round(nav.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--nav-h', h + 'px');
+  }
+  window.addEventListener('resize', navHeight);
+  window.addEventListener('load', navHeight);
+  navHeight();
 })();

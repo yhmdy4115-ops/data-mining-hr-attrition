@@ -4,6 +4,7 @@
    The engine takes several seconds to come up, so the page says exactly where
    it is the whole time and the Run buttons stay disabled until it is ready. */
 import { loadNotebook, createRunner } from '../notebook-runner.js';
+import { highlight } from './pyhl.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -25,6 +26,7 @@ const hint = $('#nb-hint');
 
 let cells = [];
 let originals = [];
+const extras = [];   /* cells he adds himself, kept for the all-code block */
 let runner = null;
 let ready = false;
 let busy = false;
@@ -88,11 +90,11 @@ function markdownToHtml(src) {
 function renderCells() {
   const host = $('#nb-cells');
   host.innerHTML = '';
-  let codeNo = 0;
+  extras.length = 0;
   cells.forEach((cell, i) => {
-    const card = el('div', 'nb-cell');
-    card.dataset.index = String(i);
     if (cell.type === 'markdown') {
+      const card = el('div', 'nb-cell');
+      card.dataset.index = String(i);
       const note = el('div', 'nb-note');
       note.dataset.note = String(i);
       note.innerHTML = markdownToHtml(noteSource(cell));
@@ -100,47 +102,123 @@ function renderCells() {
       host.appendChild(card);
       return;
     }
-    codeNo += 1;
-    const head = el('div', 'nb-cell-head');
-    head.appendChild(el('span', 'nb-cell-no', 'In [' + codeNo + ']'));
-    const title = el('p', 'nb-cell-title', firstComment(cell.source) || 'Python');
-    head.appendChild(title);
-    const tools = el('div', 'nb-cell-tools');
-    const run = el('button', 'nb-btn nb-run', 'Run');
-    run.type = 'button';
-    run.disabled = true;
-    run.setAttribute('aria-label', 'Run this cell');
-    const reset = el('button', 'nb-btn nb-reset', 'Reset');
-    reset.type = 'button';
-    reset.disabled = true;
-    reset.setAttribute('aria-label', 'Restore this cell to its original text');
-    tools.appendChild(run);
-    tools.appendChild(reset);
-    head.appendChild(tools);
-    card.appendChild(head);
-
-    const area = el('textarea', 'nb-code');
-    area.spellcheck = false;
-    area.setAttribute('aria-label', 'Cell ' + codeNo + ' code');
-    area.value = cell.source;
-    area.rows = Math.min(24, Math.max(3, cell.source.split('\n').length));
-    area.addEventListener('input', () => { area.rows = Math.min(24, Math.max(3, area.value.split('\n').length)); });
-    card.appendChild(area);
-
-    const out = el('div', 'nb-out');
-    card.appendChild(out);
-
-    run.addEventListener('click', () => runOne(card));
-    reset.addEventListener('click', () => {
-      area.value = originals[i];
-      area.rows = Math.min(24, Math.max(3, originals[i].split('\n').length));
-      out.innerHTML = '';
-    });
-    host.appendChild(card);
+    host.appendChild(makeCodeCell(cell.source, false));
   });
+  const addRow = el('div', 'nb-add');
+  const addBtn = el('button', 'nb-btn nb-add-btn', 'New Cell');
+  addBtn.type = 'button';
+  addBtn.setAttribute('aria-label', 'Add a cell at the end');
+  addBtn.addEventListener('click', () => addCell(null));
+  addRow.appendChild(addBtn);
+  host.appendChild(addRow);
+  renumber();
   document.querySelectorAll('.nb-reset').forEach((b) => { b.disabled = false; });
   applyNotes();
   retranslate();
+}
+
+/* One code cell: the head with its three buttons, the code, its output.
+   The code is a textarea so it stays editable, with a coloured copy of the
+   same text underneath it; the textarea's own letters are transparent, so what
+   you read is the coloured copy and what you type goes into the textarea. */
+function makeCodeCell(source, isExtra) {
+  const card = el('div', 'nb-cell');
+
+  const head = el('div', 'nb-cell-head');
+  head.appendChild(el('span', 'nb-cell-no', 'In [1]'));
+  head.appendChild(el('p', 'nb-cell-title', firstComment(source) || 'Python'));
+
+  const tools = el('div', 'nb-cell-tools');
+  const run = el('button', 'nb-btn nb-run', 'Run');
+  run.type = 'button';
+  run.disabled = !ready;
+  run.setAttribute('aria-label', 'Run this cell');
+  const add = el('button', 'nb-btn nb-add-one', 'New Cell');
+  add.type = 'button';
+  add.setAttribute('aria-label', 'Add a cell after this one');
+  const reset = el('button', 'nb-btn nb-reset', 'Reset');
+  reset.type = 'button';
+  reset.setAttribute('aria-label', 'Restore this cell to its original text');
+  tools.appendChild(run);
+  tools.appendChild(add);
+  tools.appendChild(reset);
+  head.appendChild(tools);
+  card.appendChild(head);
+
+  const wrap = el('div', 'nb-code-wrap');
+  const pre = el('pre', 'nb-hl');
+  pre.setAttribute('aria-hidden', 'true');
+  pre.appendChild(el('code'));
+  const area = el('textarea', 'nb-code');
+  area.spellcheck = false;
+  area.wrap = 'soft';
+  area.value = source;
+  area.rows = Math.min(24, Math.max(3, source.split('\n').length));
+  wrap.appendChild(pre);
+  wrap.appendChild(area);
+  card.appendChild(wrap);
+
+  const out = el('div', 'nb-out');
+  card.appendChild(out);
+
+  paint(area);
+
+  area.addEventListener('input', () => {
+    area.rows = Math.min(24, Math.max(3, area.value.split('\n').length));
+    paint(area);
+    queueAllCode();
+  });
+  area.addEventListener('scroll', () => syncScroll(area));
+  run.addEventListener('click', () => runOne(card));
+  add.addEventListener('click', () => addCell(card));
+  reset.addEventListener('click', () => {
+    area.value = source;
+    area.rows = Math.min(24, Math.max(3, source.split('\n').length));
+    out.innerHTML = '';
+    paint(area);
+    queueAllCode();
+  });
+
+  if (isExtra) extras.push(area);
+  return card;
+}
+
+function paint(area) {
+  const pre = area.parentNode.querySelector('.nb-hl code');
+  if (pre) pre.innerHTML = highlight(area.value);
+}
+
+function syncScroll(area) {
+  const pre = area.parentNode.querySelector('.nb-hl');
+  if (!pre) return;
+  pre.scrollTop = area.scrollTop;
+  pre.scrollLeft = area.scrollLeft;
+}
+
+function renumber() {
+  let n = 0;
+  document.querySelectorAll('#nb-cells .nb-cell').forEach((card) => {
+    const area = card.querySelector('.nb-code');
+    if (!area) return;
+    n += 1;
+    const no = card.querySelector('.nb-cell-no');
+    if (no) no.textContent = 'In [' + n + ']';
+    area.setAttribute('aria-label', 'Cell ' + n + ' code');
+  });
+}
+
+function addCell(afterCard) {
+  const host = $('#nb-cells');
+  const node = makeCodeCell('', true);
+  const addRow = host.querySelector('.nb-add');
+  if (afterCard && afterCard.parentNode === host) afterCard.after(node);
+  else host.insertBefore(node, addRow);
+  renumber();
+  renderAllCode();
+  retranslate();
+  const area = node.querySelector('.nb-code');
+  area.focus();
+  node.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function currentLang() {
@@ -170,14 +248,26 @@ function firstComment(src) {
 
 function renderAllCode() {
   const pre = $('#nb-allcode').querySelector('code');
-  let n = 0;
   const parts = [];
+  let n = 0;
   for (const c of cells) {
     if (c.type !== 'code') continue;
     n += 1;
     parts.push('# ---- cell ' + n + ' ' + '-'.repeat(Math.max(4, 58 - String(n).length)) + '\n' + c.source.replace(/\s+$/, ''));
   }
-  pre.textContent = parts.join('\n\n');
+  extras.forEach((area, k) => {
+    const body = area.value.replace(/\s+$/, '');
+    if (!body) return;
+    const label = 'new cell ' + (k + 1);
+    parts.push('# ---- ' + label + ' ' + '-'.repeat(Math.max(4, 58 - label.length)) + '\n' + body);
+  });
+  pre.innerHTML = highlight(parts.join('\n\n'));
+}
+
+let allCodeTimer = 0;
+function queueAllCode() {
+  clearTimeout(allCodeTimer);
+  allCodeTimer = setTimeout(renderAllCode, 220);
 }
 
 /* ---------- running ---------- */
@@ -252,6 +342,9 @@ async function runAll() {
 }
 
 runAllBtn.addEventListener('click', runAll);
+
+const addTop = $('#nb-add-top');
+if (addTop) addTop.addEventListener('click', () => addCell(null));
 
 /* ---------- boot ---------- */
 async function boot() {

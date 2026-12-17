@@ -4,6 +4,11 @@
    and the Python inside the code panels is never touched. */
 (function () {
   var AR = {
+ "New Cell": "خلية جديدة",
+ "Add a cell after this one": "أضف خلية بعد هذه",
+ "Add a cell at the end": "أضف خلية في النهاية",
+ "Language": "اللغة",
+ "Theme": "المظهر",
  "Dark": "داكن",
  "Light": "فاتح",
  "Employee attrition": "تسرّب الموظفين",
@@ -349,7 +354,15 @@
  "No output.": "لا مخرجات.",
  "Figure drawn by this cell": "رسم أنتجته هذه الخلية",
  "Run this cell": "شغّل هذه الخلية",
- "Restore this cell to its original text": "أعِد هذه الخلية إلى نصها الأصلي"
+ "Restore this cell to its original text": "أعِد هذه الخلية إلى نصها الأصلي",
+ "Every numeric column against every other, as a grid: the brighter the square, the stronger the link.": "كل عمود رقمي مقابل الآخر، في شبكة: كلما زاد سطوع المربع قوي الرابط.",
+ "The employees placed in two dimensions, coloured by the three groups k-means found.": "الموظفون موضوعين في بُعدين، ملوّنين بحسب المجموعات الثلاث التي وجدها k-means.",
+ "The association rules drawn as a network: what tends to appear together in the same record.": "قواعد الترابط مرسومة كشبكة: ما يميل إلى الظهور معاً في السجل نفسه.",
+ "Correlation grid of the numeric columns": "شبكة ارتباط الأعمدة الرقمية",
+ "The employees in two dimensions, coloured by the three groups k-means found": "الموظفون في بُعدين، ملوّنين بحسب المجموعات الثلاث التي وجدها k-means",
+ "The association rules drawn as a network of conditions": "قواعد الترابط مرسومة كشبكة من الشروط",
+ "Every employee, salary against years at the company, with the leavers marked.": "كل موظف، الراتب مقابل سنوات الخدمة، والمغادرون معلَّمون.",
+ "Every employee, salary against years at the company, with the leavers marked": "كل موظف، الراتب مقابل سنوات الخدمة، والمغادرون معلَّمون"
 };
   var LABELS = {
  "Years since last promotion": "سنوات منذ آخر ترقية",
