@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Employee attrition: who leaves, and why</title>
+<meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
+<link rel="stylesheet" href="style.css?v=3">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<div id="bg-art" aria-hidden="true">
+  <img class="bg-a" src="assets/bg-grid.svg" alt="">
+  <img class="bg-b" src="assets/bg-scatter.svg" alt="">
+  <img class="bg-c" src="assets/bg-dist.svg" alt="">
+</div>
+
+
+<nav id="nav" aria-label="Sections">
+  <div class="nav-tools" role="group" aria-label="Section list">
+    <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
+  </div>
+  <p class="nav-title">Employee attrition</p>
+  <ol>
+    <li><a href="#question"><span>1</span>The question</a></li>
+    <li><a href="#data"><span>2</span>The data</a></li>
+    <li><a href="#kdd"><span>3</span>KDD stages</a></li>
+    <li><a href="#models"><span>4</span>Models</a></li>
+    <li><a href="#tree"><span>5</span>The tree</a></li>
+    <li><a href="#try"><span>6</span>Score an employee</a></li>
+    <li><a href="#why"><span>7</span>Why they leave</a></li>
+    <li><a href="#groups"><span>8</span>Groups and rules</a></li>
+    <li><a href="#actions"><span>9</span>Actions</a></li>
+    <li><a href="#limits"><span>10</span>Limits</a></li>
+    <li><a href="#files"><span>11</span>Files</a></li>
+    <li><a href="#team"><span>12</span>Team</a></li>
+    <li><a href="dashboard.html"><span aria-hidden="true">&rarr;</span>Dashboard</a></li>
+    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
+  </ol>
+</nav>
+<div class="float-bar">
+  <div class="float-tool float-theme" role="group" aria-label="Theme">
+    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label label-for-light">Light</span><span class="tool-label label-for-dark">Dark</span></button>
+  </div>
+  <div class="float-tool float-lang" role="group" aria-label="Language">
+    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language"><span class="tool-label label-for-en" lang="ar" dir="rtl">العربية</span><span class="tool-label label-for-ar">English</span></button>
+  </div>
+</div>
+
+<button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
+
+<main>
+
+<header>
+  <p class="kicker">Data Mining course project</p>
+  <h1>Employee attrition: who leaves, and why</h1>
+  <p class="lede">One company's HR records, taken through the five KDD stages, to answer two questions: who is likely to leave, and what in the record says so before they do.</p>
+  <div class="hero-art hero-art-img" aria-hidden="true"><img src="assets/bg-hero.svg" alt=""></div>
+</header>
+
+<section id="question">
+  <p class="sec-num">1</p>
+  <h2>The question</h2>
+  <p class="say">People leave, and HR finds out when the notice arrives. The records already know.</p>
+  <div class="stat">
+    <span class="stat-num">16.1%</span>
+    <span class="stat-label">of the 1,470 employees left: 237 people. A replacement has to be hired and trained, and the first year is where the losses sit.</span>
+  </div>
+  <p>This project takes one company's records through the five KDD stages, builds three classifiers to score who is likely to leave, and reads the result back as plain statements about the job: overtime, stock options, and how long someone has been there.</p>
+</section>
+
+<section id="data">
+  <p class="sec-num">2</p>
+  <h2>The data, and what was wrong with it</h2>
+  <p class="say">The file is 6,843 reviews of 1,470 people, and it could not be modelled as delivered.</p>
+  <div class="stat">
+    <span class="stat-num">1,271</span>
+    <span class="stat-label">employees in the model, after integration and cleaning, with 37 features each.</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The three files the project works from</caption>
+      <thead>
+        <tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col" class="n">Size</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Employee.csv</td><td>One row per employee, the master record</td><td class="n">1,470 employees</td></tr>
+        <tr><td>HR_merged_Data_raw.csv</td><td>Performance reviews as delivered</td><td class="n">6,843 rows, 40 columns</td></tr>
+        <tr><td>HR_merged_Data_clean.csv</td><td>The review file after the team's cleaning</td><td class="n">6,709 rows, 45 columns</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>What was wrong with the raw file:</p>
+  <ul>
+    <li>A row is one review, not one employee. The same person appears up to 12 times with the same salary, job role and label, so counting rows counts people many times over.</li>
+    <li>134 rows are exact duplicates, and the department column carries 14 spellings for a handful of departments.</li>
+    <li>921 cells are empty.</li>
+    <li>186 employees carry two different attrition labels inside their own reviews.</li>
+    <li>The hire date and the review date contradict each other on 1,125 rows, so neither date can be trusted for tenure.</li>
+    <li>Salary is strongly skewed: across the 1,470 employees the mean is $112,956 and the median $71,199, so the mean describes almost nobody.</li>
+  </ul>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code><span class="tok-comment"># the files are picked up by name even when a download adds a suffix</span>
+<span class="tok-kw">def</span> <span class="tok-call">data_file</span>(name):
+    path <span class="tok-op">=</span> <span class="tok-call">Path</span>(name)
+    <span class="tok-kw">if</span> path.<span class="tok-call">exists</span>():
+        <span class="tok-kw">return</span> path
+    matches <span class="tok-op">=</span> <span class="tok-builtin">sorted</span>(<span class="tok-call">Path</span>(<span class="tok-string">&#x27;.&#x27;</span>).<span class="tok-call">glob</span>(<span class="tok-call">Path</span>(name).<span class="tok-attr">stem</span> <span class="tok-op">+</span> <span class="tok-string">&#x27;*.csv&#x27;</span>))
+    <span class="tok-kw">if</span> <span class="tok-kw">not</span> matches:
+        <span class="tok-kw">raise</span> <span class="tok-call">FileNotFoundError</span>(name <span class="tok-op">+</span> <span class="tok-string">&#x27; is not in this folder&#x27;</span>)
+    <span class="tok-kw">return</span> matches[<span class="tok-number">0</span>]
+
+RAW <span class="tok-op">=</span> <span class="tok-call">data_file</span>(<span class="tok-string">&#x27;HR_merged_Data_raw.csv&#x27;</span>)
+CLEAN <span class="tok-op">=</span> <span class="tok-call">data_file</span>(<span class="tok-string">&#x27;HR_merged_Data_clean.csv&#x27;</span>)
+EMP <span class="tok-op">=</span> <span class="tok-call">data_file</span>(<span class="tok-string">&#x27;Employee.csv&#x27;</span>)
+
+raw <span class="tok-op">=</span> pd.<span class="tok-call">read_csv</span>(RAW, encoding<span class="tok-op">=</span><span class="tok-string">&#x27;utf-8-sig&#x27;</span>, dtype<span class="tok-op">=</span><span class="tok-builtin">str</span>, keep_default_na<span class="tok-op">=</span><span class="tok-kw">False</span>)
+reviews <span class="tok-op">=</span> pd.<span class="tok-call">read_csv</span>(CLEAN, encoding<span class="tok-op">=</span><span class="tok-string">&#x27;utf-8-sig&#x27;</span>)
+employee <span class="tok-op">=</span> pd.<span class="tok-call">read_csv</span>(EMP, encoding<span class="tok-op">=</span><span class="tok-string">&#x27;utf-8-sig&#x27;</span>).<span class="tok-call">rename</span>(columns<span class="tok-op">=</span>{<span class="tok-string">&#x27;DistanceFromHome (KM)&#x27;</span>: <span class="tok-string">&#x27;DistanceFromHome&#x27;</span>})
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;raw merged file:&#x27;</span>, raw.<span class="tok-attr">shape</span>)
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;cleaned review file:&#x27;</span>, reviews.<span class="tok-attr">shape</span>)
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;employee table:&#x27;</span>, employee.<span class="tok-attr">shape</span>)
+
+label <span class="tok-op">=</span> raw[<span class="tok-string">&#x27;Attrition&#x27;</span>].<span class="tok-builtin">str</span>.<span class="tok-call">strip</span>().<span class="tok-builtin">str</span>.<span class="tok-call">title</span>()
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;reviews:&#x27;</span>, <span class="tok-builtin">len</span>(raw), <span class="tok-string">&#x27;| employees:&#x27;</span>, raw[<span class="tok-string">&#x27;EmployeeID&#x27;</span>].<span class="tok-call">nunique</span>())
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;duplicate rows:&#x27;</span>, raw.<span class="tok-call">duplicated</span>().<span class="tok-builtin">sum</span>(), <span class="tok-string">&#x27;| Department spellings:&#x27;</span>, raw[<span class="tok-string">&#x27;Department&#x27;</span>].<span class="tok-call">nunique</span>())
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;empty cells:&#x27;</span>, <span class="tok-builtin">int</span>((raw <span class="tok-op">==</span> <span class="tok-string">&#x27;&#x27;</span>).<span class="tok-builtin">sum</span>().<span class="tok-builtin">sum</span>()))
+<span class="tok-builtin">print</span>(label.<span class="tok-call">value_counts</span>().<span class="tok-call">to_string</span>())
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;employees whose label changes between their reviews:&#x27;</span>,
+      <span class="tok-builtin">int</span>((label.<span class="tok-call">groupby</span>(raw[<span class="tok-string">&#x27;EmployeeID&#x27;</span>]).<span class="tok-call">nunique</span>() <span class="tok-op">&gt;</span> <span class="tok-number">1</span>).<span class="tok-builtin">sum</span>()))
+
+score_cols <span class="tok-op">=</span> [<span class="tok-string">&#x27;SelfRating&#x27;</span>, <span class="tok-string">&#x27;ManagerRating&#x27;</span>, <span class="tok-string">&#x27;EnvironmentSatisfaction&#x27;</span>, <span class="tok-string">&#x27;JobSatisfaction&#x27;</span>,
+              <span class="tok-string">&#x27;RelationshipSatisfaction&#x27;</span>, <span class="tok-string">&#x27;WorkLifeBalance&#x27;</span>,
+              <span class="tok-string">&#x27;TrainingOpportunitiesWithinYear&#x27;</span>, <span class="tok-string">&#x27;TrainingOpportunitiesTaken&#x27;</span>]
+
+<span class="tok-kw">for</span> col <span class="tok-kw">in</span> employee.<span class="tok-call">select_dtypes</span>(include<span class="tok-op">=</span>[<span class="tok-string">&#x27;object&#x27;</span>, <span class="tok-string">&#x27;string&#x27;</span>]).<span class="tok-attr">columns</span>:
+    employee[col] <span class="tok-op">=</span> employee[col].<span class="tok-builtin">str</span>.<span class="tok-call">strip</span>()
+
+reviews[<span class="tok-string">&#x27;ReviewDate&#x27;</span>] <span class="tok-op">=</span> pd.<span class="tok-call">to_datetime</span>(reviews[<span class="tok-string">&#x27;ReviewDate&#x27;</span>], errors<span class="tok-op">=</span><span class="tok-string">&#x27;coerce&#x27;</span>)
+reviews <span class="tok-op">=</span> reviews.<span class="tok-call">dropna</span>(subset<span class="tok-op">=</span>[<span class="tok-string">&#x27;ReviewDate&#x27;</span>])
+
+scores <span class="tok-op">=</span> reviews.<span class="tok-call">groupby</span>(<span class="tok-string">&#x27;EmployeeID&#x27;</span>)[score_cols].<span class="tok-call">mean</span>().<span class="tok-builtin">round</span>(<span class="tok-number">2</span>)
+data <span class="tok-op">=</span> employee.<span class="tok-call">merge</span>(scores, on<span class="tok-op">=</span><span class="tok-string">&#x27;EmployeeID&#x27;</span>, how<span class="tok-op">=</span><span class="tok-string">&#x27;inner&#x27;</span>, validate<span class="tok-op">=</span><span class="tok-string">&#x27;one_to_one&#x27;</span>)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;reviews with a usable date:&#x27;</span>, <span class="tok-builtin">len</span>(reviews), <span class="tok-string">&#x27;| rows after integration:&#x27;</span>, <span class="tok-builtin">len</span>(data))
+data.<span class="tok-call">head</span>()</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 46 lines</button>
+</figure>
+
+</section>
+
+<section id="kdd">
+  <p class="sec-num">3</p>
+  <h2>The five KDD stages</h2>
+  <p class="say">Five stages, each one fixing what the stage before it left behind.</p>
+  <div class="stat">
+    <span class="stat-num">37</span>
+    <span class="stat-label">features the models see: the record before anyone leaves, and nothing a manager cannot act on.</span>
+  </div>
+
+  <ol class="stages">
+    <li><strong>Selection and integration.</strong> The employee table is the master record. The eight score columns are averaged per person so each employee has one value, then the two are joined on the employee ID. Reviews with no usable date go first, 6,575 of the 6,709 remain, and 1,276 employees match. Dropping rows with missing values leaves 1,271.</li>
+    <li><strong>Cleaning.</strong> The label comes from the employee table, because the review file disagrees with itself. Tenure comes from the recorded years at the company and the dates are not used. Gender, ethnicity, state and education field are dropped, because a manager cannot act on them.</li>
+    <li><strong>Transformation.</strong> Each text column becomes one 0/1 column per category, with one category left out of each group because the others already tell you it. One feature is built: the training gap, how many of the offered trainings the employee did not take.</li>
+    <li><strong>Data mining.</strong> Three classifiers on a 75/25 split: k-nearest neighbours with k=5, Gaussian naive Bayes, and a decision tree of depth 4 with balanced class weights. Then k-means, association rules, and a linear regression that predicts salary.</li>
+    <li><strong>Evaluation and interpretation.</strong> Precision, recall and confusion matrices on the 25% test set, feature importance from the tree, a profile for each cluster, and lift for each rule.</li>
+  </ol>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code>data <span class="tok-op">=</span> data.<span class="tok-call">drop</span>(columns<span class="tok-op">=</span>[<span class="tok-string">&#x27;Attrition&#x27;</span>]).<span class="tok-call">merge</span>(employee[[<span class="tok-string">&#x27;EmployeeID&#x27;</span>, <span class="tok-string">&#x27;Attrition&#x27;</span>]], on<span class="tok-op">=</span><span class="tok-string">&#x27;EmployeeID&#x27;</span>, how<span class="tok-op">=</span><span class="tok-string">&#x27;left&#x27;</span>)
+data <span class="tok-op">=</span> data.<span class="tok-call">dropna</span>().<span class="tok-call">reset_index</span>(drop<span class="tok-op">=</span><span class="tok-kw">True</span>)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;rows:&#x27;</span>, <span class="tok-builtin">len</span>(data), <span class="tok-string">&#x27;| leavers:&#x27;</span>, <span class="tok-builtin">int</span>((data[<span class="tok-string">&#x27;Attrition&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Yes&#x27;</span>).<span class="tok-builtin">sum</span>()))
+data[<span class="tok-string">&#x27;Attrition&#x27;</span>].<span class="tok-call">value_counts</span>()
+
+data[<span class="tok-string">&#x27;TrainingGap&#x27;</span>] <span class="tok-op">=</span> data[<span class="tok-string">&#x27;TrainingOpportunitiesWithinYear&#x27;</span>] <span class="tok-op">-</span> data[<span class="tok-string">&#x27;TrainingOpportunitiesTaken&#x27;</span>]
+data[[<span class="tok-string">&#x27;TrainingOpportunitiesWithinYear&#x27;</span>, <span class="tok-string">&#x27;TrainingOpportunitiesTaken&#x27;</span>, <span class="tok-string">&#x27;TrainingGap&#x27;</span>]].<span class="tok-call">head</span>()
+
+y <span class="tok-op">=</span> data[<span class="tok-string">&#x27;Attrition&#x27;</span>].<span class="tok-builtin">map</span>({<span class="tok-string">&#x27;Yes&#x27;</span>: <span class="tok-number">1</span>, <span class="tok-string">&#x27;No&#x27;</span>: <span class="tok-number">0</span>})
+drop <span class="tok-op">=</span> [<span class="tok-string">&#x27;EmployeeID&#x27;</span>, <span class="tok-string">&#x27;FirstName&#x27;</span>, <span class="tok-string">&#x27;LastName&#x27;</span>, <span class="tok-string">&#x27;HireDate&#x27;</span>, <span class="tok-string">&#x27;Attrition&#x27;</span>,
+        <span class="tok-string">&#x27;Gender&#x27;</span>, <span class="tok-string">&#x27;Ethnicity&#x27;</span>, <span class="tok-string">&#x27;State&#x27;</span>, <span class="tok-string">&#x27;EducationField&#x27;</span>]
+X <span class="tok-op">=</span> pd.<span class="tok-call">get_dummies</span>(data.<span class="tok-call">drop</span>(columns<span class="tok-op">=</span>drop), drop_first<span class="tok-op">=</span><span class="tok-kw">True</span>)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;features:&#x27;</span>, X.<span class="tok-attr">shape</span>[<span class="tok-number">1</span>], <span class="tok-string">&#x27;| leavers:&#x27;</span>, <span class="tok-builtin">int</span>(y.<span class="tok-builtin">sum</span>()), <span class="tok-string">&#x27;| share of leavers:&#x27;</span>, <span class="tok-builtin">round</span>(y.<span class="tok-call">mean</span>(), <span class="tok-number">3</span>))</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 15 lines</button>
+</figure>
+
+</section>
+
+<section id="models">
+  <p class="sec-num">4</p>
+  <h2>The three models compared</h2>
+  <p class="say">Three classifiers on the same split, and the tree is the one that finds the leavers.</p>
+  <div class="stat">
+    <span class="stat-num">51 of 59</span>
+    <span class="stat-label">leavers caught by the depth-4 tree in the test set, against 40 for k-nearest neighbours and 41 for Gaussian naive Bayes.</span>
+  </div>
+
+  <p>The split was 75/25, with the leaver share kept the same in both halves. The test set holds 318 employees, 59 of whom left. A model that always answers "stayed" is right 81.4% of the time, so accuracy on its own says very little.</p>
+
+  <div class="table-wrap">
+    <table class="stack">
+      <caption>On the 25% test set: 318 employees, 59 leavers. Precision and recall are read for the leaver class.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col" class="n">Accuracy</th>
+          <th scope="col" class="n">Precision</th>
+          <th scope="col" class="n">Recall</th>
+          <th scope="col" class="n">Leavers caught</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">Always "stayed"</td><td class="n" data-label="Accuracy">81.4%</td><td class="n" data-label="Precision">0.00</td><td class="n" data-label="Recall">0.00</td><td class="n" data-label="Leavers caught">0 of 59</td></tr>
+        <tr><td class="name">K-nearest neighbours, k=5</td><td class="n" data-label="Accuracy">86.8%</td><td class="n" data-label="Precision">0.63</td><td class="n" data-label="Recall">0.68</td><td class="n" data-label="Leavers caught">40 of 59</td></tr>
+        <tr><td class="name">Gaussian naive Bayes</td><td class="n" data-label="Accuracy">72.6%</td><td class="n" data-label="Precision">0.37</td><td class="n" data-label="Recall">0.70</td><td class="n" data-label="Leavers caught">41 of 59</td></tr>
+        <tr><td class="name">Decision tree, depth 4</td><td class="n" data-label="Accuracy">84.0%</td><td class="n" data-label="Precision">0.54</td><td class="n" data-label="Recall">0.86</td><td class="n" data-label="Leavers caught">51 of 59</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="cm">
+    <img src="assets/cm-tree.png" alt="Confusion matrix for the decision tree: 216 people who stayed predicted stayed, 43 who stayed flagged as leaving, 8 leavers missed, 51 leavers caught.">
+    <figcaption>The tree's confusion matrix on the test set: 216 of 259 stayers called correctly, 43 called wrongly, 51 of 59 leavers caught, 8 missed.</figcaption>
+  </figure>
+
+  <p>The tree finds 51 of the 59 leavers and also flags 43 of the 259 people who stayed. That is the price of finding that many, and it is still a short enough list for HR to work through.</p>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code>X_train, X_test, y_train, y_test <span class="tok-op">=</span> <span class="tok-call">train_test_split</span>(X, y, test_size<span class="tok-op">=</span><span class="tok-number">0.25</span>, random_state<span class="tok-op">=</span><span class="tok-number">42</span>, stratify<span class="tok-op">=</span>y)
+
+knn <span class="tok-op">=</span> <span class="tok-call">make_pipeline</span>(<span class="tok-call">StandardScaler</span>(), <span class="tok-call">KNeighborsClassifier</span>(n_neighbors<span class="tok-op">=</span><span class="tok-number">5</span>))
+knn.<span class="tok-call">fit</span>(X_train, y_train)
+knn_pred <span class="tok-op">=</span> knn.<span class="tok-call">predict</span>(X_test)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;KNN accuracy:&#x27;</span>, <span class="tok-builtin">round</span>(<span class="tok-call">accuracy_score</span>(y_test, knn_pred), <span class="tok-number">3</span>))
+<span class="tok-builtin">print</span>(<span class="tok-call">classification_report</span>(y_test, knn_pred, target_names<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>], zero_division<span class="tok-op">=</span><span class="tok-number">0</span>))
+
+ConfusionMatrixDisplay.<span class="tok-call">from_predictions</span>(y_test, knn_pred, display_labels<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>])
+plt.<span class="tok-call">title</span>(<span class="tok-string">&#x27;KNN — stayed / left confusion matrix&#x27;</span>)
+plt.<span class="tok-call">show</span>()
+
+nb <span class="tok-op">=</span> <span class="tok-call">GaussianNB</span>()
+nb.<span class="tok-call">fit</span>(X_train, y_train)
+nb_pred <span class="tok-op">=</span> nb.<span class="tok-call">predict</span>(X_test)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;Naive Bayes accuracy:&#x27;</span>, <span class="tok-builtin">round</span>(<span class="tok-call">accuracy_score</span>(y_test, nb_pred), <span class="tok-number">3</span>))
+<span class="tok-builtin">print</span>(<span class="tok-call">classification_report</span>(y_test, nb_pred, target_names<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>], zero_division<span class="tok-op">=</span><span class="tok-number">0</span>))
+
+ConfusionMatrixDisplay.<span class="tok-call">from_predictions</span>(y_test, nb_pred, display_labels<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>])
+plt.<span class="tok-call">title</span>(<span class="tok-string">&#x27;Gaussian Naive Bayes — stayed / left confusion matrix&#x27;</span>)
+plt.<span class="tok-call">show</span>()
+
+rows <span class="tok-op">=</span> []
+<span class="tok-kw">for</span> name, pred <span class="tok-kw">in</span> [(<span class="tok-string">&#x27;KNN&#x27;</span>, knn_pred), (<span class="tok-string">&#x27;Gaussian Naive Bayes&#x27;</span>, nb_pred)]:
+    report <span class="tok-op">=</span> <span class="tok-call">classification_report</span>(y_test, pred, output_dict<span class="tok-op">=</span><span class="tok-kw">True</span>, zero_division<span class="tok-op">=</span><span class="tok-number">0</span>)
+    rows.<span class="tok-call">append</span>([name, report[<span class="tok-string">&#x27;accuracy&#x27;</span>], report[<span class="tok-string">&#x27;1&#x27;</span>][<span class="tok-string">&#x27;precision&#x27;</span>],
+                 report[<span class="tok-string">&#x27;1&#x27;</span>][<span class="tok-string">&#x27;recall&#x27;</span>], report[<span class="tok-string">&#x27;1&#x27;</span>][<span class="tok-string">&#x27;f1-score&#x27;</span>]])
+
+comparison <span class="tok-op">=</span> pd.<span class="tok-call">DataFrame</span>(rows, columns<span class="tok-op">=</span>[<span class="tok-string">&#x27;model&#x27;</span>, <span class="tok-string">&#x27;accuracy&#x27;</span>, <span class="tok-string">&#x27;precision&#x27;</span>, <span class="tok-string">&#x27;recall&#x27;</span>, <span class="tok-string">&#x27;f1&#x27;</span>])
+comparison.<span class="tok-builtin">round</span>(<span class="tok-number">3</span>)
+
+tree <span class="tok-op">=</span> <span class="tok-call">DecisionTreeClassifier</span>(max_depth<span class="tok-op">=</span><span class="tok-number">4</span>, random_state<span class="tok-op">=</span><span class="tok-number">42</span>, class_weight<span class="tok-op">=</span><span class="tok-string">&#x27;balanced&#x27;</span>)
+tree.<span class="tok-call">fit</span>(X_train, y_train)
+tree_pred <span class="tok-op">=</span> tree.<span class="tok-call">predict</span>(X_test)
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;Decision tree accuracy:&#x27;</span>, <span class="tok-builtin">round</span>(<span class="tok-call">accuracy_score</span>(y_test, tree_pred), <span class="tok-number">3</span>))
+<span class="tok-builtin">print</span>(<span class="tok-call">classification_report</span>(y_test, tree_pred, target_names<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>], zero_division<span class="tok-op">=</span><span class="tok-number">0</span>))
+
+ConfusionMatrixDisplay.<span class="tok-call">from_predictions</span>(y_test, tree_pred, display_labels<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>])
+plt.<span class="tok-call">title</span>(<span class="tok-string">&#x27;Decision tree — stayed / left confusion matrix&#x27;</span>)
+plt.<span class="tok-call">show</span>()</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 43 lines</button>
+</figure>
+
+</section>
+
+<section id="tree">
+  <p class="sec-num">5</p>
+  <h2>Reading the tree</h2>
+  <p class="say">The tree asks four yes/no questions, and the first one it picks is years since last promotion.</p>
+  <div class="stat">
+    <span class="stat-num">0.485</span>
+    <span class="stat-label">importance of years since last promotion. The training gap follows at 0.103 and overtime at 0.096, and everything else is under 0.09.</span>
+  </div>
+
+  <figure class="wide">
+    <div class="scroll-x">
+      <img src="assets/tree.png" alt="The fitted decision tree of depth 4, showing each split, the class counts at each node and the predicted class at each leaf.">
+    </div>
+    <figcaption>The fitted tree. Scroll sideways on a phone.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The tree's three strongest inputs, out of the 37 features</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col" class="n">Importance</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Years since last promotion</td><td class="n">0.485</td></tr>
+        <tr><td>Training gap</td><td class="n">0.103</td></tr>
+        <tr><td>Overtime</td><td class="n">0.096</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>One employee scored through the tree: 27 years old, two years at the company, promoted last year, no overtime, one of two trainings taken. The tree predicts this person leaves, with probability 0.931. Change the trainings taken to zero and the same tree answers stayed at 0.0. One input moves the answer from 0.93 to 0.00, which is worth knowing before a score like this is used on a real person.</p>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code>fig, ax <span class="tok-op">=</span> plt.<span class="tok-call">subplots</span>(figsize<span class="tok-op">=</span>(<span class="tok-number">22</span>, <span class="tok-number">9</span>))
+<span class="tok-call">plot_tree</span>(tree, feature_names<span class="tok-op">=</span>X.<span class="tok-attr">columns</span>, class_names<span class="tok-op">=</span>[<span class="tok-string">&#x27;stayed&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span>],
+          filled<span class="tok-op">=</span><span class="tok-kw">True</span>, rounded<span class="tok-op">=</span><span class="tok-kw">True</span>, fontsize<span class="tok-op">=</span><span class="tok-number">6</span>, ax<span class="tok-op">=</span>ax)
+plt.<span class="tok-call">title</span>(<span class="tok-string">&#x27;Attrition decision tree&#x27;</span>)
+plt.<span class="tok-call">show</span>()
+
+importance <span class="tok-op">=</span> pd.<span class="tok-call">Series</span>(tree.<span class="tok-attr">feature_importances_</span>, index<span class="tok-op">=</span>X.<span class="tok-attr">columns</span>).<span class="tok-call">sort_values</span>(ascending<span class="tok-op">=</span><span class="tok-kw">False</span>)
+importance.<span class="tok-call">head</span>(<span class="tok-number">10</span>).<span class="tok-builtin">round</span>(<span class="tok-number">3</span>)</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 8 lines</button>
+</figure>
+
+</section>
+
+<section id="try">
+  <p class="sec-num">6</p>
+  <h2>Score an employee</h2>
+  <p class="say">The same tree, running in this page: move one input and the answer changes.</p>
+
+  <div class="panel">
+    <form id="score-form" class="controls" autocomplete="off">
+      <div class="row">
+        <label for="in-ysp">Years since last promotion</label>
+        <input type="number" id="in-ysp" min="0" max="20" step="1" value="1">
+      </div>
+      <div class="row">
+        <label for="in-yac">Years at the company</label>
+        <input type="number" id="in-yac" min="0" max="40" step="1" value="2">
+      </div>
+      <div class="row two">
+        <div>
+          <label for="in-offered">Trainings offered</label>
+          <input type="number" id="in-offered" min="0" max="6" step="1" value="2">
+        </div>
+        <div>
+          <label for="in-taken">Trainings taken</label>
+          <input type="number" id="in-taken" min="0" max="6" step="1" value="1">
+        </div>
+      </div>
+      <p class="gap-line">Training gap: <strong id="gap-readout">1</strong></p>
+      <div class="row">
+        <label for="in-overtime">Works overtime</label>
+        <select id="in-overtime">
+          <option value="no" selected>No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="in-education">Education level, 1 to 5</label>
+        <input type="number" id="in-education" min="1" max="5" step="1" value="3">
+      </div>
+      <button type="button" id="reset-row">Back to the notebook example</button>
+    </form>
+
+    <div class="output">
+      <span class="out-label">Chance of leaving</span>
+      <span class="out-num" id="out-prob">0.931</span>
+      <p class="out-line" id="out-line">Predicted to leave</p>
+      <p class="path-title">The path the tree took</p>
+      <ol class="path" id="out-path"></ol>
+    </div>
+  </div>
+
+  <p>The row starts at the notebook's example employee: 27 years old, salary 58,000, one year in the most recent role, one year with the current manager, single, a software engineer in the technology department, self and manager ratings of 4, satisfaction scores of 4 and 3, 8 km from work, no stock options. Anything not shown on the left stays at those values. Set trainings taken to 0 and the same tree answers 0.0, stayed.</p>
+  <p class="note">Stock option level is fixed at 0 here because this tree never splits on it, even though the factor table shows the link. The splits are written into the page, so it scores with no server and no connection.</p>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code><span class="tok-comment"># one new employee, described the way HR would describe them</span>
+new_employee <span class="tok-op">=</span> pd.<span class="tok-call">DataFrame</span>([{
+    <span class="tok-string">&#x27;Age&#x27;</span>: <span class="tok-number">27</span>, <span class="tok-string">&#x27;DistanceFromHome&#x27;</span>: <span class="tok-number">8</span>, <span class="tok-string">&#x27;Education&#x27;</span>: <span class="tok-number">3</span>, <span class="tok-string">&#x27;Salary&#x27;</span>: <span class="tok-number">58000</span>,
+    <span class="tok-string">&#x27;StockOptionLevel&#x27;</span>: <span class="tok-number">0</span>, <span class="tok-string">&#x27;YearsAtCompany&#x27;</span>: <span class="tok-number">2</span>, <span class="tok-string">&#x27;YearsInMostRecentRole&#x27;</span>: <span class="tok-number">1</span>,
+    <span class="tok-string">&#x27;YearsSinceLastPromotion&#x27;</span>: <span class="tok-number">1</span>, <span class="tok-string">&#x27;YearsWithCurrManager&#x27;</span>: <span class="tok-number">1</span>,
+    <span class="tok-string">&#x27;SelfRating&#x27;</span>: <span class="tok-number">4</span>, <span class="tok-string">&#x27;ManagerRating&#x27;</span>: <span class="tok-number">4</span>, <span class="tok-string">&#x27;EnvironmentSatisfaction&#x27;</span>: <span class="tok-number">4</span>,
+    <span class="tok-string">&#x27;JobSatisfaction&#x27;</span>: <span class="tok-number">4</span>, <span class="tok-string">&#x27;RelationshipSatisfaction&#x27;</span>: <span class="tok-number">3</span>, <span class="tok-string">&#x27;WorkLifeBalance&#x27;</span>: <span class="tok-number">3</span>,
+    <span class="tok-string">&#x27;TrainingOpportunitiesWithinYear&#x27;</span>: <span class="tok-number">2</span>, <span class="tok-string">&#x27;TrainingOpportunitiesTaken&#x27;</span>: <span class="tok-number">1</span>,
+    <span class="tok-string">&#x27;BusinessTravel&#x27;</span>: <span class="tok-string">&#x27;Some Travel&#x27;</span>, <span class="tok-string">&#x27;Department&#x27;</span>: <span class="tok-string">&#x27;Technology&#x27;</span>,
+    <span class="tok-string">&#x27;JobRole&#x27;</span>: <span class="tok-string">&#x27;Software Engineer&#x27;</span>, <span class="tok-string">&#x27;MaritalStatus&#x27;</span>: <span class="tok-string">&#x27;Single&#x27;</span>, <span class="tok-string">&#x27;OverTime&#x27;</span>: <span class="tok-string">&#x27;No&#x27;</span>,
+}])
+
+new_employee[<span class="tok-string">&#x27;TrainingGap&#x27;</span>] <span class="tok-op">=</span> (new_employee[<span class="tok-string">&#x27;TrainingOpportunitiesWithinYear&#x27;</span>]
+                               <span class="tok-op">-</span> new_employee[<span class="tok-string">&#x27;TrainingOpportunitiesTaken&#x27;</span>])
+new_row <span class="tok-op">=</span> pd.<span class="tok-call">get_dummies</span>(new_employee).<span class="tok-call">reindex</span>(columns<span class="tok-op">=</span>X.<span class="tok-attr">columns</span>, fill_value<span class="tok-op">=</span><span class="tok-number">0</span>)
+
+prediction <span class="tok-op">=</span> tree.<span class="tok-call">predict</span>(new_row)[<span class="tok-number">0</span>]
+chance <span class="tok-op">=</span> tree.<span class="tok-call">predict_proba</span>(new_row)[<span class="tok-number">0</span>, <span class="tok-number">1</span>]
+
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;prediction:&#x27;</span>, <span class="tok-string">&#x27;left&#x27;</span> <span class="tok-kw">if</span> prediction <span class="tok-op">==</span> <span class="tok-number">1</span> <span class="tok-kw">else</span> <span class="tok-string">&#x27;stayed&#x27;</span>)
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;probability of leaving:&#x27;</span>, <span class="tok-builtin">round</span>(chance, <span class="tok-number">3</span>))
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;reading:&#x27;</span>, <span class="tok-string">&#x27;recently promoted, and took one of the two trainings offered, which is the profile the tree reads as leaving&#x27;</span>
+      <span class="tok-kw">if</span> prediction <span class="tok-op">==</span> <span class="tok-number">1</span> <span class="tok-kw">else</span> <span class="tok-string">&#x27;this profile looks like the people who stayed&#x27;</span>)</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 23 lines</button>
+</figure>
+
+</section>
+
+<section id="why">
+  <p class="sec-num">7</p>
+  <h2>Why they leave</h2>
+  <p class="say">Overtime, stock options and the first year are where the difference sits.</p>
+  <div class="stat">
+    <span class="stat-num">34.1%</span>
+    <span class="stat-label">of the employees working overtime left, against 12.2% of those who do not.</span>
+  </div>
+
+  <figure>
+    <img src="assets/factors.png" alt="Horizontal bars of the attrition rate for each group, with the overall rate marked by a dashed red line.">
+    <figcaption>The same numbers as a chart, with the overall rate of 18.6% in red.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+      <table>
+        <caption>Attrition inside each group, against an overall rate of 18.6%</caption>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">Group</th><th scope="col" class="n">Employees</th><th scope="col" class="n">Left</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Overtime</td><td>works overtime</td><td class="n">372</td><td class="n">34.1%</td></tr>
+          <tr><td>Overtime</td><td>does not</td><td class="n">899</td><td class="n">12.2%</td></tr>
+          <tr><td>Stock options</td><td>none</td><td class="n">555</td><td class="n">27.7%</td></tr>
+          <tr><td>Stock options</td><td>first level</td><td class="n">508</td><td class="n">11.0%</td></tr>
+          <tr><td>Tenure</td><td>first year</td><td class="n">175</td><td class="n">69.1%</td></tr>
+          <tr><td>Tenure</td><td>2 to 3 years</td><td class="n">265</td><td class="n">18.5%</td></tr>
+          <tr><td>Tenure</td><td>4 to 6 years</td><td class="n">345</td><td class="n">13.3%</td></tr>
+          <tr><td>Tenure</td><td>7 to 10 years</td><td class="n">486</td><td class="n">4.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <p>A chi-square test of overtime against attrition gives 81.78 with one degree of freedom and p ≈ 1.5 × 10⁻¹⁹, so the gap between 34.1% and 12.2% is not chance in this sample.</p>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code><span class="tok-comment"># pearson for two numbers, chi-square for a category against attrition</span>
+r, p <span class="tok-op">=</span> <span class="tok-call">pearsonr</span>(data[<span class="tok-string">&#x27;Age&#x27;</span>], data[<span class="tok-string">&#x27;Salary&#x27;</span>])
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;pearson r (age, salary):&#x27;</span>, <span class="tok-builtin">round</span>(r, <span class="tok-number">3</span>), <span class="tok-string">&#x27;| p:&#x27;</span>, <span class="tok-builtin">round</span>(p, <span class="tok-number">6</span>))
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;covariance:&#x27;</span>, <span class="tok-builtin">round</span>(data[[<span class="tok-string">&#x27;Age&#x27;</span>, <span class="tok-string">&#x27;Salary&#x27;</span>]].<span class="tok-call">cov</span>().<span class="tok-attr">iloc</span>[<span class="tok-number">0</span>, <span class="tok-number">1</span>], <span class="tok-number">1</span>))
+
+<span class="tok-kw">for</span> col <span class="tok-kw">in</span> [<span class="tok-string">&#x27;Department&#x27;</span>, <span class="tok-string">&#x27;OverTime&#x27;</span>]:
+    counts <span class="tok-op">=</span> pd.<span class="tok-call">crosstab</span>(data[col], data[<span class="tok-string">&#x27;Attrition&#x27;</span>])
+    chi2, pval, dof, expected <span class="tok-op">=</span> <span class="tok-call">chi2_contingency</span>(counts)
+    <span class="tok-builtin">print</span>(<span class="tok-string">&#x27;\n&#x27;</span>, col, <span class="tok-string">&#x27;x attrition&#x27;</span>)
+    <span class="tok-builtin">print</span>(counts)
+    <span class="tok-builtin">print</span>(<span class="tok-string">&#x27;chi2&#x27;</span>, <span class="tok-builtin">round</span>(chi2, <span class="tok-number">3</span>), <span class="tok-string">&#x27;df&#x27;</span>, dof, <span class="tok-string">&#x27;p&#x27;</span>, <span class="tok-builtin">round</span>(pval, <span class="tok-number">6</span>))
+
+table_data <span class="tok-op">=</span> data.<span class="tok-call">assign</span>(Tenure<span class="tok-op">=</span>pd.<span class="tok-call">cut</span>(data[<span class="tok-string">&#x27;YearsAtCompany&#x27;</span>], [<span class="tok-op">-</span><span class="tok-number">1</span>, <span class="tok-number">1</span>, <span class="tok-number">3</span>, <span class="tok-number">6</span>, <span class="tok-number">10</span>],
+                                       labels<span class="tok-op">=</span>[<span class="tok-string">&#x27;0-1&#x27;</span>, <span class="tok-string">&#x27;2-3&#x27;</span>, <span class="tok-string">&#x27;4-6&#x27;</span>, <span class="tok-string">&#x27;7-10&#x27;</span>]))
+
+factors <span class="tok-op">=</span> [<span class="tok-string">&#x27;OverTime&#x27;</span>, <span class="tok-string">&#x27;StockOptionLevel&#x27;</span>, <span class="tok-string">&#x27;Tenure&#x27;</span>]
+rows <span class="tok-op">=</span> []
+<span class="tok-kw">for</span> col <span class="tok-kw">in</span> factors:
+    <span class="tok-kw">for</span> level, group <span class="tok-kw">in</span> table_data.<span class="tok-call">groupby</span>(col, observed<span class="tok-op">=</span><span class="tok-kw">True</span>):
+        left <span class="tok-op">=</span> <span class="tok-number">100</span> <span class="tok-op">*</span> (group[<span class="tok-string">&#x27;Attrition&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Yes&#x27;</span>).<span class="tok-call">mean</span>()
+        rows.<span class="tok-call">append</span>([<span class="tok-string">f&#x27;{col}: {level}&#x27;</span>, <span class="tok-builtin">len</span>(group), <span class="tok-builtin">round</span>(left, <span class="tok-number">1</span>)])
+
+table <span class="tok-op">=</span> pd.<span class="tok-call">DataFrame</span>(rows, columns<span class="tok-op">=</span>[<span class="tok-string">&#x27;group&#x27;</span>, <span class="tok-string">&#x27;employees&#x27;</span>, <span class="tok-string">&#x27;attrition_pct&#x27;</span>]).<span class="tok-call">set_index</span>(<span class="tok-string">&#x27;group&#x27;</span>)
+table</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 24 lines</button>
+</figure>
+
+</section>
+
+<section id="groups">
+  <p class="sec-num">8</p>
+  <h2>Groups and rules</h2>
+  <p class="say">Left to itself, the data separates the employees into three groups, and the youngest one loses a third of its people.</p>
+  <div class="stat">
+    <span class="stat-num">4.26</span>
+    <span class="stat-label">lift on the strongest rule: first year and no stock options leads to left, with 79.4% confidence.</span>
+  </div>
+
+  <figure>
+    <img src="assets/clusters.png" alt="Three bar charts comparing the three clusters by average age, average salary and average years at the company.">
+    <figcaption>K-means with k=3 on the five numeric columns, silhouette score 0.339.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="stack">
+      <caption>The three clusters, in the order of the chart above</caption>
+      <thead>
+        <tr><th scope="col">Cluster</th><th scope="col" class="n">Employees</th><th scope="col" class="n">Left</th><th scope="col" class="n">Average age</th><th scope="col" class="n">Average tenure</th><th scope="col" class="n">Average salary</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">0, higher paid</td>
+          <td class="n" data-label="Employees">169</td>
+          <td class="n" data-label="Left">10.7%</td>
+          <td class="n" data-label="Average age">37.8</td>
+          <td class="n" data-label="Average tenure">4.4 years</td>
+          <td class="n" data-label="Average salary">$322,226</td>
+        </tr>
+        <tr>
+          <td class="name">1, youngest and largest</td>
+          <td class="n" data-label="Employees">662</td>
+          <td class="n" data-label="Left">29.9%</td>
+          <td class="n" data-label="Average age">24.2</td>
+          <td class="n" data-label="Average tenure">3.3 years</td>
+          <td class="n" data-label="Average salary">$65,776</td>
+        </tr>
+        <tr>
+          <td class="name">2, long-tenured</td>
+          <td class="n" data-label="Employees">440</td>
+          <td class="n" data-label="Left">4.8%</td>
+          <td class="n" data-label="Average age">34.8</td>
+          <td class="n" data-label="Average tenure">8.4 years</td>
+          <td class="n" data-label="Average salary">$106,551</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="scroll-x">
+      <img src="assets/rules.png" alt="Bar chart of the six strongest association rules ranked by lift, with the lift of 1 marked by a dashed red line.">
+    </div>
+    <figcaption>The six strongest rules that end in "left", ranked by lift. Scroll sideways on a phone.</figcaption>
+  </figure>
+
+  <p>Of the employees in their first year who hold no stock options, 79.4% left. That group is 6.4% of the data, and the rule has a lift of 4.26, which means it is 4.26 times better than guessing the base rate. No other rule comes close.</p>
+<figure class="code-panel">
+  <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
+  <div class="code-body">
+    <pre class="code"><code><span class="tok-comment"># three groups, the silhouette that justifies them, and the attrition inside each group</span>
+Z <span class="tok-op">=</span> <span class="tok-call">StandardScaler</span>().<span class="tok-call">fit_transform</span>(data[NUM])
+km <span class="tok-op">=</span> <span class="tok-call">KMeans</span>(n_clusters<span class="tok-op">=</span><span class="tok-number">3</span>, random_state<span class="tok-op">=</span><span class="tok-number">42</span>, n_init<span class="tok-op">=</span><span class="tok-number">10</span>)
+clusters <span class="tok-op">=</span> km.<span class="tok-call">fit_predict</span>(Z)
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;silhouette score:&#x27;</span>, <span class="tok-builtin">round</span>(<span class="tok-builtin">float</span>(<span class="tok-call">silhouette_score</span>(Z, clusters)), <span class="tok-number">3</span>))
+
+profile <span class="tok-op">=</span> data[NUM].<span class="tok-call">copy</span>()
+profile[<span class="tok-string">&#x27;cluster&#x27;</span>] <span class="tok-op">=</span> clusters
+profile[<span class="tok-string">&#x27;left&#x27;</span>] <span class="tok-op">=</span> (data[<span class="tok-string">&#x27;Attrition&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Yes&#x27;</span>).<span class="tok-attr">values</span>
+summary <span class="tok-op">=</span> profile.<span class="tok-call">groupby</span>(<span class="tok-string">&#x27;cluster&#x27;</span>)[NUM].<span class="tok-call">mean</span>().<span class="tok-builtin">round</span>(<span class="tok-number">1</span>)
+summary[<span class="tok-string">&#x27;attrition_pct&#x27;</span>] <span class="tok-op">=</span> (<span class="tok-number">100</span> <span class="tok-op">*</span> profile.<span class="tok-call">groupby</span>(<span class="tok-string">&#x27;cluster&#x27;</span>)[<span class="tok-string">&#x27;left&#x27;</span>].<span class="tok-call">mean</span>()).<span class="tok-builtin">round</span>(<span class="tok-number">1</span>)
+<span class="tok-builtin">print</span>(summary)
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;sizes:&#x27;</span>, profile[<span class="tok-string">&#x27;cluster&#x27;</span>].<span class="tok-call">value_counts</span>().<span class="tok-call">sort_index</span>().<span class="tok-call">to_dict</span>())
+
+<span class="tok-kw">for</span> k <span class="tok-kw">in</span> <span class="tok-builtin">range</span>(<span class="tok-number">2</span>, <span class="tok-number">7</span>):
+    labels <span class="tok-op">=</span> <span class="tok-call">KMeans</span>(n_clusters<span class="tok-op">=</span>k, random_state<span class="tok-op">=</span><span class="tok-number">42</span>, n_init<span class="tok-op">=</span><span class="tok-number">10</span>).<span class="tok-call">fit_predict</span>(Z)
+    <span class="tok-builtin">print</span>(<span class="tok-string">&#x27;k&#x27;</span>, k, <span class="tok-string">&#x27;silhouette&#x27;</span>, <span class="tok-builtin">round</span>(<span class="tok-builtin">float</span>(<span class="tok-call">silhouette_score</span>(Z, labels)), <span class="tok-number">3</span>))
+
+summary[[<span class="tok-string">&#x27;Age&#x27;</span>, <span class="tok-string">&#x27;Salary&#x27;</span>, <span class="tok-string">&#x27;YearsAtCompany&#x27;</span>]].<span class="tok-call">plot</span>(kind<span class="tok-op">=</span><span class="tok-string">&#x27;bar&#x27;</span>, subplots<span class="tok-op">=</span><span class="tok-kw">True</span>, layout<span class="tok-op">=</span>(<span class="tok-number">1</span>, <span class="tok-number">3</span>),
+                                                 figsize<span class="tok-op">=</span>(<span class="tok-number">10</span>, <span class="tok-number">3.5</span>), legend<span class="tok-op">=</span><span class="tok-kw">False</span>)
+plt.<span class="tok-call">tight_layout</span>()
+plt.<span class="tok-call">show</span>()
+
+<span class="tok-comment"># apriori on the conditions that describe each employee</span>
+<span class="tok-kw">def</span> <span class="tok-call">basket</span>(row):
+    items <span class="tok-op">=</span> []
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;OverTime&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Yes&#x27;</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;overtime&#x27;</span>)
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;BusinessTravel&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Frequent Traveller&#x27;</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;frequent travel&#x27;</span>)
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;MaritalStatus&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Single&#x27;</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;single&#x27;</span>)
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;YearsAtCompany&#x27;</span>] <span class="tok-op">&lt;=</span> <span class="tok-number">1</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;first year&#x27;</span>)
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;StockOptionLevel&#x27;</span>] <span class="tok-op">==</span> <span class="tok-number">0</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;no stock options&#x27;</span>)
+    <span class="tok-kw">if</span> row[<span class="tok-string">&#x27;Attrition&#x27;</span>] <span class="tok-op">==</span> <span class="tok-string">&#x27;Yes&#x27;</span>:
+        items.<span class="tok-call">append</span>(<span class="tok-string">&#x27;left&#x27;</span>)
+    <span class="tok-kw">return</span> items
+
+transactions <span class="tok-op">=</span> [<span class="tok-call">basket</span>(row) <span class="tok-kw">for</span> _, row <span class="tok-kw">in</span> data.<span class="tok-call">iterrows</span>()]
+encoder <span class="tok-op">=</span> <span class="tok-call">TransactionEncoder</span>()
+basket_table <span class="tok-op">=</span> pd.<span class="tok-call">DataFrame</span>(encoder.<span class="tok-call">fit</span>(transactions).<span class="tok-call">transform</span>(transactions),
+                            columns<span class="tok-op">=</span>encoder.<span class="tok-attr">columns_</span>)
+
+frequent <span class="tok-op">=</span> <span class="tok-call">apriori</span>(basket_table, min_support<span class="tok-op">=</span><span class="tok-number">0.05</span>, use_colnames<span class="tok-op">=</span><span class="tok-kw">True</span>)
+rules <span class="tok-op">=</span> <span class="tok-call">association_rules</span>(frequent, metric<span class="tok-op">=</span><span class="tok-string">&#x27;confidence&#x27;</span>, min_threshold<span class="tok-op">=</span><span class="tok-number">0.25</span>)
+left_rules <span class="tok-op">=</span> (rules[rules[<span class="tok-string">&#x27;consequents&#x27;</span>].<span class="tok-call">apply</span>(<span class="tok-kw">lambda</span> s: <span class="tok-string">&#x27;left&#x27;</span> <span class="tok-kw">in</span> s)]
+              .<span class="tok-call">sort_values</span>(<span class="tok-string">&#x27;lift&#x27;</span>, ascending<span class="tok-op">=</span><span class="tok-kw">False</span>))
+left_rules[<span class="tok-string">&#x27;rule&#x27;</span>] <span class="tok-op">=</span> (left_rules[<span class="tok-string">&#x27;antecedents&#x27;</span>].<span class="tok-call">apply</span>(<span class="tok-kw">lambda</span> s: <span class="tok-string">&#x27;, &#x27;</span>.<span class="tok-call">join</span>(<span class="tok-builtin">sorted</span>(s)))
+                      <span class="tok-op">+</span> <span class="tok-string">&#x27; -&gt; &#x27;</span> <span class="tok-op">+</span> left_rules[<span class="tok-string">&#x27;consequents&#x27;</span>].<span class="tok-call">apply</span>(<span class="tok-kw">lambda</span> s: <span class="tok-string">&#x27;, &#x27;</span>.<span class="tok-call">join</span>(<span class="tok-builtin">sorted</span>(s))))
+<span class="tok-builtin">print</span>(<span class="tok-string">&#x27;frequent itemsets:&#x27;</span>, <span class="tok-builtin">len</span>(frequent), <span class="tok-string">&#x27;| rules that end in left:&#x27;</span>, <span class="tok-builtin">len</span>(left_rules))
+<span class="tok-builtin">print</span>(left_rules[[<span class="tok-string">&#x27;rule&#x27;</span>, <span class="tok-string">&#x27;support&#x27;</span>, <span class="tok-string">&#x27;confidence&#x27;</span>, <span class="tok-string">&#x27;lift&#x27;</span>]].<span class="tok-call">head</span>(<span class="tok-number">8</span>).<span class="tok-call">to_string</span>(index<span class="tok-op">=</span><span class="tok-kw">False</span>))
+
+top <span class="tok-op">=</span> left_rules.<span class="tok-call">head</span>(<span class="tok-number">6</span>).<span class="tok-call">sort_values</span>(<span class="tok-string">&#x27;lift&#x27;</span>)
+fig, ax <span class="tok-op">=</span> plt.<span class="tok-call">subplots</span>(figsize<span class="tok-op">=</span>(<span class="tok-number">8</span>, <span class="tok-number">3.5</span>))
+ax.<span class="tok-call">barh</span>(top[<span class="tok-string">&#x27;rule&#x27;</span>], top[<span class="tok-string">&#x27;lift&#x27;</span>], color<span class="tok-op">=</span><span class="tok-string">&#x27;#3b6ea8&#x27;</span>)
+ax.<span class="tok-call">axvline</span>(<span class="tok-number">1</span>, color<span class="tok-op">=</span><span class="tok-string">&#x27;crimson&#x27;</span>, linestyle<span class="tok-op">=</span><span class="tok-string">&#x27;--&#x27;</span>)
+ax.<span class="tok-builtin">set</span>(xlabel<span class="tok-op">=</span><span class="tok-string">&#x27;lift&#x27;</span>, ylabel<span class="tok-op">=</span><span class="tok-string">&#x27;&#x27;</span>, title<span class="tok-op">=</span><span class="tok-string">&#x27;strongest rules&#x27;</span>)
+plt.<span class="tok-call">tight_layout</span>()
+plt.<span class="tok-call">show</span>()</code></pre>
+  </div>
+  <button class="code-toggle" type="button" aria-expanded="false">Show all 61 lines</button>
+</figure>
+
+</section>
+
+<section id="actions">
+  <p class="sec-num">9</p>
+  <h2>What to do</h2>
+  <p class="say">Four things to do, and all of them are aimed at the first year.</p>
+  <div class="stat">
+    <span class="stat-num">69.1%</span>
+    <span class="stat-label">of first-year employees left, against 4.3% of those past seven years.</span>
+  </div>
+
+  <ol class="recs">
+    <li><strong>Put the effort into the first year.</strong> Whatever the exit interviews say, the first twelve months is where the losses are.</li>
+    <li><strong>Treat overtime as a warning sign, not a habit.</strong> 34.1% against 12.2%, and the chi-square test says the gap is real.</li>
+    <li><strong>Give stock options where the budget allows.</strong> 27.7% of employees with none left, against 11.0% at the first level.</li>
+    <li><strong>Work the tree's list, not the whole workforce.</strong> It catches 51 of 59 leavers and flags 43 of 259 who stay, so HR gets a short list to call.</li>
+  </ol>
+</section>
+
+<section id="limits">
+  <p class="sec-num">10</p>
+  <h2>What this cannot tell you</h2>
+  <p class="say">These are associations in one company's records, not causes.</p>
+  <div class="stat">
+    <span class="stat-num">1,125</span>
+    <span class="stat-label">rows where the hire date and the review date disagree, so the model uses the recorded years instead of the dates.</span>
+  </div>
+
+  <ul>
+    <li>Nothing here shows that the promotion gap makes people leave. It shows the two move together in this company.</li>
+    <li>1,271 of the 1,470 employees are in the model. The rest have no usable review record, and nothing here describes them.</li>
+    <li>The first-year rate of 69.1% sits far above everything else in the data. The case claims the pattern, not its reason.</li>
+    <li>The test set holds 59 leavers, and one depth-4 tree moves from 0.931 to 0.0 on a single input. The scores order people usefully; they are not calibrated probabilities.</li>
+    <li>Salary is skewed and one cluster is a small group of 169 very high earners, so averages across clusters say little about a typical employee.</li>
+  </ul>
+</section>
+
+<section id="files">
+  <p class="sec-num">11</p>
+  <h2>The notebook and the slides</h2>
+  <p class="say">Everything on this page comes from the notebook, which runs end to end on the three CSV files.</p>
+
+  <ul class="files">
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_attrition_final.ipynb">HR_attrition_final.ipynb</a><span class="what">The full case study, 26 sections, with the charts.</span></li>
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_Attrition_Data_Mining_Deck.pptx">HR_Attrition_Data_Mining_Deck.pptx</a><span class="what">The slides, kept as a backup for the discussion.</span></li>
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition">The repository</a><span class="what">The notebook, the slides and the three CSV files.</span></li>
+  </ul>
+</section>
+
+<section id="team">
+  <p class="sec-num">12</p>
+  <h2>The team</h2>
+  <ol class="team" dir="rtl">
+    <li><span class="team-name" lang="ar">ابانوب جورج مرقص نعمان</span><span class="team-id">240100231</span></li>
+    <li><span class="team-name" lang="ar">محمود علي محمود بدران</span><span class="team-id">240100064</span></li>
+    <li><span class="team-name" lang="ar">يوأنس جرجس ولسن جرجس</span><span class="team-id">240100244</span></li>
+    <li><span class="team-name" lang="ar">يوسف حمدي ميخائيل فريد</span><span class="team-id">240100765</span></li>
+    <li><span class="team-name" lang="ar">يوسف هاني ربيع علي</span><span class="team-id">240100744</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Data Mining course project, December 2026.</p>
+  <p>Every number on this page comes from running the notebook above on the three CSV files in the same repository.</p>
+</footer>
+
+</main>
+
+
+
+<script src="assets/score.js?v=3"></script>
+<script src="assets/motion.js?v=3"></script>
+
+<script src="assets/i18n-ar.js?v=3"></script>
+<script src="assets/ui.js?v=3"></script>
+</body>
+</html>

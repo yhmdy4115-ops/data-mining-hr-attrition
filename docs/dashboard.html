@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<title>Dashboard: employee attrition, from the notebook</title>
+<meta name="description" content="Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="dashboard.css?v=3">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<div id="bg-art" aria-hidden="true">
+  <img class="bg-a" src="assets/bg-grid.svg" alt="">
+  <img class="bg-b" src="assets/bg-scatter.svg" alt="">
+  <img class="bg-c" src="assets/bg-dist.svg" alt="">
+</div>
+
+
+<nav id="nav" aria-label="Sections">
+  <div class="nav-tools" role="group" aria-label="Section list">
+    <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
+  </div>
+  <p class="nav-title">Dashboard</p>
+  <ol>
+    <li class="nav-back"><a href="index.html"><span aria-hidden="true">&larr;</span>The case study</a></li>
+    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
+    <li><a href="#data"><span>1</span>The data</a></li>
+    <li><a href="#models"><span>2</span>The models</a></li>
+    <li><a href="#why"><span>3</span>Why they leave</a></li>
+    <li><a href="#segments"><span>4</span>The segments</a></li>
+    <li><a href="#simulate"><span>5</span>Try the tree</a></li>
+    <li><a href="#limits"><span>6</span>The limits</a></li>
+  </ol>
+</nav>
+<div class="float-bar">
+  <div class="float-tool float-theme" role="group" aria-label="Theme">
+    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label label-for-light">Light</span><span class="tool-label label-for-dark">Dark</span></button>
+  </div>
+  <div class="float-tool float-lang" role="group" aria-label="Language">
+    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language"><span class="tool-label label-for-en" lang="ar" dir="rtl">العربية</span><span class="tool-label label-for-ar">English</span></button>
+  </div>
+</div>
+
+<button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
+
+<main>
+
+<header>
+  <p class="kicker">Data Mining course project</p>
+  <h1>Dashboard: the notebook on one screen</h1>
+  <p class="lede">Every chart and table from HR_attrition_final.ipynb, grouped by the question it answers: the data, the models, why people leave, the segments, and what this cannot tell you.</p>
+  <p class="note">On a phone the wide charts scroll sideways.</p>
+  <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<section id="top" aria-label="Headline numbers">
+  <div class="tiles">
+    <div class="tile">
+      <span class="tile-num">1,470</span>
+      <span class="tile-label">employees in the record</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num">237</span>
+      <span class="tile-label">of them left</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num">16.1%</span>
+      <span class="tile-label">attrition in the record</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num">1,271</span>
+      <span class="tile-label">employees in the model</span>
+    </div>
+    <div class="tile">
+      <span class="tile-num">37</span>
+      <span class="tile-label">features per employee</span>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <p class="sec-num">1</p>
+  <h2>The data</h2>
+  <p class="say">One salary column explains most of what is awkward in this file.</p>
+
+  <div class="cards">
+    <article class="card wide">
+      <p class="card-h">Salary across the 1,271 employees in the model</p>
+      <figure>
+        <div class="scroll-x">
+          <img src="assets/dash-salary.png" alt="Left: a box plot of salary with a long tail of outliers up to 547,000. Right: a histogram of salary showing a steep peak under 100,000 and a thin tail to 547,000.">
+        </div>
+      </figure>
+      <p class="cap"><b>$73,653</b> median salary against a mean of $113,991, with the highest paid employee at $547,204. The mean sits above most of the file, so averages over salary describe almost nobody.</p>
+    </article>
+
+    <article class="card wide">
+      <p class="card-h">What was wrong with the file before modelling</p>
+      <div class="kv">
+        <div class="kv-item">
+          <span class="kv-num">6,843</span>
+          <span class="kv-label">reviews in the raw file, up to 12 per person</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">134</span>
+          <span class="kv-label">exact duplicate rows</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">14</span>
+          <span class="kv-label">spellings for a handful of departments</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">921</span>
+          <span class="kv-label">empty cells</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">186</span>
+          <span class="kv-label">employees labelled both ways inside their own reviews</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">1,271</span>
+          <span class="kv-label">rows left after integration, cleaning and the 37 features</span>
+        </div>
+      </div>
+      <p class="cap"><b>186</b> employees carry two different attrition labels in their own reviews, so the label is taken from the employee table and the review file is used only for its scores.</p>
+    </article>
+  </div>
+</section>
+
+<section id="models">
+  <p class="sec-num">2</p>
+  <h2>The models</h2>
+  <p class="say">Three classifiers on one split, and the tree is the one that finds the leavers.</p>
+
+  <div class="cards cards--wideleft">
+    <article class="card">
+      <p class="card-h">Model comparison, 25% test set</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption>318 employees in the test set, 59 of whom left. Precision and recall are read for the leaver class.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col" class="n">Accuracy</th>
+              <th scope="col" class="n">Precision</th>
+              <th scope="col" class="n">Recall</th>
+              <th scope="col" class="n">Caught</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">Always "stayed"</td>
+              <td class="n" data-label="Accuracy">81.4%</td>
+              <td class="n" data-label="Precision">0.00</td>
+              <td class="n" data-label="Recall">0.00</td>
+              <td class="n" data-label="Caught">0 of 59</td>
+            </tr>
+            <tr>
+              <td class="name">K-nearest neighbours, k=5</td>
+              <td class="n" data-label="Accuracy">86.8%</td>
+              <td class="n" data-label="Precision">0.63</td>
+              <td class="n" data-label="Recall">0.68</td>
+              <td class="n" data-label="Caught">40 of 59</td>
+            </tr>
+            <tr>
+              <td class="name">Gaussian naive Bayes</td>
+              <td class="n" data-label="Accuracy">72.6%</td>
+              <td class="n" data-label="Precision">0.37</td>
+              <td class="n" data-label="Recall">0.70</td>
+              <td class="n" data-label="Caught">41 of 59</td>
+            </tr>
+            <tr>
+              <td class="name">Decision tree, depth 4</td>
+              <td class="n" data-label="Accuracy">84.0%</td>
+              <td class="n" data-label="Precision">0.54</td>
+              <td class="n" data-label="Recall">0.86</td>
+              <td class="n" data-label="Caught">51 of 59</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>51 of 59</b> leavers caught by the tree, against 40 for k-nearest neighbours and 41 for naive Bayes. Answering "stayed" every time already scores 81.4%.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">The tree's confusion matrix</p>
+      <figure>
+        <img src="assets/dash-tree-cm.png" alt="Confusion matrix for the decision tree: 216 stayers predicted stayed, 43 stayers predicted left, 8 leavers predicted stayed, 51 leavers predicted left.">
+      </figure>
+      <p class="cap"><b>43</b> of the 259 people who stayed are flagged as leaving. That is the price of catching 51 of the 59 leavers, and it is still a short list to work through.</p>
+    </article>
+
+    <article class="card wide">
+      <p class="card-h">The fitted decision tree</p>
+      <figure>
+        <div class="scroll-x">
+          <img src="assets/dash-tree.png" alt="The fitted decision tree of depth 4: the root splits on years since last promotion at 1.5, then training gap, trainings taken, education, job role, years at the company, job satisfaction, self rating, distance from home, manager rating and relationship satisfaction, with the class counts and predicted class at every leaf.">
+        </div>
+      </figure>
+      <p class="cap">The first question is <b>1.5 years</b> since the last promotion, and its left branch is where the leavers go: training gap, then trainings taken. The leaves are small at this size: scroll sideways, or <a href="assets/dash-tree.png" target="_blank" rel="noopener">open the tree full size</a> to read them.</p>
+    </article>
+
+    <article class="card wide">
+      <p class="card-h">Feature importance, top 10 of the 37 features</p>
+      <div class="fi">
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Years since last promotion</span><span class="fi-val">0.485</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:100%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Training gap</span><span class="fi-val">0.103</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:21.2%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Works overtime</span><span class="fi-val">0.096</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:19.8%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Trainings taken</span><span class="fi-val">0.089</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:18.4%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Trainings offered</span><span class="fi-val">0.063</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:13.0%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Job satisfaction</span><span class="fi-val">0.042</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:8.7%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Years at the company</span><span class="fi-val">0.036</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:7.4%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Distance from home</span><span class="fi-val">0.030</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:6.2%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Manager rating</span><span class="fi-val">0.030</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:6.2%"></span></div>
+        </div>
+        <div class="fi-item">
+          <div class="fi-top"><span class="fi-name">Relationship satisfaction</span><span class="fi-val">0.021</span></div>
+          <div class="fi-track"><span class="fi-fill" style="width:4.3%"></span></div>
+        </div>
+      </div>
+      <p class="cap"><b>0.485</b> for years since last promotion alone. The other 36 features share 0.515, and the 27 below the top ten add up to 0.005.</p>
+    </article>
+  </div>
+</section>
+
+<section id="why">
+  <p class="sec-num">3</p>
+  <h2>Why they leave</h2>
+  <p class="say">Overtime, stock options and the first year are where the difference sits.</p>
+
+  <div class="cards cards--wideleft">
+    <article class="card wide">
+      <p class="card-h">Attrition inside each group, against the overall rate of 18.6%</p>
+      <figure class="narrow">
+        <div class="scroll-x">
+          <img src="assets/dash-factors.png" alt="Horizontal bars of attrition percentage for overtime, stock option level and tenure groups, with the overall rate of 18.6% marked by a dashed red line. Tenure of one year or less is the longest bar at 69.1%.">
+        </div>
+      </figure>
+      <p class="cap"><b>69.1%</b> of employees in their first year left, against 4.3% of those past seven years. Overtime splits 34.1% from 12.2%, and no stock options 27.7% from 11.0%.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">The same numbers as a table</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption>Attrition inside each group, out of 1,271 employees in the model</caption>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col" class="n">Employees</th><th scope="col" class="n">Left</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Overtime: works overtime</td><td class="n" data-label="Employees">372</td><td class="n" data-label="Left">34.1%</td></tr>
+            <tr><td class="name">Overtime: does not</td><td class="n" data-label="Employees">899</td><td class="n" data-label="Left">12.2%</td></tr>
+            <tr><td class="name">Stock options: none</td><td class="n" data-label="Employees">555</td><td class="n" data-label="Left">27.7%</td></tr>
+            <tr><td class="name">Stock options: first level</td><td class="n" data-label="Employees">508</td><td class="n" data-label="Left">11.0%</td></tr>
+            <tr><td class="name">Stock options: second level</td><td class="n" data-label="Employees">138</td><td class="n" data-label="Left">8.7%</td></tr>
+            <tr><td class="name">Stock options: third level</td><td class="n" data-label="Employees">70</td><td class="n" data-label="Left">21.4%</td></tr>
+            <tr><td class="name">Tenure: first year</td><td class="n" data-label="Employees">175</td><td class="n" data-label="Left">69.1%</td></tr>
+            <tr><td class="name">Tenure: 2 to 3 years</td><td class="n" data-label="Employees">265</td><td class="n" data-label="Left">18.5%</td></tr>
+            <tr><td class="name">Tenure: 4 to 6 years</td><td class="n" data-label="Employees">345</td><td class="n" data-label="Left">13.3%</td></tr>
+            <tr><td class="name">Tenure: 7 to 10 years</td><td class="n" data-label="Employees">486</td><td class="n" data-label="Left">4.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>34.1%</b> against 12.2% for overtime is the widest split outside tenure, and the groups add up to the 1,271 employees in the model.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">The test behind the overtime gap</p>
+      <div class="kv">
+        <div class="kv-item">
+          <span class="kv-num">81.78</span>
+          <span class="kv-label">chi-square</span>
+        </div>
+        <div class="kv-item">
+          <span class="kv-num">1</span>
+          <span class="kv-label">degree of freedom</span>
+        </div>
+        <div class="kv-item full">
+          <span class="kv-num">&lt; 0.001</span>
+          <span class="kv-label">p value</span>
+        </div>
+      </div>
+      <p style="margin-top: 22px;">The test compares the overtime groups against the overall rate. A value of 81.78 on one degree of freedom would almost never turn up by chance: the exact p is <span class="nowrap">1.5 &times; 10<sup>-19</sup></span>.</p>
+      <p class="cap">So the gap between <b>34.1%</b> and 12.2% is not sampling noise. It says the two move together in this company; it does not say the overtime causes the leaving.</p>
+    </article>
+  </div>
+</section>
+
+<section id="segments">
+  <p class="sec-num">4</p>
+  <h2>The segments</h2>
+  <p class="say">Left to itself, the data separates the employees into three groups, and the youngest one loses a third of its people.</p>
+
+  <div class="cards cards--wideleft">
+    <article class="card wide">
+      <p class="card-h">K-means with k=3 on the five numeric columns</p>
+      <figure>
+        <div class="scroll-x">
+          <img src="assets/dash-clusters.png" alt="Three bar charts comparing the three clusters on average age, average salary and average years at the company. Cluster 0 has the highest salary, cluster 1 the lowest age and salary, cluster 2 the longest tenure.">
+        </div>
+      </figure>
+      <p class="cap"><b>29.9%</b> of the 662 employees in cluster 1 left, against 10.7% in the high-salary cluster and 4.8% in the long-tenured one.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">The three clusters</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption>In the order of the chart above</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cluster</th>
+              <th scope="col" class="n">Employees</th>
+              <th scope="col" class="n">Left</th>
+              <th scope="col" class="n">Avg age</th>
+              <th scope="col" class="n">Avg tenure</th>
+              <th scope="col" class="n">Avg salary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">0, higher paid</td>
+              <td class="n" data-label="Employees">169</td>
+              <td class="n" data-label="Left">10.7%</td>
+              <td class="n" data-label="Avg age">37.8</td>
+              <td class="n" data-label="Avg tenure">4.4 years</td>
+              <td class="n" data-label="Avg salary">$322,226</td>
+            </tr>
+            <tr>
+              <td class="name">1, youngest and largest</td>
+              <td class="n" data-label="Employees">662</td>
+              <td class="n" data-label="Left">29.9%</td>
+              <td class="n" data-label="Avg age">24.2</td>
+              <td class="n" data-label="Avg tenure">3.3 years</td>
+              <td class="n" data-label="Avg salary">$65,776</td>
+            </tr>
+            <tr>
+              <td class="name">2, long-tenured</td>
+              <td class="n" data-label="Employees">440</td>
+              <td class="n" data-label="Left">4.8%</td>
+              <td class="n" data-label="Avg age">34.8</td>
+              <td class="n" data-label="Avg tenure">8.4 years</td>
+              <td class="n" data-label="Avg salary">$106,551</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Silhouette <b>0.339</b> at k=3, against 0.321 for two groups, 0.277 for four, 0.257 for five and 0.256 for six.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">PCA: the five numeric columns in two components</p>
+      <figure>
+        <div class="scroll-x">
+          <img src="assets/dash-pca.png" alt="Scatter plot of the employees on the first two principal components, coloured yellow for leavers and purple for stayers. The leavers sit mostly on the low side of the first component.">
+        </div>
+      </figure>
+      <p class="cap">The two components keep <b>69.9%</b> of the variance, 47.0% in the first and 22.9% in the second. The leavers sit at the low end of the first component rather than in a cloud of their own.</p>
+    </article>
+
+    <article class="card wide">
+      <p class="card-h">Association rules that end in "left"</p>
+      <figure>
+        <div class="scroll-x">
+          <img src="assets/dash-rules.png" alt="Bar chart of the six strongest association rules ranked by lift, from 4.26 down to about 3.8, with the lift of 1 marked by a dashed red line.">
+        </div>
+      </figure>
+      <div class="table-wrap" style="margin-top: 22px;">
+        <table class="stack">
+          <caption>16 rules end in "left". These are the five with the highest lift.</caption>
+          <thead>
+            <tr><th scope="col">Rule</th><th scope="col" class="n">Support</th><th scope="col" class="n">Confidence</th><th scope="col" class="n">Lift</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">first year, no stock options &rarr; left</td><td class="n" data-label="Support">6.4%</td><td class="n" data-label="Confidence">79.4%</td><td class="n" data-label="Lift">4.26</td></tr>
+            <tr><td class="name">overtime, single &rarr; left, no stock options</td><td class="n" data-label="Support">5.1%</td><td class="n" data-label="Confidence">49.6%</td><td class="n" data-label="Lift">4.10</td></tr>
+            <tr><td class="name">first year &rarr; left, single</td><td class="n" data-label="Support">5.5%</td><td class="n" data-label="Confidence">40.0%</td><td class="n" data-label="Lift">3.97</td></tr>
+            <tr><td class="name">first year, single &rarr; left</td><td class="n" data-label="Support">5.5%</td><td class="n" data-label="Confidence">72.2%</td><td class="n" data-label="Lift">3.87</td></tr>
+            <tr><td class="name">no stock options, overtime &rarr; left, single</td><td class="n" data-label="Support">5.1%</td><td class="n" data-label="Confidence">38.9%</td><td class="n" data-label="Lift">3.86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><b>79.4%</b> of the employees in their first year with no stock options left, and the rule has a lift of 4.26 on 6.4% of the data. No other rule comes close.</p>
+    </article>
+  </div>
+</section>
+
+<section id="simulate">
+  <p class="sec-num">5</p>
+  <h2>Try the tree yourself</h2>
+  <p class="say">Type a number in any row and the score below recalculates as you type.</p>
+
+  <div class="sim">
+    <div class="card sim-in">
+      <p class="card-h">The employee</p>
+      <div class="table-wrap">
+        <table class="sim-table">
+          <caption>The nine inputs this tree actually splits on. Everything else stays at the notebook's example row.</caption>
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col" class="n">Value</th><th scope="col" class="n">Range</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Years since last promotion</td><td class="n"><input type="number" id="dt-ysp" value="1" min="0" max="15" step="1" inputmode="numeric"></td><td class="n">0 to 15</td></tr>
+            <tr><td class="name">Years at the company</td><td class="n"><input type="number" id="dt-yac" value="2" min="0" max="40" step="1" inputmode="numeric"></td><td class="n">0 to 40</td></tr>
+            <tr><td class="name">Trainings offered</td><td class="n"><input type="number" id="dt-offered" value="2" min="0" max="6" step="1" inputmode="numeric"></td><td class="n">0 to 6</td></tr>
+            <tr><td class="name">Trainings taken</td><td class="n"><input type="number" id="dt-taken" value="1" min="0" max="6" step="1" inputmode="numeric"></td><td class="n">0 to 6</td></tr>
+            <tr><td class="name">Education level</td><td class="n"><input type="number" id="dt-education" value="3" min="1" max="5" step="1" inputmode="numeric"></td><td class="n">1 to 5</td></tr>
+            <tr><td class="name">Distance from home</td><td class="n"><input type="number" id="dt-distance" value="8" min="1" max="29" step="1" inputmode="numeric"></td><td class="n">1 to 29</td></tr>
+            <tr><td class="name">Job satisfaction</td><td class="n"><input type="number" id="dt-satisfaction" value="4" min="1" max="4" step="1" inputmode="numeric"></td><td class="n">1 to 4</td></tr>
+            <tr><td class="name">Stock option level</td><td class="n"><input type="number" id="dt-stock" value="0" min="0" max="3" step="1" inputmode="numeric"></td><td class="n">0 to 3</td></tr>
+            <tr><td class="name">Works overtime</td><td class="n"><select id="dt-overtime"><option value="no">No</option><option value="yes">Yes</option></select></td><td class="n">yes or no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><button type="button" id="dt-reset">Back to the notebook example</button></p>
+    </div>
+
+    <div class="card sim-out">
+      <p class="card-h">The tree's answer</p>
+      <span class="out-num" id="dt-prob">0.931</span>
+      <p class="out-line" id="dt-line">Predicted to leave</p>
+      <p class="kv-label">Training gap: <b id="dt-gap">1</b></p>
+      <p class="card-h">The first question it asks</p>
+      <p id="dt-why">Years since last promotion = 1, at or below 1.5, go left</p>
+      <p class="cap">The tree is the one fitted in the notebook and it runs here, in this page, with no server. A score is an ordering, not a calibrated probability: 0.931 means "this looks like the leavers in the training set", not "93.1% of people like this leave".</p>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <p class="sec-num">5</p>
+  <h2>The limits</h2>
+  <p class="say">These are associations in one company's records, not causes.</p>
+
+  <div class="cards">
+    <article class="card">
+      <p class="card-h">What this cannot tell you</p>
+      <ul>
+        <li>Nothing here shows that the promotion gap makes people leave. It shows the two move together in this company.</li>
+        <li>190 employees have no usable review record, so nothing here describes them.</li>
+        <li>The hire dates disagree with the review dates, so tenure comes from the recorded years at the company and the dates are not used.</li>
+        <li>The first-year rate of 69.1% sits far above everything else in the data. The case claims the pattern, not its reason.</li>
+        <li>Salary is skewed and one cluster is 169 very high earners, so averages across clusters say little about a typical employee.</li>
+        <li>The test set holds 59 leavers, and the scores order people usefully rather than giving calibrated probabilities.</li>
+      </ul>
+      <p class="cap"><b>190</b> employees are outside the model, so every rate on this page is a rate over 1,271 people, not over the whole company.</p>
+    </article>
+
+    <article class="card">
+      <p class="card-h">One input, two answers</p>
+      <div class="big-pair"><span>0.931</span><i>&rarr;</i><span>0.000</span></div>
+      <p>The notebook scores one employee through the tree: 27 years old, two years at the company, promoted last year, no overtime, one of two trainings taken. The tree answers "leaves" with probability 0.931. Set the trainings taken to zero and the same tree answers "stayed" at 0.000.</p>
+      <p>Stock option level stays at 0 in that example because this tree never splits on it, even though the factor table shows the link.</p>
+      <p class="cap">One input moves the answer from <b>0.93</b> to <b>0.00</b>, which is worth knowing before a score like this is used on a real person.</p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <p>Data Mining course project, December 2026. <a class="back-link" href="index.html">Back to the case study</a>.</p>
+  <p>Every chart and number on this page comes from HR_attrition_final.ipynb, run on the three CSV files in the same repository.</p>
+</footer>
+
+</main>
+
+
+
+<script src="assets/motion.js?v=3"></script>
+
+<script src="assets/score.js?v=3"></script>
+<script src="assets/dash-table.js?v=3"></script>
+<script src="assets/i18n-ar.js?v=3"></script>
+<script src="assets/ui.js?v=3"></script>
+</body>
+</html>
