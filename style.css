@@ -47,7 +47,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(1100px 700px at 78% -8%, rgba(69, 168, 255, 0.16), transparent 62%),
+    radial-gradient(1100px 700px at 78% -8%, rgba(69, 168, 255, 0.07), transparent 64%),
     var(--page-bg);
   background-attachment: fixed;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -1563,9 +1563,9 @@ figure:not(.code-panel) > img[src*="cm-tree"],
 
 :root {
   --page-bg:
-    radial-gradient(900px 600px at 8% 8%, rgba(123, 107, 255, 0.14), transparent 60%),
-    radial-gradient(1200px 900px at 60% 105%, rgba(255, 63, 110, 0.10), transparent 65%),
-    linear-gradient(180deg, #070c18 0%, #04060d 42%, #060a14 100%);
+    radial-gradient(900px 600px at 8% 8%, rgba(123, 107, 255, 0.05), transparent 62%),
+    radial-gradient(1200px 900px at 60% 105%, rgba(255, 63, 110, 0.035), transparent 66%),
+    linear-gradient(180deg, #04060c 0%, #010204 45%, #03050a 100%);
   --page-grid:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
@@ -1622,9 +1622,9 @@ figure:not(.code-panel) > img[src*="cm-tree"],
   color-scheme: light;
 
   --page-bg:
-    radial-gradient(900px 600px at 8% 8%, rgba(123, 107, 255, 0.07), transparent 60%),
-    radial-gradient(1200px 900px at 60% 105%, rgba(255, 63, 110, 0.05), transparent 65%),
-    linear-gradient(180deg, #ffffff 0%, #f5f7fc 55%, #eef2f9 100%);
+    radial-gradient(900px 600px at 8% 8%, rgba(123, 107, 255, 0.05), transparent 62%),
+    radial-gradient(1200px 900px at 60% 105%, rgba(255, 63, 110, 0.035), transparent 66%),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fd 55%, #f1f4fa 100%);
   --grid-line: rgba(22, 44, 84, 0.05);
   --nav-mobile-bg: rgba(255, 255, 255, 0.94);
   --tool-bg: rgba(22, 44, 84, 0.05);
@@ -2045,84 +2045,78 @@ html[lang="ar"] .label-for-ar { display: inline; }
   position: absolute;
   display: block;
   height: auto;
-  opacity: 0.17;
-  filter: saturate(0.85);
+  width: min(52vw, 760px);
+  opacity: 0.5;
+  filter: saturate(0.8);
 }
 
 #bg-art .bg-a { top: 3%; right: -5%; width: min(44vw, 600px); }
 #bg-art .bg-b { top: 46%; left: -7%; width: min(40vw, 520px); }
 #bg-art .bg-c { bottom: -4%; right: 1%; width: min(42vw, 540px); }
 
-[data-theme="light"] #bg-art img { opacity: 0.13; filter: saturate(0.7) contrast(1.05); }
+[data-theme="light"] #bg-art img { opacity: 0.34; filter: saturate(0.55) contrast(1.05); }
 
 @media (max-width: 900px) {
-  #bg-art .bg-a { top: 34%; right: -26%; width: 86vw; opacity: 0.15; }
-  #bg-art .bg-b { top: 54%; left: -28%; width: 88vw; opacity: 0.13; }
+  #bg-art .bg-a { top: 34%; right: -26%; width: 96vw; opacity: 0.42; }
+  #bg-art .bg-b { top: 56%; left: -30%; width: 104vw; opacity: 0.36; }
   #bg-art .bg-c { display: none; }
   .hero-art-img img { width: 100%; opacity: 0.8; }
 }
 
-/* ---------- the two display toggles ----------
-   Language and theme are separate controls with a place of their own, clear of
-   the section list, so neither can be mistaken for the other. */
-.float-tool {
+/* ---------- the bar the two display controls live on ----------
+   One slim bar across the content area, its own background and a hairline,
+   the theme button at the start end and the language button at the end end.
+   The page is padded down by the bar's height, so nothing ever passes under
+   it at any scroll position. */
+.float-bar {
   position: fixed;
+  top: 0;
+  left: var(--nav-w);
+  right: 0;
   z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 62px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--nav-mobile-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
+
+[dir="rtl"] .float-bar { left: 0; right: var(--nav-w); }
+.nav-collapsed .float-bar { left: 0; }
+[dir="rtl"].nav-collapsed .float-bar { right: 0; }
+
+.float-tool { display: flex; align-items: center; }
 
 .float-tool .tool-btn {
-  flex: 0 0 auto;
-  padding: 10px 15px;
-  border-radius: 999px;
-  border-color: var(--rule-strong);
-  background: var(--tool-bg);
-  box-shadow: var(--shadow-card);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  padding: 9px 15px;
+  border-radius: 9px;
+  box-shadow: none;
 }
 
-/* the wrapper only matters on a phone, where it becomes the slim row under
-   the section strip; on a wide screen it has no box of its own */
-.float-bar { display: contents; }
-
-/* theme at the start of the content area, language at the far end: two
-   separate places, both along the top, neither near the section list */
-.float-theme { top: 14px; left: calc(var(--nav-w) + 20px); }
-[dir="rtl"] .float-theme { left: auto; right: calc(var(--nav-w) + 20px); }
-
-.nav-collapsed .float-theme { left: 20px; }
-[dir="rtl"].nav-collapsed .float-theme { left: auto; right: 20px; }
-
-.float-lang { top: 14px; right: 20px; }
-[dir="rtl"] .float-lang { right: auto; left: 20px; }
+@media (min-width: 901px) {
+  body { padding-top: 62px; }
+  /* the button that brings the list back would otherwise sit under the bar */
+  .nav-collapsed #nav-show { top: 72px; }
+}
 
 @media (max-width: 900px) {
-  /* one slim row pinned under the section strip, both controls on it, so
-     nothing ever scrolls underneath them */
+  /* on a phone the bar is the slim row under the section strip; it is in the
+     flow there, so the content already starts below it */
   .float-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
     position: sticky;
     top: var(--nav-h, 105px);
-    z-index: 38;
-    margin: 0;
-    padding: 8px 14px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--nav-mobile-bg);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-
-  .float-tool, .float-theme, .float-lang,
-  [dir="rtl"] .float-theme, [dir="rtl"] .float-lang {
-    position: static;
-    top: auto;
-    bottom: auto;
     left: auto;
     right: auto;
+    height: auto;
+    padding: 8px 14px;
+    z-index: 38;
   }
+  [dir="rtl"] .float-bar { left: auto; right: auto; }
 }
 
 /* his own column names, in the code and in the strings he writes them in */
@@ -2150,13 +2144,6 @@ body::before {
     radial-gradient(760px 520px at 88% 6%, rgba(167,139,250,0.16), transparent 70%),
     radial-gradient(680px 460px at 8% 32%, rgba(56,225,195,0.14), transparent 72%),
     radial-gradient(900px 600px at 60% 96%, rgba(255,77,141,0.07), transparent 74%);
-}
-
-/* ---------- the gutter the two display toggles live in ----------
-   On a wide screen the toggles sit in the page's end margin, so the content
-   column stops short of them and nothing ever passes underneath. */
-@media (min-width: 901px) {
-  main { padding-inline-end: 122px; }
 }
 
 /* mirrored, so on an Arabic page the figures stay on the quiet side too */

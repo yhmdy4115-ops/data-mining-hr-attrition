@@ -7,16 +7,16 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Dashboard: employee attrition, from the notebook</title>
 <meta name="description" content="Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="dashboard.css?v=2">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
 <div id="bg-art" aria-hidden="true">
-  <img class="bg-a" src="assets/art-tree.png" alt="">
-  <img class="bg-b" src="assets/art-corr.png" alt="">
-  <img class="bg-c" src="assets/art-clusters.png" alt="">
+  <img class="bg-a" src="assets/bg-grid.svg" alt="">
+  <img class="bg-b" src="assets/bg-scatter.svg" alt="">
+  <img class="bg-c" src="assets/bg-dist.svg" alt="">
 </div>
 
 
@@ -495,11 +495,11 @@
 
 
 
-<script src="assets/motion.js"></script>
+<script src="assets/motion.js?v=2"></script>
 
-<script src="assets/score.js"></script>
-<script src="assets/dash-table.js"></script>
-<script src="assets/i18n-ar.js"></script>
-<script src="assets/ui.js"></script>
+<script src="assets/score.js?v=2"></script>
+<script src="assets/dash-table.js?v=2"></script>
+<script src="assets/i18n-ar.js?v=2"></script>
+<script src="assets/ui.js?v=2"></script>
 </body>
 </html>
