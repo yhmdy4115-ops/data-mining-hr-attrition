@@ -4,6 +4,11 @@
    and the Python inside the code panels is never touched. */
 (function () {
   var AR = {
+ "Repository": "المستودع",
+ "The repository on GitHub": "المستودع على GitHub",
+ "The notebook and the three files:": "الدفتر والملفات الثلاثة:",
+ "open the repository on GitHub": "افتح المستودع على GitHub",
+ ", or go straight to": "، أو اذهب مباشرةً إلى",
  "Remove this cell": "احذف هذه الخلية",
  "Waiting for the Python engine to finish starting…": "في انتظار انتهاء تشغيل محرّك بايثون…",
  "New Cell": "خلية جديدة",
