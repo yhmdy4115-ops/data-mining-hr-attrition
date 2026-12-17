@@ -7,6 +7,7 @@
 <meta name="description" content="Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="dashboard.css">
+<script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 
@@ -29,6 +30,7 @@
   <h1>Dashboard: the notebook on one screen</h1>
   <p class="lede">Every chart and table from HR_attrition_final.ipynb, grouped by the question it answers: the data, the models, why people leave, the segments, and what this cannot tell you.</p>
   <p class="note">On a phone the wide charts scroll sideways.</p>
+  <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
 <section id="top" aria-label="Headline numbers">
@@ -425,31 +427,7 @@
 
 </main>
 
-<script>
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
-  var sections = links
-    .map(function (a) { return a.getAttribute('href'); })
-    .filter(function (h) { return h && h.charAt(0) === '#'; })
-    .map(function (h) { return document.querySelector(h); });
-  function setActive(id) {
-    links.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-    });
-  }
-  if ('IntersectionObserver' in window) {
-    var seen = {};
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
-      var best = null, bestRatio = 0;
-      sections.forEach(function (s) { if (s && seen[s.id] > bestRatio) { bestRatio = seen[s.id]; best = s.id; } });
-      if (best) setActive(best);
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.5, 1] });
-    sections.forEach(function (s) { if (s) obs.observe(s); });
-  }
-  setActive('data');
-})();
-</script>
+<script src="assets/motion.js"></script>
 
 </body>
 </html>
