@@ -228,11 +228,11 @@ The limits are part of the result, not a footnote.
 
 | # | name | student ID | part |
 | --- | --- | --- | --- |
-| 1 | ابانوب جورج مرقص نعمان | 240100231 | cells 1 to 5 (sections 1 to 4): setup and imports, loading the three files, understanding the data, KDD stage 1 integration |
-| 2 | محمود علي محمود بدران | 240100064 | cells 6 to 11 (sections 5 to 10): KDD stage 2 cleaning, the TrainingGap feature, the feature matrix and the target, salary statistics, correlation and chi-square, distances between employees |
-| 3 | يوأنس جرجس ولسن جرجس | 240100244 | cells 12 to 17 (sections 11 to 16): scaling, bins and sampling, PCA, salary regression, KNN and Gaussian Naive Bayes, the model comparison |
-| 4 | يوسف حمدي ميخائيل فريد | 240100765 | cells 18 to 23 (sections 17 to 21): Bernoulli Naive Bayes, the decision tree, its interpretation and feature importance, scoring a new employee, entropy and information gain |
-| 5 | يوسف هاني ربيع علي | 240100744 | cells 24 to 27 (sections 22 to 24): K-means, association rules, attrition by factor table and chart |
+| 1 | يوسف هاني ربيع علي | 240100744 | cells 1 to 5 (sections 1 to 4): setup and imports, loading the three files, understanding the data, KDD stage 1 integration |
+| 2 | محمود علي محمود بدران | 240100064 | cells 19, 20, 21, 23 and 25 (sections 18 to 21 and 23): the decision tree, plotting it and reading its feature importance, entropy and information gain, association rules with apriori |
+| 3 | ابانوب جورج مرقص نعمان | 240100231 | cells 18, 22, 24, 26 and 27 (sections 17, 20, 22 and 24): Bernoulli Naive Bayes, scoring a new employee, K-means, attrition by factor table and chart |
+| 4 | يوأنس جرجس ولسن جرجس | 240100244 | cells 12 to 17 (sections 11 to 16): scaling, bins and sampling, PCA, salary regression, KNN and Gaussian Naive Bayes, the model comparison |
+| 5 | يوسف حمدي ميخائيل فريد | 240100765 | cells 6 to 11 (sections 5 to 10): KDD stage 2 cleaning, the TrainingGap feature, the feature matrix and the target, salary statistics, correlation and chi-square, distances between employees |
 
 ## What is in the repository
 
