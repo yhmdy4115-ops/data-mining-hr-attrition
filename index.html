@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
 <link rel="stylesheet" href="style.css">
@@ -12,6 +13,11 @@
 <body>
 
 <nav id="nav" aria-label="Sections">
+  <div class="nav-tools" role="group" aria-label="Display options">
+    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label">Light</span></button>
+    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language" lang="ar"><span class="tool-label">العربية</span></button>
+    <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
+  </div>
   <p class="nav-title">Employee attrition</p>
   <ol>
     <li><a href="#question"><span>1</span>The question</a></li>
@@ -27,8 +33,10 @@
     <li><a href="#files"><span>11</span>Files</a></li>
     <li><a href="#team"><span>12</span>Team</a></li>
     <li><a href="dashboard.html"><span aria-hidden="true">&rarr;</span>Dashboard</a></li>
+    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
   </ol>
 </nav>
+<button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
 
 <main>
 
@@ -660,5 +668,7 @@ plt.<span class="tok-call">show</span>()</code></pre>
 <script src="assets/score.js"></script>
 <script src="assets/motion.js"></script>
 
+<script src="assets/i18n-ar.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

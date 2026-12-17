@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Dashboard: employee attrition, from the notebook</title>
 <meta name="description" content="Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.">
 <link rel="stylesheet" href="style.css">
@@ -13,16 +14,24 @@
 <body>
 
 <nav id="nav" aria-label="Sections">
+  <div class="nav-tools" role="group" aria-label="Display options">
+    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label">Light</span></button>
+    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language" lang="ar"><span class="tool-label">العربية</span></button>
+    <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
+  </div>
   <p class="nav-title">Dashboard</p>
   <ol>
     <li class="nav-back"><a href="index.html"><span aria-hidden="true">&larr;</span>The case study</a></li>
+    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
     <li><a href="#data"><span>1</span>The data</a></li>
     <li><a href="#models"><span>2</span>The models</a></li>
     <li><a href="#why"><span>3</span>Why they leave</a></li>
     <li><a href="#segments"><span>4</span>The segments</a></li>
-    <li><a href="#limits"><span>5</span>The limits</a></li>
+    <li><a href="#simulate"><span>5</span>Try the tree</a></li>
+    <li><a href="#limits"><span>6</span>The limits</a></li>
   </ol>
 </nav>
+<button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
 
 <main>
 
@@ -392,6 +401,48 @@
   </div>
 </section>
 
+<section id="simulate">
+  <p class="sec-num">5</p>
+  <h2>Try the tree yourself</h2>
+  <p class="say">Type a number in any row and the score below recalculates as you type.</p>
+
+  <div class="sim">
+    <div class="card sim-in">
+      <p class="card-h">The employee</p>
+      <div class="table-wrap">
+        <table class="sim-table">
+          <caption>The nine inputs this tree actually splits on. Everything else stays at the notebook's example row.</caption>
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col" class="n">Value</th><th scope="col" class="n">Range</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Years since last promotion</td><td class="n"><input type="number" id="dt-ysp" value="1" min="0" max="15" step="1" inputmode="numeric"></td><td class="n">0 to 15</td></tr>
+            <tr><td class="name">Years at the company</td><td class="n"><input type="number" id="dt-yac" value="2" min="0" max="40" step="1" inputmode="numeric"></td><td class="n">0 to 40</td></tr>
+            <tr><td class="name">Trainings offered</td><td class="n"><input type="number" id="dt-offered" value="2" min="0" max="6" step="1" inputmode="numeric"></td><td class="n">0 to 6</td></tr>
+            <tr><td class="name">Trainings taken</td><td class="n"><input type="number" id="dt-taken" value="1" min="0" max="6" step="1" inputmode="numeric"></td><td class="n">0 to 6</td></tr>
+            <tr><td class="name">Education level</td><td class="n"><input type="number" id="dt-education" value="3" min="1" max="5" step="1" inputmode="numeric"></td><td class="n">1 to 5</td></tr>
+            <tr><td class="name">Distance from home</td><td class="n"><input type="number" id="dt-distance" value="8" min="1" max="29" step="1" inputmode="numeric"></td><td class="n">1 to 29</td></tr>
+            <tr><td class="name">Job satisfaction</td><td class="n"><input type="number" id="dt-satisfaction" value="4" min="1" max="4" step="1" inputmode="numeric"></td><td class="n">1 to 4</td></tr>
+            <tr><td class="name">Stock option level</td><td class="n"><input type="number" id="dt-stock" value="0" min="0" max="3" step="1" inputmode="numeric"></td><td class="n">0 to 3</td></tr>
+            <tr><td class="name">Works overtime</td><td class="n"><select id="dt-overtime"><option value="no">No</option><option value="yes">Yes</option></select></td><td class="n">yes or no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap"><button type="button" id="dt-reset">Back to the notebook example</button></p>
+    </div>
+
+    <div class="card sim-out">
+      <p class="card-h">The tree's answer</p>
+      <span class="out-num" id="dt-prob">0.931</span>
+      <p class="out-line" id="dt-line">Predicted to leave</p>
+      <p class="kv-label">Training gap: <b id="dt-gap">1</b></p>
+      <p class="card-h">The first question it asks</p>
+      <p id="dt-why">Years since last promotion = 1, at or below 1.5, go left</p>
+      <p class="cap">The tree is the one fitted in the notebook and it runs here, in this page, with no server. A score is an ordering, not a calibrated probability: 0.931 means "this looks like the leavers in the training set", not "93.1% of people like this leave".</p>
+    </div>
+  </div>
+</section>
+
 <section id="limits">
   <p class="sec-num">5</p>
   <h2>The limits</h2>
@@ -430,5 +481,9 @@
 
 <script src="assets/motion.js"></script>
 
+<script src="assets/score.js"></script>
+<script src="assets/dash-table.js"></script>
+<script src="assets/i18n-ar.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

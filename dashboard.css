@@ -8,7 +8,7 @@
 
 #nav li.nav-back a { color: var(--cool-3); font-weight: 600; }
 
-#nav li.nav-back a:hover { color: #ffffff; }
+#nav li.nav-back a:hover { color: var(--ink-strong); }
 
 /* ---------- headline tiles ---------- */
 
@@ -26,8 +26,8 @@
   border-radius: 16px;
   background:
     radial-gradient(280px 140px at 50% -20%, rgba(69, 168, 255, 0.20), transparent 70%),
-    linear-gradient(180deg, rgba(18, 28, 49, 0.95), rgba(8, 14, 26, 0.85));
-  box-shadow: 0 40px 90px -70px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    var(--s-panel-hi);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   transition: transform 0.45s var(--ease-out), border-color 0.3s;
 }
@@ -58,7 +58,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   font-weight: 800;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: var(--ink-strong);
 }
 
 .tile-label {
@@ -87,12 +87,12 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   border-radius: 18px;
   background:
     radial-gradient(520px 220px at 100% 0%, rgba(123, 107, 255, 0.12), transparent 65%),
-    linear-gradient(180deg, rgba(16, 26, 46, 0.92), rgba(7, 12, 23, 0.9));
-  box-shadow: 0 50px 110px -80px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    var(--s-panel);
+  box-shadow: var(--shadow-code);
   transition: border-color 0.3s, transform 0.5s var(--ease-out);
 }
 
-.card:hover { border-color: rgba(126, 158, 224, 0.34); }
+.card:hover { border-color: var(--rule-strong); }
 
 .card.wide { grid-column: 1 / -1; }
 
@@ -106,7 +106,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #9db1d2;
+  color: var(--text-3);
   line-height: 1.4;
 }
 
@@ -117,7 +117,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   width: 100%;
   height: auto;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--plate);
 }
 
 .card figure.narrow img {
@@ -134,7 +134,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
   padding-top: 16px;
   font-size: 0.95rem;
   line-height: 1.55;
-  color: #b0bfd8;
+  color: var(--text-2);
 }
 
 .cap b {
@@ -152,7 +152,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
 
 .card table { font-size: 0.93rem; }
 
-.card .table-wrap { border-radius: 12px; background: rgba(6, 11, 21, 0.6); }
+.card .table-wrap { border-radius: 12px; background: var(--s-inset); }
 
 .card caption { font-size: 0.82rem; padding: 14px 16px 10px; }
 
@@ -189,7 +189,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
 .fi-name {
   font-size: 0.95rem;
   line-height: 1.3;
-  color: #dbe6f8;
+  color: var(--text-2);
 }
 
 .fi-val {
@@ -203,7 +203,7 @@ html.motion .tile:not(.in)::after { transform: scaleX(0); }
 .fi-track {
   height: 8px;
   border-radius: 4px;
-  background: rgba(126, 158, 224, 0.14);
+  background: var(--rule-soft);
   overflow: hidden;
 }
 
@@ -239,7 +239,7 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -273,7 +273,7 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
   font-weight: 800;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: var(--ink-strong);
 }
 
 .big-pair i {
@@ -342,49 +342,49 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
 :root { color-scheme: dark; }
 
 .card {
-  border-color: rgba(126, 158, 224, 0.16);
+  border-color: var(--rule);
   background:
     radial-gradient(520px 220px at 100% 0%, rgba(123, 107, 255, 0.10), transparent 65%),
-    linear-gradient(180deg, rgba(14, 22, 38, 0.9), rgba(7, 12, 22, 0.85));
+    var(--s-panel);
 }
 
-.card-h { color: #a7b8d6; }
+.card-h { color: var(--text-3); }
 
-.card p, .card li, .card td { color: #c3cfe4; }
+.card p, .card li, .card td { color: var(--text); }
 
-.card caption { color: #a9b9d6; }
+.card caption { color: var(--text-3); }
 
 .card .table-wrap {
-  border: 1px solid rgba(126, 158, 224, 0.16);
+  border: 1px solid var(--rule);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(11, 18, 32, 0.85), rgba(6, 10, 19, 0.8));
+  background: var(--s-soft);
   box-shadow: none;
 }
 
 .card .table-wrap caption {
   padding: 14px 16px 10px;
-  border-bottom: 1px solid rgba(126, 158, 224, 0.14);
-  background: rgba(4, 7, 14, 0.35);
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--s-inset);
 }
 
-.cap { color: #b3c2da; }
+.cap { color: var(--text-2); }
 
 .tile {
-  border-color: rgba(126, 158, 224, 0.18);
+  border-color: var(--rule);
   background:
     radial-gradient(280px 140px at 50% -20%, rgba(69, 168, 255, 0.18), transparent 70%),
-    linear-gradient(180deg, rgba(16, 25, 44, 0.95), rgba(7, 12, 22, 0.9));
+    var(--s-panel-hi);
 }
 
-.tile-label { color: #94a5c3; }
+.tile-label { color: var(--muted); }
 
 .kv-item {
-  border: 1px solid rgba(126, 158, 224, 0.14);
+  border: 1px solid var(--rule-soft);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(12, 19, 34, 0.8), rgba(6, 10, 19, 0.75));
+  background: var(--s-soft);
 }
 
-.kv-label { color: #94a5c3; }
+.kv-label { color: var(--muted); }
 
 .big-pair span { font-weight: 800; font-variant-numeric: tabular-nums; }
 
@@ -397,8 +397,8 @@ html.motion .fi-item:not(.in) .fi-fill { transform: scaleX(0); }
 figure:not(.code-panel) > img[src*="cm-tree"] {
   filter: none;
   mix-blend-mode: normal;
-  background: #ffffff;
-  box-shadow: 0 0 0 1px rgba(126, 158, 224, 0.32), 0 26px 60px -40px #000;
+  background: var(--plate);
+  box-shadow: 0 0 0 1px var(--rule-strong), var(--shadow-plate);
   max-width: 545px;
   margin: 0 auto;
   padding: 8px;
