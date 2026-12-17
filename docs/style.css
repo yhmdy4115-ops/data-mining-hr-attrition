@@ -2155,3 +2155,17 @@ body::before {
   [dir="rtl"] #bg-art .bg-a { right: auto; left: -26%; }
   [dir="rtl"] #bg-art .bg-b { left: auto; right: -28%; }
 }
+
+/* ---------- the way out to the repository ----------
+   The three files in the data table and the notebook are links to the files
+   themselves, and the repository has its own entry in the section list so it
+   can be found without scrolling to the end. */
+.ext { display: inline-block; margin-inline-start: 0.3em; font-size: 0.82em; vertical-align: 0.08em; }
+
+.gh-line { margin: 18px 0 10px; font-size: 0.95rem; line-height: 1.6; color: var(--text-2); }
+.gh-line a, .repo-link a { font-weight: 600; }
+
+.repo-link { margin: 16px 0 0; font-size: 0.95rem; }
+.repo-link .ext { margin-inline-end: 0.35em; margin-inline-start: 0; }
+
+#nav .nav-ext a { color: var(--cool-bright); }
