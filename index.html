@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee attrition: who leaves, and why</title>
+<meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="nav" aria-label="Sections">
+  <p class="nav-title">Employee attrition</p>
+  <ol>
+    <li><a href="#question"><span>1</span>The question</a></li>
+    <li><a href="#data"><span>2</span>The data</a></li>
+    <li><a href="#kdd"><span>3</span>KDD stages</a></li>
+    <li><a href="#models"><span>4</span>Models</a></li>
+    <li><a href="#tree"><span>5</span>The tree</a></li>
+    <li><a href="#try"><span>6</span>Score an employee</a></li>
+    <li><a href="#why"><span>7</span>Why they leave</a></li>
+    <li><a href="#groups"><span>8</span>Groups and rules</a></li>
+    <li><a href="#actions"><span>9</span>Actions</a></li>
+    <li><a href="#limits"><span>10</span>Limits</a></li>
+    <li><a href="#files"><span>11</span>Files</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header>
+  <p class="kicker">Data Mining course project</p>
+  <h1>Employee attrition: who leaves, and why</h1>
+  <p class="lede">One company's HR records, taken through the five KDD stages, to answer two questions: who is likely to leave, and what in the record says so before they do.</p>
+</header>
+
+<section id="question">
+  <p class="sec-num">1</p>
+  <h2>The question</h2>
+  <p class="say">People leave, and HR finds out when the notice arrives. The records already know.</p>
+  <div class="stat">
+    <span class="stat-num">16.1%</span>
+    <span class="stat-label">of the 1,470 employees left: 237 people. A replacement has to be hired and trained, and the first year is where the losses sit.</span>
+  </div>
+  <p>This project takes one company's records through the five KDD stages, builds three classifiers to score who is likely to leave, and reads the result back as plain statements about the job: overtime, stock options, and how long someone has been there.</p>
+</section>
+
+<section id="data">
+  <p class="sec-num">2</p>
+  <h2>The data, and what was wrong with it</h2>
+  <p class="say">The file is 6,843 reviews of 1,470 people, and it could not be modelled as delivered.</p>
+  <div class="stat">
+    <span class="stat-num">1,271</span>
+    <span class="stat-label">employees in the model, after integration and cleaning, with 37 features each.</span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The three files the project works from</caption>
+      <thead>
+        <tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col" class="n">Size</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Employee.csv</td><td>One row per employee, the master record</td><td class="n">1,470 employees</td></tr>
+        <tr><td>HR_merged_Data_raw.csv</td><td>Performance reviews as delivered</td><td class="n">6,843 rows, 40 columns</td></tr>
+        <tr><td>HR_merged_Data_clean.csv</td><td>The review file after the team's cleaning</td><td class="n">6,709 rows, 45 columns</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>What was wrong with the raw file:</p>
+  <ul>
+    <li>A row is one review, not one employee. The same person appears up to 12 times with the same salary, job role and label, so counting rows counts people many times over.</li>
+    <li>134 rows are exact duplicates, and the department column carries 14 spellings for a handful of departments.</li>
+    <li>921 cells are empty.</li>
+    <li>186 employees carry two different attrition labels inside their own reviews.</li>
+    <li>The hire date and the review date contradict each other on 1,125 rows, so neither date can be trusted for tenure.</li>
+    <li>Salary is strongly skewed: across the 1,470 employees the mean is $112,956 and the median $71,199, so the mean describes almost nobody.</li>
+  </ul>
+</section>
+
+<section id="kdd">
+  <p class="sec-num">3</p>
+  <h2>The five KDD stages</h2>
+  <p class="say">Five stages, each one fixing what the stage before it left behind.</p>
+  <div class="stat">
+    <span class="stat-num">37</span>
+    <span class="stat-label">features the models see: the record before anyone leaves, and nothing a manager cannot act on.</span>
+  </div>
+
+  <ol class="stages">
+    <li><strong>Selection and integration.</strong> The employee table is the master record. The eight score columns are averaged per person so each employee has one value, then the two are joined on the employee ID. Reviews with no usable date go first, 6,575 of the 6,709 remain, and 1,276 employees match. Dropping rows with missing values leaves 1,271.</li>
+    <li><strong>Cleaning.</strong> The label comes from the employee table, because the review file disagrees with itself. Tenure comes from the recorded years at the company and the dates are not used. Gender, ethnicity, state and education field are dropped, because a manager cannot act on them.</li>
+    <li><strong>Transformation.</strong> Each text column becomes one 0/1 column per category, with one category left out of each group because the others already tell you it. One feature is built: the training gap, how many of the offered trainings the employee did not take.</li>
+    <li><strong>Data mining.</strong> Three classifiers on a 75/25 split: k-nearest neighbours with k=5, Gaussian naive Bayes, and a decision tree of depth 4 with balanced class weights. Then k-means, association rules, and a linear regression that predicts salary.</li>
+    <li><strong>Evaluation and interpretation.</strong> Precision, recall and confusion matrices on the 25% test set, feature importance from the tree, a profile for each cluster, and lift for each rule.</li>
+  </ol>
+</section>
+
+<section id="models">
+  <p class="sec-num">4</p>
+  <h2>The three models compared</h2>
+  <p class="say">Three classifiers on the same split, and the tree is the one that finds the leavers.</p>
+  <div class="stat">
+    <span class="stat-num">51 of 59</span>
+    <span class="stat-label">leavers caught by the depth-4 tree in the test set, against 40 for k-nearest neighbours and 41 for Gaussian naive Bayes.</span>
+  </div>
+
+  <p>The split was 75/25, with the leaver share kept the same in both halves. The test set holds 318 employees, 59 of whom left. A model that always answers "stayed" is right 81.4% of the time, so accuracy on its own says very little.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>On the 25% test set: 318 employees, 59 leavers. Precision and recall are read for the leaver class.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col" class="n">Accuracy</th>
+          <th scope="col" class="n">Precision</th>
+          <th scope="col" class="n">Recall</th>
+          <th scope="col" class="n">Leavers caught</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Always "stayed"</td><td class="n">81.4%</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0 of 59</td></tr>
+        <tr><td>K-nearest neighbours, k=5</td><td class="n">86.8%</td><td class="n">0.63</td><td class="n">0.68</td><td class="n">40 of 59</td></tr>
+        <tr><td>Gaussian naive Bayes</td><td class="n">72.6%</td><td class="n">0.37</td><td class="n">0.70</td><td class="n">41 of 59</td></tr>
+        <tr><td>Decision tree, depth 4</td><td class="n">84.0%</td><td class="n">0.54</td><td class="n">0.86</td><td class="n">51 of 59</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="cm">
+    <img src="assets/cm-tree.png" alt="Confusion matrix for the decision tree: 216 people who stayed predicted stayed, 43 who stayed flagged as leaving, 8 leavers missed, 51 leavers caught.">
+    <figcaption>The tree's confusion matrix on the test set: 216 of 259 stayers called correctly, 43 called wrongly, 51 of 59 leavers caught, 8 missed.</figcaption>
+  </figure>
+
+  <p>The tree finds 51 of the 59 leavers and also flags 43 of the 259 people who stayed. That is the price of finding that many, and it is still a short enough list for HR to work through.</p>
+</section>
+
+<section id="tree">
+  <p class="sec-num">5</p>
+  <h2>Reading the tree</h2>
+  <p class="say">The tree asks four yes/no questions, and the first one it picks is years since last promotion.</p>
+  <div class="stat">
+    <span class="stat-num">0.485</span>
+    <span class="stat-label">importance of years since last promotion. The training gap follows at 0.103 and overtime at 0.096, and everything else is under 0.09.</span>
+  </div>
+
+  <figure class="wide">
+    <div class="scroll-x">
+      <img src="assets/tree.png" alt="The fitted decision tree of depth 4, showing each split, the class counts at each node and the predicted class at each leaf.">
+    </div>
+    <figcaption>The fitted tree. Scroll sideways on a phone.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The tree's three strongest inputs, out of the 37 features</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col" class="n">Importance</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Years since last promotion</td><td class="n">0.485</td></tr>
+        <tr><td>Training gap</td><td class="n">0.103</td></tr>
+        <tr><td>Overtime</td><td class="n">0.096</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>One employee scored through the tree: 27 years old, two years at the company, promoted last year, no overtime, one of two trainings taken. The tree predicts this person leaves, with probability 0.931. Change the trainings taken to zero and the same tree answers stayed at 0.0. One input moves the answer from 0.93 to 0.00, which is worth knowing before a score like this is used on a real person.</p>
+</section>
+
+<section id="try">
+  <p class="sec-num">6</p>
+  <h2>Score an employee</h2>
+  <p class="say">The same tree, running in this page: move one input and the answer changes.</p>
+
+  <div class="panel">
+    <form id="score-form" class="controls" autocomplete="off">
+      <div class="row">
+        <label for="in-ysp">Years since last promotion</label>
+        <input type="number" id="in-ysp" min="0" max="20" step="1" value="1">
+      </div>
+      <div class="row">
+        <label for="in-yac">Years at the company</label>
+        <input type="number" id="in-yac" min="0" max="40" step="1" value="2">
+      </div>
+      <div class="row two">
+        <div>
+          <label for="in-offered">Trainings offered</label>
+          <input type="number" id="in-offered" min="0" max="6" step="1" value="2">
+        </div>
+        <div>
+          <label for="in-taken">Trainings taken</label>
+          <input type="number" id="in-taken" min="0" max="6" step="1" value="1">
+        </div>
+      </div>
+      <p class="gap-line">Training gap: <strong id="gap-readout">1</strong></p>
+      <div class="row">
+        <label for="in-overtime">Works overtime</label>
+        <select id="in-overtime">
+          <option value="no" selected>No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="in-education">Education level, 1 to 5</label>
+        <input type="number" id="in-education" min="1" max="5" step="1" value="3">
+      </div>
+      <button type="button" id="reset-row">Back to the notebook example</button>
+    </form>
+
+    <div class="output">
+      <span class="out-label">Chance of leaving</span>
+      <span class="out-num" id="out-prob">0.931</span>
+      <p class="out-line" id="out-line">Predicted to leave</p>
+      <p class="path-title">The path the tree took</p>
+      <ol class="path" id="out-path"></ol>
+    </div>
+  </div>
+
+  <p>The row starts at the notebook's example employee: 27 years old, salary 58,000, one year in the most recent role, one year with the current manager, single, a software engineer in the technology department, self and manager ratings of 4, satisfaction scores of 4 and 3, 8 km from work, no stock options. Anything not shown on the left stays at those values. Set trainings taken to 0 and the same tree answers 0.0, stayed.</p>
+  <p class="note">Stock option level is fixed at 0 here because this tree never splits on it, even though the factor table shows the link. The splits are written into the page, so it scores with no server and no connection.</p>
+</section>
+
+<section id="why">
+  <p class="sec-num">7</p>
+  <h2>Why they leave</h2>
+  <p class="say">Overtime, stock options and the first year are where the difference sits.</p>
+  <div class="stat">
+    <span class="stat-num">34.1%</span>
+    <span class="stat-label">of the employees working overtime left, against 12.2% of those who do not.</span>
+  </div>
+
+  <figure>
+    <img src="assets/factors.png" alt="Horizontal bars of the attrition rate for each group, with the overall rate marked by a dashed red line.">
+    <figcaption>The same numbers as a chart, with the overall rate of 18.6% in red.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+      <table>
+        <caption>Attrition inside each group, against an overall rate of 18.6%</caption>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">Group</th><th scope="col" class="n">Employees</th><th scope="col" class="n">Left</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Overtime</td><td>works overtime</td><td class="n">372</td><td class="n">34.1%</td></tr>
+          <tr><td>Overtime</td><td>does not</td><td class="n">899</td><td class="n">12.2%</td></tr>
+          <tr><td>Stock options</td><td>none</td><td class="n">555</td><td class="n">27.7%</td></tr>
+          <tr><td>Stock options</td><td>first level</td><td class="n">508</td><td class="n">11.0%</td></tr>
+          <tr><td>Tenure</td><td>first year</td><td class="n">175</td><td class="n">69.1%</td></tr>
+          <tr><td>Tenure</td><td>2 to 3 years</td><td class="n">265</td><td class="n">18.5%</td></tr>
+          <tr><td>Tenure</td><td>4 to 6 years</td><td class="n">345</td><td class="n">13.3%</td></tr>
+          <tr><td>Tenure</td><td>7 to 10 years</td><td class="n">486</td><td class="n">4.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  <p>A chi-square test of overtime against attrition gives 81.78 with one degree of freedom and p ≈ 1.5 × 10⁻¹⁹, so the gap between 34.1% and 12.2% is not chance in this sample.</p>
+</section>
+
+<section id="groups">
+  <p class="sec-num">8</p>
+  <h2>Groups and rules</h2>
+  <p class="say">Left to itself, the data separates the employees into three groups, and the youngest one loses a third of its people.</p>
+  <div class="stat">
+    <span class="stat-num">4.26</span>
+    <span class="stat-label">lift on the strongest rule: first year and no stock options leads to left, with 79.4% confidence.</span>
+  </div>
+
+  <figure>
+    <img src="assets/clusters.png" alt="Three bar charts comparing the three clusters by average age, average salary and average years at the company.">
+    <figcaption>K-means with k=3 on the five numeric columns, silhouette score 0.339.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="stack">
+      <caption>The three clusters, in the order of the chart above</caption>
+      <thead>
+        <tr><th scope="col">Cluster</th><th scope="col" class="n">Employees</th><th scope="col" class="n">Left</th><th scope="col" class="n">Average age</th><th scope="col" class="n">Average tenure</th><th scope="col" class="n">Average salary</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">0, higher paid</td>
+          <td class="n" data-label="Employees">169</td>
+          <td class="n" data-label="Left">10.7%</td>
+          <td class="n" data-label="Average age">37.8</td>
+          <td class="n" data-label="Average tenure">4.4 years</td>
+          <td class="n" data-label="Average salary">$322,226</td>
+        </tr>
+        <tr>
+          <td class="name">1, youngest and largest</td>
+          <td class="n" data-label="Employees">662</td>
+          <td class="n" data-label="Left">29.9%</td>
+          <td class="n" data-label="Average age">24.2</td>
+          <td class="n" data-label="Average tenure">3.3 years</td>
+          <td class="n" data-label="Average salary">$65,776</td>
+        </tr>
+        <tr>
+          <td class="name">2, long-tenured</td>
+          <td class="n" data-label="Employees">440</td>
+          <td class="n" data-label="Left">4.8%</td>
+          <td class="n" data-label="Average age">34.8</td>
+          <td class="n" data-label="Average tenure">8.4 years</td>
+          <td class="n" data-label="Average salary">$106,551</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="scroll-x">
+      <img src="assets/rules.png" alt="Bar chart of the six strongest association rules ranked by lift, with the lift of 1 marked by a dashed red line.">
+    </div>
+    <figcaption>The six strongest rules that end in "left", ranked by lift. Scroll sideways on a phone.</figcaption>
+  </figure>
+
+  <p>Of the employees in their first year who hold no stock options, 79.4% left. That group is 6.4% of the data, and the rule has a lift of 4.26, which means it is 4.26 times better than guessing the base rate. No other rule comes close.</p>
+</section>
+
+<section id="actions">
+  <p class="sec-num">9</p>
+  <h2>What to do</h2>
+  <p class="say">Four things to do, and all of them are aimed at the first year.</p>
+  <div class="stat">
+    <span class="stat-num">69.1%</span>
+    <span class="stat-label">of first-year employees left, against 4.3% of those past seven years.</span>
+  </div>
+
+  <ol class="recs">
+    <li><strong>Put the effort into the first year.</strong> Whatever the exit interviews say, the first twelve months is where the losses are.</li>
+    <li><strong>Treat overtime as a warning sign, not a habit.</strong> 34.1% against 12.2%, and the chi-square test says the gap is real.</li>
+    <li><strong>Give stock options where the budget allows.</strong> 27.7% of employees with none left, against 11.0% at the first level.</li>
+    <li><strong>Work the tree's list, not the whole workforce.</strong> It catches 51 of 59 leavers and flags 43 of 259 who stay, so HR gets a short list to call.</li>
+  </ol>
+</section>
+
+<section id="limits">
+  <p class="sec-num">10</p>
+  <h2>What this cannot tell you</h2>
+  <p class="say">These are associations in one company's records, not causes.</p>
+  <div class="stat">
+    <span class="stat-num">1,125</span>
+    <span class="stat-label">rows where the hire date and the review date disagree, so the model uses the recorded years instead of the dates.</span>
+  </div>
+
+  <ul>
+    <li>Nothing here shows that the promotion gap makes people leave. It shows the two move together in this company.</li>
+    <li>1,271 of the 1,470 employees are in the model. The rest have no usable review record, and nothing here describes them.</li>
+    <li>The first-year rate of 69.1% sits far above everything else in the data. The case claims the pattern, not its reason.</li>
+    <li>The test set holds 59 leavers, and one depth-4 tree moves from 0.931 to 0.0 on a single input. The scores order people usefully; they are not calibrated probabilities.</li>
+    <li>Salary is skewed and one cluster is a small group of 169 very high earners, so averages across clusters say little about a typical employee.</li>
+  </ul>
+</section>
+
+<section id="files">
+  <p class="sec-num">11</p>
+  <h2>The notebook and the slides</h2>
+  <p class="say">Everything on this page comes from the notebook, which runs end to end on the three CSV files.</p>
+
+  <ul class="files">
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_attrition_final.ipynb">HR_attrition_final.ipynb</a><span class="what">The full case study, 26 sections, with the charts.</span></li>
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_Attrition_Data_Mining_Deck.pptx">HR_Attrition_Data_Mining_Deck.pptx</a><span class="what">The slides, kept as a backup for the discussion.</span></li>
+    <li><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition">The repository</a><span class="what">The notebook, the slides and the three CSV files.</span></li>
+  </ul>
+
+  <footer>
+    <p>Data Mining course project, December 2026.</p>
+    <p>Every number on this page comes from running the notebook above on the three CSV files in the same repository.</p>
+  </footer>
+</section>
+
+</main>
+
+<script src="assets/score.js"></script>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function setActive(id) {
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      sections.forEach(function (s) { if (s && seen[s.id] > bestRatio) { bestRatio = seen[s.id]; best = s.id; } });
+      if (best) setActive(best);
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.5, 1] });
+    sections.forEach(function (s) { if (s) obs.observe(s); });
+  }
+  setActive('question');
+})();
+</script>
+
+</body>
+</html>
