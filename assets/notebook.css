@@ -1,0 +1,125 @@
+/* The notebook page: cells you can run. Same tokens, same controls as the rest
+   of the site; the only new parts are the status panel and the cell cards. */
+
+.nb-status {
+  margin: 34px 0 0;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--s-card);
+  box-shadow: var(--shadow-card);
+}
+
+.nb-status-head { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; }
+
+.nb-status-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+.nb-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 4px rgba(69,168,255,0.10); transition: background 0.3s; }
+.nb-status[data-ready="1"] .nb-dot { background: var(--cool); box-shadow: 0 0 12px rgba(69,168,255,0.85); }
+.nb-status[data-busy="1"] .nb-dot { background: var(--hot); animation: nb-pulse 1.4s ease-in-out infinite; }
+@keyframes nb-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.nb-state { margin: 0; font-size: 0.98rem; color: var(--text-3); display: none; }
+.nb-state.on { display: block; color: var(--ink-strong); font-weight: 600; }
+.nb-state-error.on { color: var(--hot); }
+
+.nb-bar { margin: 14px 0 0; height: 6px; border-radius: 4px; background: var(--s-inset); overflow: hidden; }
+.nb-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--cool-3), var(--cool)); transition: width 0.5s var(--ease-out); }
+
+.nb-warn { margin: 12px 0 0; font-size: 0.88rem; color: var(--hot); line-height: 1.5; }
+
+.nb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 0; }
+
+.nb-btn {
+  font: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+  padding: 9px 14px; min-height: 40px; border-radius: 9px;
+  border: 1px solid var(--rule); background: var(--tool-bg); color: var(--text-2); cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.nb-btn:hover:not(:disabled) { background: var(--tool-bg-on); color: var(--ink-strong); border-color: var(--rule-strong); }
+.nb-btn:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
+.nb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.nb-btn-primary {
+  background: linear-gradient(90deg, rgba(69,168,255,0.22), rgba(69,168,255,0.06));
+  border-color: rgba(69,168,255,0.42);
+  color: var(--ink-strong);
+}
+
+.nb-hint { font-size: 0.8rem; color: var(--dim); }
+
+.nb-cells { margin: 26px 0 0; display: grid; gap: 16px; }
+
+.nb-cell { border: 1px solid var(--rule); border-radius: 14px; background: var(--s-card); overflow: hidden; }
+.nb-cell.is-running { border-color: rgba(69,168,255,0.55); box-shadow: 0 0 0 1px rgba(69,168,255,0.25); }
+
+.nb-cell-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--rule-soft); background: var(--s-soft); }
+
+.nb-cell-no { font-size: 0.72rem; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; color: var(--dim); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--rule); background: var(--s-inset); }
+.nb-cell-title { font-size: 0.8rem; color: var(--text-3); margin: 0; flex: 1 1 auto; }
+.nb-cell-tools { display: flex; gap: 8px; }
+
+.nb-code {
+  display: block; width: 100%; box-sizing: border-box; margin: 0; padding: 16px 18px;
+  border: 0; border-radius: 0; background: var(--s-code); color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem; line-height: 1.62; tab-size: 4; resize: vertical;
+  direction: ltr; text-align: left;
+}
+
+.nb-code:focus-visible { outline: 2px solid var(--cool); outline-offset: -2px; }
+
+.nb-out { padding: 0; border-top: 1px solid var(--rule-soft); }
+.nb-out:empty { display: none; }
+
+.nb-out-text {
+  margin: 0; padding: 14px 18px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem; line-height: 1.6; color: var(--text-2);
+  white-space: pre-wrap; overflow-x: auto; direction: ltr; text-align: left;
+}
+
+.nb-out-err { color: var(--hot); }
+
+.nb-out-html { padding: 6px 18px 14px; overflow-x: auto; }
+.nb-out-html table { border-collapse: collapse; font-size: 0.82rem; }
+.nb-out-html th, .nb-out-html td { border: 1px solid var(--rule-soft); padding: 5px 9px; text-align: right; font-variant-numeric: tabular-nums; }
+.nb-out-html th { color: var(--muted); font-weight: 600; }
+
+.nb-out-img { display: block; width: 100%; max-width: 100%; height: auto; margin: 10px 0; background: var(--plate); border-radius: 8px; }
+
+.nb-out-empty { margin: 0; padding: 12px 18px; font-size: 0.8rem; color: var(--dim); }
+.nb-out-ms { margin: 0; padding: 0 18px 12px; font-size: 0.72rem; color: var(--dim-2); font-variant-numeric: tabular-nums; }
+
+.nb-note { padding: 16px 18px; font-size: 0.95rem; line-height: 1.62; color: var(--text-2); }
+.nb-note h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink-strong); letter-spacing: -0.01em; }
+.nb-note p { margin: 0 0 10px; }
+.nb-note p:last-child { margin-bottom: 0; }
+.nb-note ul { margin: 0 0 10px; padding-left: 1.2em; }
+.nb-note li { margin: 0 0 6px; }
+.nb-note code { font-size: 0.85em; padding: 1px 5px; border-radius: 5px; background: var(--s-inset); color: var(--ink); }
+
+/* jumping to a section must not park its heading under the sticky bar */
+main > header, main > section, .nb-cell { scroll-margin-top: 24px; }
+
+@media (max-width: 899px) {
+  main > header, main > section, .nb-cell { scroll-margin-top: 92px; }
+}
+
+@media (max-width: 620px) {
+  .nb-cell-head { flex-wrap: wrap; }
+  .nb-cell-tools { width: 100%; }
+  .nb-cell-tools .nb-btn { flex: 1 1 auto; }
+  .nb-code { font-size: 0.8rem; padding: 14px; }
+  .nb-status { padding: 16px; }
+}
+
+[dir="rtl"] .nb-note ul { padding-left: 0; padding-right: 1.2em; }
+.nb-note p, .nb-note li, .nb-note h3 { text-align: start; }
+.nb-cell-title { text-align: start; }
+
+[dir="rtl"] .nb-code, [dir="rtl"] .nb-out-text { direction: ltr; text-align: left; }
+[dir="rtl"] .nb-out-html th, [dir="rtl"] .nb-out-html td { text-align: right; }
+[dir="rtl"] .nb-cell-title { letter-spacing: 0; }
+[dir="rtl"] .nb-status-label { letter-spacing: 0; }
