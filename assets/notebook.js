@@ -271,10 +271,27 @@ async function boot() {
   renderAllCode();
   setStage(1);
 
-  /* The runner fetches every data file itself and reports a failure if one is
-     missing, so there is no separate probe here: a partial range request would
-     leave a cached 1-byte response that the runner's own fetch then reuses. */
-  const present = DATA.slice();
+  /* Read each data file once, whole, with the cache bypassed. This does two
+     jobs: it finds a file that is not there before the engine starts, and it
+     replaces any stale partial entry a browser may be holding for that URL,
+     so the runner's own fetch gets the real bytes and not a fragment. */
+  const present = [];
+  const missing = [];
+  for (const url of DATA) {
+    const name = url.replace('./', '');
+    try {
+      const r = await fetch(url, { cache: 'reload' });
+      if (!r.ok) { missing.push(name); continue; }
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength < 1024) missing.push(name); else present.push(url);
+    } catch (e) {
+      missing.push(name);
+    }
+  }
+  if (missing.length) {
+    warnBox.hidden = false;
+    warnBox.textContent = 'These data files are not in the folder next to this page: ' + missing.join(', ') + '. The cells that read them will fail until they are.';
+  }
 
   try {
     runner = await createRunner({
