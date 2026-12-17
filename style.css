@@ -1139,6 +1139,8 @@ html.js #nav li.in { opacity: 1; transform: none; }
 
   .hero-art { display: none; }
 
+  .hero-art-img { display: block; }
+
   .sec-num {
     top: 22px;
     font-size: 2.9rem;
@@ -1609,6 +1611,7 @@ figure:not(.code-panel) > img[src*="cm-tree"],
   --plate-ring: rgba(255, 255, 255, 0.10);
 
   --tok-string: #7fe0a6;
+  --tok-col: #ffd479;
   --tok-number: #ffc078;
   --tok-kw: #ff7aa8;
   --tok-call: #c8b2ff;
@@ -1668,6 +1671,7 @@ figure:not(.code-panel) > img[src*="cm-tree"],
   --id-chip-line: rgba(164, 86, 8, 0.34);
 
   --tok-string: #0a6b3d;
+  --tok-col: #8a5200;
   --tok-number: #8a4a00;
   --tok-kw: #a8003f;
   --tok-call: #4a2fb0;
@@ -1752,7 +1756,8 @@ figure:not(.code-panel) > img[src*="cm-tree"],
   border-left: 1px solid var(--rule);
 }
 
-[dir="rtl"] #nav .nav-ind { left: auto; right: -22px; }
+/* the nav sits on the right edge, so its active marker belongs on its left */
+[dir="rtl"] #nav .nav-ind { right: auto; left: -22px; }
 
 [dir="rtl"] #nav a { text-align: right; }
 
@@ -1981,4 +1986,185 @@ body { transition: padding-left 0.34s var(--ease-out), padding-right 0.34s var(-
   .nav-collapsed #nav ol,
   .nav-collapsed .nav-title { display: none; }
   #nav-show { display: none !important; }
+}
+
+/* ================= the two display controls =================
+   Both labels live in the markup and the state picks one, so the text a
+   translator sees never changes under it and the buttons cannot interfere:
+   one control says what the theme is, the other what the language is. */
+
+.label-for-dark, .label-for-ar { display: none; }
+
+[data-theme="light"] .label-for-light { display: none; }
+[data-theme="light"] .label-for-dark { display: inline; }
+
+html[lang="ar"] .label-for-en { display: none; }
+html[lang="ar"] .label-for-ar { display: inline; }
+
+/* ================= the data, drawn =================
+   Every figure here is generated from the same CSV files the notebook reads,
+   so the artwork belongs to this project and ships with it. On the case study
+   page one figure sits behind the title; the rest are fixed, knocked-back
+   layers behind the whole page, there to say "this is data" and not to be
+   read. The words carry the argument. */
+
+.hero-art-img {
+  position: relative;
+  display: block;
+  height: auto;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.hero-art-img img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  opacity: 0.95;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 50%, #000 42%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 60% 50%, #000 42%, transparent 78%);
+}
+
+[data-theme="light"] .hero-art-img img { opacity: 0.55; }
+
+/* The figures behind the page. Fixed, so a paragraph never drifts over one
+   and loses its contrast mid-sentence; the page grid sits above them and the
+   text above both. */
+#bg-art {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#bg-art img {
+  position: absolute;
+  display: block;
+  height: auto;
+  opacity: 0.17;
+  filter: saturate(0.85);
+}
+
+#bg-art .bg-a { top: 3%; right: -5%; width: min(44vw, 600px); }
+#bg-art .bg-b { top: 46%; left: -7%; width: min(40vw, 520px); }
+#bg-art .bg-c { bottom: -4%; right: 1%; width: min(42vw, 540px); }
+
+[data-theme="light"] #bg-art img { opacity: 0.13; filter: saturate(0.7) contrast(1.05); }
+
+@media (max-width: 900px) {
+  #bg-art .bg-a { top: 34%; right: -26%; width: 86vw; opacity: 0.15; }
+  #bg-art .bg-b { top: 54%; left: -28%; width: 88vw; opacity: 0.13; }
+  #bg-art .bg-c { display: none; }
+  .hero-art-img img { width: 100%; opacity: 0.8; }
+}
+
+/* ---------- the two display toggles ----------
+   Language and theme are separate controls with a place of their own, clear of
+   the section list, so neither can be mistaken for the other. */
+.float-tool {
+  position: fixed;
+  z-index: 45;
+}
+
+.float-tool .tool-btn {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border-color: var(--rule-strong);
+  background: var(--tool-bg);
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* the wrapper only matters on a phone, where it becomes the slim row under
+   the section strip; on a wide screen it has no box of its own */
+.float-bar { display: contents; }
+
+/* theme at the start of the content area, language at the far end: two
+   separate places, both along the top, neither near the section list */
+.float-theme { top: 14px; left: calc(var(--nav-w) + 20px); }
+[dir="rtl"] .float-theme { left: auto; right: calc(var(--nav-w) + 20px); }
+
+.nav-collapsed .float-theme { left: 20px; }
+[dir="rtl"].nav-collapsed .float-theme { left: auto; right: 20px; }
+
+.float-lang { top: 14px; right: 20px; }
+[dir="rtl"] .float-lang { right: auto; left: 20px; }
+
+@media (max-width: 900px) {
+  /* one slim row pinned under the section strip, both controls on it, so
+     nothing ever scrolls underneath them */
+  .float-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: var(--nav-h, 105px);
+    z-index: 38;
+    margin: 0;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--nav-mobile-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .float-tool, .float-theme, .float-lang,
+  [dir="rtl"] .float-theme, [dir="rtl"] .float-lang {
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+  }
+}
+
+/* his own column names, in the code and in the strings he writes them in */
+.tok-col { color: var(--tok-col); font-weight: 600; }
+
+@media (max-width: 900px) {
+
+}
+
+/* a little more colour in the room: three soft washes behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(760px 520px at 88% 6%, rgba(167,139,250,0.16), transparent 70%),
+    radial-gradient(680px 460px at 8% 32%, rgba(56,225,195,0.10), transparent 72%),
+    radial-gradient(900px 600px at 60% 96%, rgba(255,77,141,0.08), transparent 74%);
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(760px 520px at 88% 6%, rgba(167,139,250,0.16), transparent 70%),
+    radial-gradient(680px 460px at 8% 32%, rgba(56,225,195,0.14), transparent 72%),
+    radial-gradient(900px 600px at 60% 96%, rgba(255,77,141,0.07), transparent 74%);
+}
+
+/* ---------- the gutter the two display toggles live in ----------
+   On a wide screen the toggles sit in the page's end margin, so the content
+   column stops short of them and nothing ever passes underneath. */
+@media (min-width: 901px) {
+  main { padding-inline-end: 122px; }
+}
+
+/* mirrored, so on an Arabic page the figures stay on the quiet side too */
+[dir="rtl"] #bg-art .bg-a { right: auto; left: -5%; }
+[dir="rtl"] #bg-art .bg-b { left: auto; right: -7%; }
+[dir="rtl"] #bg-art .bg-c { right: auto; left: 1%; }
+
+@media (max-width: 900px) {
+  [dir="rtl"] #bg-art .bg-a { right: auto; left: -26%; }
+  [dir="rtl"] #bg-art .bg-b { left: auto; right: -28%; }
 }

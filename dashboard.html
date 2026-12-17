@@ -13,10 +13,15 @@
 </head>
 <body>
 
+<div id="bg-art" aria-hidden="true">
+  <img class="bg-a" src="assets/art-tree.png" alt="">
+  <img class="bg-b" src="assets/art-corr.png" alt="">
+  <img class="bg-c" src="assets/art-clusters.png" alt="">
+</div>
+
+
 <nav id="nav" aria-label="Sections">
-  <div class="nav-tools" role="group" aria-label="Display options">
-    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label">Light</span></button>
-    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language" lang="ar"><span class="tool-label">العربية</span></button>
+  <div class="nav-tools" role="group" aria-label="Section list">
     <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
   </div>
   <p class="nav-title">Dashboard</p>
@@ -31,6 +36,15 @@
     <li><a href="#limits"><span>6</span>The limits</a></li>
   </ol>
 </nav>
+<div class="float-bar">
+  <div class="float-tool float-theme" role="group" aria-label="Theme">
+    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label label-for-light">Light</span><span class="tool-label label-for-dark">Dark</span></button>
+  </div>
+  <div class="float-tool float-lang" role="group" aria-label="Language">
+    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language"><span class="tool-label label-for-en" lang="ar" dir="rtl">العربية</span><span class="tool-label label-for-ar">English</span></button>
+  </div>
+</div>
+
 <button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
 
 <main>
@@ -478,6 +492,8 @@
 </footer>
 
 </main>
+
+
 
 <script src="assets/motion.js"></script>
 
