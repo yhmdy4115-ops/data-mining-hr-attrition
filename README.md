@@ -2,6 +2,8 @@
 
 Course project for Data Mining. The question is which employees are likely to leave, and what in their record says so before the notice arrives. We took one company's HR records through the five KDD stages: integration, cleaning, transformation, the models, and the reading of the results. The notebook runs the whole thing on the real files, and it ends with the factors that separate the leavers from the people who stayed.
 
+The repository root holds the work itself: the notebook, the deck, the three data files, and the Streamlit app. The published site lives in `docs/`, which GitHub Pages serves as https://yhmdy4115-ops.github.io/data-mining-hr-attrition/.
+
 ## The data
 
 Three CSV files ship with the project. The analysis merges two of them.
@@ -184,17 +186,18 @@ The limits are part of the result, not a footnote.
 - `HR_Attrition_Data_Mining_Deck.pptx` - 22 slides for the discussion: the team, the five stages, the models, and what a wrong call costs.
 - `app.py` - the Streamlit page. It rebuilds the same pipeline, shows the three models side by side, and scores one employee through the fitted tree, printing the questions the tree asked on the way to its leaf.
 - `requirements.txt` - pinned versions of streamlit, pandas, numpy, scikit-learn and mlxtend.
-- `index.html` - the case study site, one page in eleven sections.
-- `style.css` - the styles for that page.
-- `dashboard.html` - the dashboard: the notebook's charts and tables on one screen, in five sections.
-- `dashboard.css` - the styles for the dashboard.
-- `assets/score.js` - the fitted tree exported as splits and leaf values and evaluated in the browser, so the site can score an employee with no server behind it.
-- `assets/*.png` - the charts the site and the dashboard show: salary, the tree, the confusion matrix, attrition by factor, the clusters, the rules, the PCA plot.
+- `docs/index.html` - the case study site, one page in eleven sections.
+- `docs/style.css` - the styles for that page.
+- `docs/dashboard.html` - the dashboard: the notebook's charts and tables on one screen, in five sections.
+- `docs/dashboard.css` - the styles for the dashboard.
+- `docs/assets/score.js` - the fitted tree exported as splits and leaf values and evaluated in the browser, so the site can score an employee with no server behind it.
+- `docs/assets/*.png` - the charts the site and the dashboard show: salary, the tree, the confusion matrix, attrition by factor, the clusters, the rules, the PCA plot.
+- `docs/notebook.html` and `docs/assets/notebook.js` - the notebook page, which runs the same notebook cell by cell in the browser.
 - `Employee.csv`, `HR_merged_Data_raw.csv`, `HR_merged_Data_clean.csv` - the three tables the notebook reads.
 
 ## The site and the dashboard
 
-Both are served from this repository by GitHub Pages.
+Both are served from the `docs/` folder in this repository by GitHub Pages, which publishes that folder at the addresses below.
 
 - Case study: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/
 - Dashboard: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/dashboard.html
@@ -211,3 +214,4 @@ The app:
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
