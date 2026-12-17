@@ -4,6 +4,8 @@
    and the Python inside the code panels is never touched. */
 (function () {
   var AR = {
+ "Remove this cell": "احذف هذه الخلية",
+ "Waiting for the Python engine to finish starting…": "في انتظار انتهاء تشغيل محرّك بايثون…",
  "New Cell": "خلية جديدة",
  "Add a cell after this one": "أضف خلية بعد هذه",
  "Add a cell at the end": "أضف خلية في النهاية",

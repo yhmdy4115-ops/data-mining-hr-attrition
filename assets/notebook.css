@@ -98,6 +98,15 @@
 }
 
 .nb-add-one { color: var(--text-3); }
+
+.nb-del {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--hot); border-color: rgba(255, 77, 141, 0.28);
+}
+.nb-del:hover:not(:disabled) { color: #fff; background: rgba(255, 77, 141, 0.18); border-color: rgba(255, 77, 141, 0.55); }
+.nb-del svg { display: block; }
+
+.nb-out-wait { color: var(--cool); }
 .nb-add-one:hover:not(:disabled) { color: var(--ink-strong); }
 
 .nb-out { padding: 0; border-top: 1px solid var(--rule-soft); }
@@ -138,9 +147,13 @@ main > header, main > section, .nb-cell { scroll-margin-top: 24px; }
 }
 
 @media (max-width: 620px) {
-  .nb-cell-head { flex-wrap: wrap; }
-  .nb-cell-tools { width: 100%; }
-  .nb-cell-tools .nb-btn { flex: 1 1 auto; }
+  .nb-cell-head { flex-wrap: wrap; row-gap: 8px; }
+  .nb-cell-tools { width: 100%; gap: 5px; }
+  .nb-cell-tools .nb-btn {
+    flex: 1 1 0; min-width: 0; padding: 8px 4px;
+    font-size: 0.71rem; letter-spacing: 0; white-space: nowrap;
+  }
+  .nb-cell-tools .nb-del { flex: 0 0 40px; padding: 8px 0; }
   .nb-code, .nb-hl { font-size: 0.8rem; padding: 14px; }
   .nb-status { padding: 16px; }
 }

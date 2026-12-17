@@ -30,6 +30,14 @@ const extras = [];   /* cells he adds himself, kept for the all-code block */
 let runner = null;
 let ready = false;
 let busy = false;
+let readyWaiters = [];
+
+/* A cell's Run is live from the first moment the page draws, so he can press
+   it while the engine is still starting: the cell says it is waiting and then
+   runs by itself when the engine is up. */
+function whenReady() {
+  return new Promise((resolve) => { if (ready) resolve(); else readyWaiters.push(resolve); });
+}
 
 /* ---------- status ---------- */
 function setStage(n) {
@@ -54,7 +62,8 @@ function engineError(err) {
 
 function setReady(on) {
   ready = on;
-  document.querySelectorAll('.nb-run').forEach((b) => { b.disabled = !on; });
+  document.querySelectorAll('.nb-run').forEach((b) => { b.disabled = false; });
+  if (on) { const w = readyWaiters; readyWaiters = []; w.forEach((fn) => fn()); }
   runAllBtn.disabled = !on;
   hint.textContent = on ? 'Ready' : 'Run turns on when the engine is ready';
 }
@@ -131,7 +140,7 @@ function makeCodeCell(source, isExtra) {
   const tools = el('div', 'nb-cell-tools');
   const run = el('button', 'nb-btn nb-run', 'Run');
   run.type = 'button';
-  run.disabled = !ready;
+  run.disabled = false;
   run.setAttribute('aria-label', 'Run this cell');
   const add = el('button', 'nb-btn nb-add-one', 'New Cell');
   add.type = 'button';
@@ -139,9 +148,14 @@ function makeCodeCell(source, isExtra) {
   const reset = el('button', 'nb-btn nb-reset', 'Reset');
   reset.type = 'button';
   reset.setAttribute('aria-label', 'Restore this cell to its original text');
+  const del = el('button', 'nb-btn nb-del');
+  del.type = 'button';
+  del.setAttribute('aria-label', 'Remove this cell');
+  del.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 4.5h5"/><path d="M6.5 7l1 12.5h9L17.5 7"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg>';
   tools.appendChild(run);
   tools.appendChild(add);
   tools.appendChild(reset);
+  tools.appendChild(del);
   head.appendChild(tools);
   card.appendChild(head);
 
@@ -171,6 +185,14 @@ function makeCodeCell(source, isExtra) {
   area.addEventListener('scroll', () => syncScroll(area));
   run.addEventListener('click', () => runOne(card));
   add.addEventListener('click', () => addCell(card));
+  del.addEventListener('click', () => {
+    const extra = extras.indexOf(area);
+    if (extra >= 0) extras.splice(extra, 1);
+    card.remove();
+    renumber();
+    renderAllCode();
+    retranslate();
+  });
   reset.addEventListener('click', () => {
     area.value = source;
     area.rows = Math.min(24, Math.max(3, source.split('\n').length));
@@ -250,16 +272,13 @@ function renderAllCode() {
   const pre = $('#nb-allcode').querySelector('code');
   const parts = [];
   let n = 0;
-  for (const c of cells) {
-    if (c.type !== 'code') continue;
-    n += 1;
-    parts.push('# ---- cell ' + n + ' ' + '-'.repeat(Math.max(4, 58 - String(n).length)) + '\n' + c.source.replace(/\s+$/, ''));
-  }
-  extras.forEach((area, k) => {
+  document.querySelectorAll('#nb-cells .nb-cell').forEach((card) => {
+    const area = card.querySelector('.nb-code');
+    if (!area) return;
     const body = area.value.replace(/\s+$/, '');
     if (!body) return;
-    const label = 'new cell ' + (k + 1);
-    parts.push('# ---- ' + label + ' ' + '-'.repeat(Math.max(4, 58 - label.length)) + '\n' + body);
+    n += 1;
+    parts.push('# ---- cell ' + n + ' ' + '-'.repeat(Math.max(4, 58 - String(n).length)) + '\n' + body);
   });
   pre.innerHTML = highlight(parts.join('\n\n'));
 }
@@ -295,11 +314,16 @@ function showResult(box, r) {
 }
 
 async function runOne(card) {
-  if (!ready || busy) return;
-  const i = Number(card.dataset.index);
+  if (busy) return;
   const area = card.querySelector('.nb-code');
   const out = card.querySelector('.nb-out');
   const runBtn = card.querySelector('.nb-run');
+  if (!ready) {
+    out.innerHTML = '';
+    out.appendChild(el('p', 'nb-out-empty nb-out-wait', 'Waiting for the Python engine to finish starting…'));
+    await whenReady();
+    out.innerHTML = '';
+  }
   busy = true;
   card.classList.add('is-running');
   runBtn.disabled = true;
