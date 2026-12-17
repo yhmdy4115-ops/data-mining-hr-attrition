@@ -409,20 +409,22 @@
 
   function key(s) { return s.replace(/\s+/g, ' ').trim(); }
 
+  /* The English of a node is stored the first time it is translated and is the
+     only thing ever restored, so the trip back does not depend on what the node
+     happens to hold: ar -> en -> ar -> en all end where they should. */
   function swapText(node, ar) {
-    var raw = node.textContent;
-    var k = key(raw);
-    if (!k || !/[A-Za-z]/.test(k)) return;
-    if (!originals.has(node)) originals.set(node, raw);
-    var en = originals.get(node);
-    if (ar) {
-      if (AR.hasOwnProperty(k)) {
-        var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
-        node.textContent = lead + AR[k] + trail;
-      }
-    } else {
-      node.textContent = en;
+    var stored = originals.get(node);
+    if (stored === undefined) {
+      var raw = node.textContent;
+      var k0 = key(raw);
+      if (!k0 || !/[A-Za-z]/.test(k0) || !AR.hasOwnProperty(k0)) return;
+      originals.set(node, raw);
+      stored = raw;
     }
+    if (!ar) { node.textContent = stored; return; }
+    var k = key(stored);
+    var lead = stored.match(/^\s*/)[0], trail = stored.match(/\s*$/)[0];
+    node.textContent = lead + (AR.hasOwnProperty(k) ? AR[k] : k) + trail;
   }
 
   function walk(node, ar) {
@@ -476,6 +478,33 @@
 
   var current = 'en';
   var observer = null;
+  var writing = false;
+
+  function walkGuarded(node, ar) {
+    writing = true;
+    try { walk(node, ar); } finally { writing = false; }
+  }
+
+  /* Anything the page adds after the pass (a cell, a table row, a sentence the
+     tree panel writes) is translated as it appears, so the page cannot end up
+     half in one language. */
+  var bodyObserver = null;
+  function watchBody() {
+    if (!window.MutationObserver || bodyObserver) return;
+    bodyObserver = new MutationObserver(function (records) {
+      if (writing || current !== 'ar') return;
+      var added = [];
+      for (var i = 0; i < records.length; i++) {
+        var list = records[i].addedNodes;
+        for (var j = 0; j < list.length; j++) added.push(list[j]);
+      }
+      if (!added.length) return;
+      writing = true;
+      try { for (var k = 0; k < added.length; k++) walk(added[k], true); }
+      finally { writing = false; }
+    });
+    bodyObserver.observe(document.body, { childList: true, subtree: true });
+  }
 
   function observe(ar) {
     var targets = ['out-path', 'out-line', 'gap-readout'].map(function (id) { return document.getElementById(id); });
@@ -490,7 +519,8 @@
   window.DM_I18N = {
     apply: function (ar) {
       current = ar ? 'ar' : 'en';
-      walk(document.body, ar);
+      walkGuarded(document.body, ar);
+      watchBody();
       if (document.getElementById('score-form') && typeof window.render === 'function') {
         window.render();          /* regenerate the English, then translate it */
         translatePath(ar);

@@ -127,5 +127,7 @@
   }
   window.addEventListener('resize', navHeight);
   window.addEventListener('load', navHeight);
+  var nav = document.getElementById('nav');
+  if (nav && window.ResizeObserver) new ResizeObserver(navHeight).observe(nav);
   navHeight();
 })();
