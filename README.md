@@ -1,22 +1,211 @@
 # Employee attrition: who leaves, and why
 
-Data mining project on an HR dataset. 1,470 employees, 237 of them left.
+Course project for Data Mining. The question is which employees are likely to leave, and what in their record says so before the notice arrives. We took one company's HR records through the five KDD stages: integration, cleaning, transformation, the models, and the reading of the results. The notebook runs the whole thing on the real files, and it ends with the factors that separate the leavers from the people who stayed.
 
-The notebook runs the whole KDD pipeline: integrating five tables, cleaning, building the features, then KNN, Naive Bayes, a decision tree, K-Means and association rules, and finally what the numbers say about why people leave.
+## The data
 
-## Files
+Three CSV files ship with the project. The analysis merges two of them.
 
-- `HR_attrition_final.ipynb` - the full pipeline
-- `HR_Attrition_Data_Mining_Deck.pptx` - the slides for the discussion
-- `HR_merged_Data_raw.csv`, `HR_merged_Data_clean.csv`, `Employee.csv` - the three tables the notebook reads
+| file | rows | columns | what it holds |
+| --- | --- | --- | --- |
+| `Employee.csv` | 1,470 | 23 | the master record, one row per employee, and the label |
+| `HR_merged_Data_clean.csv` | 6,709 | 45 | one row per performance review |
+| `HR_merged_Data_raw.csv` | 6,843 | 40 | the raw review file, read first to profile the data |
+
+The merge is the first stage. The review file is not one row per person, so the eight rating columns (self rating, manager rating, environment satisfaction, job satisfaction, relationship satisfaction, work life balance, trainings offered, trainings taken) are averaged per employee and rounded to two decimals, then joined to the employee table on `EmployeeID` as a one to one inner join. That leaves 1,276 rows.
+
+Cleaning did five things.
+
+1. Reviews with no usable date were dropped, leaving 6,575 reviews.
+2. The label was taken from the employee table, because 186 employees carry two different labels in the review file.
+3. The hire date and the review date contradict each other on 1,125 rows, so tenure comes from `YearsAtCompany` and the date columns are not used.
+4. Five employees have no self rating in any review, so their rows go.
+5. What is left is 1,271 rows and 31 columns: 1,034 employees stayed and 237 left, an attrition rate of 18.6%.
+
+The label is `Attrition`, `Yes` or `No`, mapped to 1 and 0.
+
+Transformation added one feature, `TrainingGap`, which is the trainings offered in the year minus the trainings the employee actually took. Then `EmployeeID`, the two names and `HireDate` came out, and so did gender, ethnicity, state and education field, because a manager cannot act on any of them. The text columns became one 0/1 column per category, with one category left out because the others already tell you its value, which gives 37 features. 190 employees have no review record at all, so they are not in the model.
+
+## The pipeline, stage by stage
+
+### Exploring the data, and what it showed
+
+The review file is reviews, not people: 6,843 rows for 1,280 employees, so the same person appears up to 12 times with the same salary, role and label. It also carries 134 duplicate rows, `Department` spelled 14 different ways before cleaning (3 after), and 921 empty cells.
+
+Salary is the widest column in the table, so it is the one we looked at first.
+
+| | Age | Salary | Years at company | Years since last promotion | Distance from home |
+| --- | --- | --- | --- | --- | --- |
+| mean | 29.66 | 113,990.70 | 5.22 | 3.93 | 22.38 |
+| median | 27 | 73,653 | 5 | 4 | 22 |
+| std | 7.81 | 103,067.28 | 3.05 | 2.87 | 12.79 |
+| min | 18 | 20,387 | 0 | 0 | 1 |
+| max | 50 | 547,204 | 10 | 10 | 45 |
+
+The salary variance is 10,622,863,727.57. The 1.5 times IQR fences sit at -101,822 and 288,744, and 109 employees fall outside them, which is why salary is read with its median next to it and not only with its mean. Age and salary move together: Pearson r is 0.489 with p below 0.001, covariance 393,744.5.
+
+The rest of this stage was the part of the section we had to show rather than assume: Euclidean, Manhattan, Minkowski (p=3), supremum and cosine distance between two employees (1.249, 2.226, 1.093, 1.024 and a cosine similarity of 0.985), a full distance matrix for five of them, min-max against z-score scaling, age split into four bins, and a simple random sample against a stratified one, where the stratified sample keeps the department mix (Technology 0.659, Sales 0.300, Human Resources 0.042 in the population, 0.660 / 0.300 / 0.040 in the sample).
+
+### The three classifiers, on the same 25% test set
+
+The split is 25% of the rows held out, stratified on the label, `random_state=42`. That is 318 test rows, 59 of them leavers. The scaler sits inside a pipeline for KNN so it is fitted on the training rows only. Precision, recall and F1 below are all for the leaver class, the one that matters.
+
+| model | accuracy | precision (left) | recall (left) | F1 (left) |
+| --- | --- | --- | --- | --- |
+| KNN, k=5 | 0.868 | 0.635 | 0.678 | 0.656 |
+| Gaussian Naive Bayes | 0.726 | 0.373 | 0.695 | 0.485 |
+| Bernoulli Naive Bayes | 0.890 | 0.800 | 0.542 | 0.646 |
+
+A model that always answers "stayed" scores 0.814 on the same rows (259 of 318) and finds none of the 59 leavers. That is the number the three above have to beat, and it is why accuracy alone is not the measure here. Bernoulli Naive Bayes has the best accuracy and the worst recall of the three: it finds 32 of the 59 leavers and flags only 8 people who stayed. KNN finds 40 and flags 23. Gaussian Naive Bayes finds 41 but flags 69, so two thirds of its leaver calls are wrong.
+
+### The decision tree, and its confusion matrix
+
+The tree is capped at depth 4 and given `class_weight='balanced'`, so the small leaver class counts as much as the large one. That is the model we carried forward, because it can be shown to a manager as a chain of questions.
+
+| | predicted stayed | predicted left |
+| --- | --- | --- |
+| actually stayed (259) | 216 | 43 |
+| actually left (59) | 8 | 51 |
+
+Accuracy 0.840, precision 0.543, recall 0.864, F1 0.667. It finds 51 of the 59 leavers, 11 more than KNN, and the price is 43 false alarms out of the 259 who stayed. For this problem that trade is the right way round: a missed leaver costs a replacement, a false alarm costs one conversation.
+
+### What the tree splits on
+
+| feature | importance |
+| --- | --- |
+| YearsSinceLastPromotion | 0.485 |
+| TrainingGap | 0.103 |
+| OverTime = Yes | 0.096 |
+| TrainingOpportunitiesTaken | 0.089 |
+| TrainingOpportunitiesWithinYear | 0.063 |
+| JobSatisfaction | 0.042 |
+| YearsAtCompany | 0.036 |
+| DistanceFromHome | 0.030 |
+| ManagerRating | 0.030 |
+| RelationshipSatisfaction | 0.021 |
+
+One feature carries almost half the weight. The first question the tree asks is years since the last promotion, and the second branch on that path is the training gap we built, which is the one place where our own feature engineering earned its place in the model.
+
+We also printed the numbers behind the split choice: the entropy of the label is 0.694, and the information gain is 0.0438 for `OverTime`, 0.0271 for `MaritalStatus` and 0.0133 for `BusinessTravel`.
+
+### Attrition by factor, and the chi-square test
+
+Chi-square against the label, on the cleaned table:
+
+| pair | chi2 | df | p |
+| --- | --- | --- | --- |
+| Department x attrition | 12.349 | 2 | 0.0021 |
+| OverTime x attrition | 81.782 | 1 | below 0.001 |
+
+Department is significant but weak in practice (Human Resources 22.6%, Sales 24.1%, Technology 15.9%). Overtime is the strong one. The same numbers read the way a manager asks for them:
+
+| group | employees | attrition % |
+| --- | --- | --- |
+| OverTime: No | 899 | 12.2 |
+| OverTime: Yes | 372 | 34.1 |
+| StockOptionLevel: 0 | 555 | 27.7 |
+| StockOptionLevel: 1 | 508 | 11.0 |
+| StockOptionLevel: 2 | 138 | 8.7 |
+| StockOptionLevel: 3 | 70 | 21.4 |
+| Tenure: 0-1 years | 175 | 69.1 |
+| Tenure: 2-3 years | 265 | 18.5 |
+| Tenure: 4-6 years | 345 | 13.3 |
+| Tenure: 7-10 years | 486 | 4.3 |
+
+### K-means: groups of employees
+
+The label is not used here, so the clusters come only from the five numeric columns after z-scaling. Three clusters, and the silhouette is what justifies three: 0.339 at k=3 against 0.321 at k=2, 0.277 at k=4, 0.257 at k=5 and 0.256 at k=6.
+
+| cluster | employees | mean age | mean salary | mean years at company | attrition % |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 169 | 37.8 | 322,226 | 4.4 | 10.7 |
+| 1 | 662 | 24.2 | 65,776 | 3.3 | 29.9 |
+| 2 | 440 | 34.8 | 106,551 | 8.4 | 4.8 |
+
+The clusters are mostly a pay and age split, and the attrition follows it: the young, lower paid group holds 29.9%, the long serving group 4.8%. Nobody is assigned a cluster by the label, so that gap is something the features found on their own.
+
+### Association rules
+
+Every employee became one basket of conditions (works overtime, travels frequently, single, first year, no stock options, left), and apriori ran on those baskets with a minimum support of 0.05. That gave 29 frequent itemsets and 16 rules with `left` on the right hand side. The strongest ones by lift:
+
+| rule | support | confidence | lift |
+| --- | --- | --- | --- |
+| first year, no stock options -> left | 0.064 | 0.794 | 4.26 |
+| overtime, single -> left, no stock options | 0.051 | 0.496 | 4.10 |
+| first year -> left, single | 0.055 | 0.400 | 3.97 |
+| first year, single -> left | 0.055 | 0.722 | 3.87 |
+| first year -> left | 0.095 | 0.691 | 3.71 |
+| overtime, single -> left | 0.055 | 0.534 | 2.87 |
+
+The first rule is the one to quote: an employee in their first year with no stock options left 79.4% of the time, and that combination is 4.26 times more common among leavers than the base rate would suggest. The supports are low, which is honest about how rare that exact combination is.
+
+### Regression and PCA
+
+Salary was left out of the inputs and predicted from the other 36 features on the same 25% split: MAE 37,643, RMSE 51,872, R2 0.767. The five largest coefficients are all negative and all role dummies (Software Engineer -256,192, Data Scientist -255,309, Senior Software Engineer -191,199, Machine Learning Engineer -187,950, Recruiter -165,040), which says the salary column in this file does not line up with role the way a real payroll would.
+
+PCA on the five numeric columns kept two components, which hold 0.470 and 0.229 of the variance, 0.699 together. Plotted with the leavers in orange, the two groups overlap almost completely, so the numeric columns alone do not separate them and the classification has to come from the categorical ones and the engineered feature.
+
+### Scoring one employee
+
+The fitted tree is applied to a single employee described the way HR would describe them (27 years old, 2 years at the company, 1 year since the last promotion, 2 trainings offered and 1 taken, no stock options, job satisfaction 4). The tree says this profile leaves, with a probability of 0.931. The Streamlit app and the site's scoring box both run that same fitted tree.
+
+## What the analysis concludes
+
+Three things hold up across every method we ran.
+
+- The first year is the whole story. 69.1% of employees with a year or less at the company left, against 4.3% of those past seven years, and the association rule with the highest lift is a first year combination.
+- Overtime is the clearest warning sign in the record: 34.1% of those working overtime left against 12.2% of those who do not, and the chi-square for it is far stronger than for department.
+- Training and promotion are where the model looks. Years since the last promotion is the tree's first question and carries 0.485 of its importance, and the training gap we built is second on that path.
+
+The roles split the same way: sales representatives 47.1% of 70, recruiters 42.9% of 21, data scientists 26.8% of 231, against 6.2% of the 32 managers.
+
+The limits are part of the result, not a footnote.
+
+- These are associations in one company's records, not proof of cause. Nothing here says overtime makes people leave; it says the two arrive together.
+- The hire dates disagree with the review dates on 1,125 rows, so tenure comes from the recorded years and the date columns are unused.
+- The first year rate of 69.1% is far above anything else in the data, which is suspicious enough that we claim the pattern and not its reason. Some of it may be how a review record gets created for a new hire.
+- 190 employees have no review record and are not in the model, and the label itself is contradictory for 186 employees before we fixed it.
+- The leaver class is 18.6% of the data, so the models that look best on accuracy are the ones that mostly say "stayed". Recall on the leaver class is the number we would defend in a meeting, and the best of them (the tree, 0.864) still flags 43 people who stayed.
+- The 3-cluster solution has a silhouette of 0.339, which is usable but not clean, and StockOptionLevel 3 goes back up to 21.4% on 70 employees, which does not fit a straight line.
+
+## The team
+
+| # | name | student ID |
+| --- | --- | --- |
+| 1 | ابانوب جورج مرقص نعمان | 240100231 |
+| 2 | محمود علي محمود بدران | 240100064 |
+| 3 | يوأنس جرجس ولسن جرجس | 240100244 |
+| 4 | يوسف حمدي ميخائيل فريد | 240100765 |
+| 5 | يوسف هاني ربيع علي | 240100744 |
+
+## What is in the repository
+
+- `HR_attrition_final.ipynb` - the whole pipeline in 26 sections, from loading the three files to the limits, with nine charts and every number quoted above.
+- `HR_Attrition_Data_Mining_Deck.pptx` - 22 slides for the discussion: the team, the five stages, the models, and what a wrong call costs.
+- `app.py` - the Streamlit page. It rebuilds the same pipeline, shows the three models side by side, and scores one employee through the fitted tree, printing the questions the tree asked on the way to its leaf.
+- `requirements.txt` - pinned versions of streamlit, pandas, numpy, scikit-learn and mlxtend.
+- `index.html` - the case study site, one page in eleven sections.
+- `style.css` - the styles for that page.
+- `dashboard.html` - the dashboard: the notebook's charts and tables on one screen, in five sections.
+- `dashboard.css` - the styles for the dashboard.
+- `assets/score.js` - the fitted tree exported as splits and leaf values and evaluated in the browser, so the site can score an employee with no server behind it.
+- `assets/*.png` - the charts the site and the dashboard show: salary, the tree, the confusion matrix, attrition by factor, the clusters, the rules, the PCA plot.
+- `Employee.csv`, `HR_merged_Data_raw.csv`, `HR_merged_Data_clean.csv` - the three tables the notebook reads.
+
+## The site and the dashboard
+
+Both are served from this repository by GitHub Pages.
+
+- Case study: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/
+- Dashboard: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/dashboard.html
+
+The case study walks the five stages, shows the three models compared, lets you score an employee in the browser with the exported tree, and lists what the analysis cannot tell you. The dashboard is the same material arranged for reading at a glance, with the charts at full size.
 
 ## Running it
 
-Open the notebook and run all. The first cell installs `mlxtend`.
+The notebook: open `HR_attrition_final.ipynb` in the folder that holds the three CSVs and run all. The first cell installs `mlxtend` if it is missing.
 
-## The demo app
-
-`app.py` is a small Streamlit page: it rebuilds the same pipeline and lets you score one employee through the fitted tree.
+The app:
 
 ```
 pip install -r requirements.txt
