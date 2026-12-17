@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('dm-lang');if(l==='ar'){document.documentElement.setAttribute('lang','ar');document.documentElement.setAttribute('dir','rtl');}if(localStorage.getItem('dm-nav')==='closed'){document.documentElement.className+=' nav-collapsed';}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -37,6 +37,7 @@
     <li><a href="#limits"><span>10</span>Limits</a></li>
     <li><a href="#files"><span>11</span>Files</a></li>
     <li><a href="#team"><span>12</span>Team</a></li>
+    <li class="nav-ext"><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span>Repository</a></li>
     <li><a href="dashboard.html"><span aria-hidden="true">&rarr;</span>Dashboard</a></li>
     <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
   </ol>
@@ -58,6 +59,7 @@
   <p class="kicker">Data Mining course project</p>
   <h1>Employee attrition: who leaves, and why</h1>
   <p class="lede">One company's HR records, taken through the five KDD stages, to answer two questions: who is likely to leave, and what in the record says so before they do.</p>
+  <p class="repo-link"><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener"><span class="ext" aria-hidden="true">&#8599;</span>The repository on GitHub</a></p>
   <div class="hero-art hero-art-img" aria-hidden="true"><img src="assets/bg-hero.svg" alt=""></div>
 </header>
 
@@ -88,12 +90,14 @@
         <tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col" class="n">Size</th></tr>
       </thead>
       <tbody>
-        <tr><td>Employee.csv</td><td>One row per employee, the master record</td><td class="n">1,470 employees</td></tr>
-        <tr><td>HR_merged_Data_raw.csv</td><td>Performance reviews as delivered</td><td class="n">6,843 rows, 40 columns</td></tr>
-        <tr><td>HR_merged_Data_clean.csv</td><td>The review file after the team's cleaning</td><td class="n">6,709 rows, 45 columns</td></tr>
+        <tr><td><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/Employee.csv" target="_blank" rel="noopener">Employee.csv<span class="ext" aria-hidden="true">&#8599;</span></a></td><td>One row per employee, the master record</td><td class="n">1,470 employees</td></tr>
+        <tr><td><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_merged_Data_raw.csv" target="_blank" rel="noopener">HR_merged_Data_raw.csv<span class="ext" aria-hidden="true">&#8599;</span></a></td><td>Performance reviews as delivered</td><td class="n">6,843 rows, 40 columns</td></tr>
+        <tr><td><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_merged_Data_clean.csv" target="_blank" rel="noopener">HR_merged_Data_clean.csv<span class="ext" aria-hidden="true">&#8599;</span></a></td><td>The review file after the team's cleaning</td><td class="n">6,709 rows, 45 columns</td></tr>
       </tbody>
     </table>
   </div>
+
+  <p class="gh-line">The notebook and the three files: <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">open the repository on GitHub<span class="ext" aria-hidden="true">&#8599;</span></a>, or go straight to <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition/blob/main/HR_attrition_final.ipynb" target="_blank" rel="noopener">HR_attrition_final.ipynb<span class="ext" aria-hidden="true">&#8599;</span></a>.</p>
 
   <p>What was wrong with the raw file:</p>
   <ul>
@@ -681,10 +685,10 @@ plt.<span class="tok-call">show</span>()</code></pre>
 
 
 
-<script src="assets/score.js?v=3"></script>
-<script src="assets/motion.js?v=3"></script>
+<script src="assets/score.js?v=4"></script>
+<script src="assets/motion.js?v=4"></script>
 
-<script src="assets/i18n-ar.js?v=3"></script>
-<script src="assets/ui.js?v=3"></script>
+<script src="assets/i18n-ar.js?v=4"></script>
+<script src="assets/ui.js?v=4"></script>
 </body>
 </html>
