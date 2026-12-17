@@ -166,3 +166,9 @@ main > header, main > section, .nb-cell { scroll-margin-top: 24px; }
 [dir="rtl"] .nb-out-html th, [dir="rtl"] .nb-out-html td { text-align: right; }
 [dir="rtl"] .nb-cell-title { letter-spacing: 0; }
 [dir="rtl"] .nb-status-label { letter-spacing: 0; }
+
+/* This page is built without the reveal script, so the section list must never
+   start in the hidden state style.css gives it for the pages that have one:
+   the items would sit at opacity 0 for ever. Nothing else on this page uses
+   that starting state. */
+html.js #nav li { opacity: 1; transform: none; transition: none; }
