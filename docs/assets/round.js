@@ -25,7 +25,7 @@
       briefLede: 'Twelve employees come to your desk one at a time, with the numbers the record holds on each of them. Call every one of them before you see what happened. Your calls build a confusion matrix as you go. When the round ends, you take the tree\u2019s scores for the 318 employees in the test set and move the cut that decides who gets flagged.',
       fact1: 'employees in the record',
       fact2: 'left after integration and cleaning, with 37 features each',
-      fact3: 'of them left: 16.1% of the record',
+      fact3: 'of them left: 18.6% of the record',
       fact4: 'employees in this round, drawn from the test set',
       trailSummary: 'How the file got to those 1,271 rows',
       trail1: '<b>Selection and integration.</b> The raw file is 6,843 performance reviews covering 1,280 of the 1,470 employees, not one row per person. Reviews with a usable date leave 6,575 of the 6,709 in the cleaned review file. The eight score columns are averaged per person and the employee table is joined on the employee ID: 1,276 employees match. Dropping rows with missing values leaves 1,271.',
@@ -86,6 +86,14 @@
       treeStays: 'stays',
       rootAsk: function (v) { return 'Its first question: years since last promotion above 1.5? This person is at ' + v + '.'; },
       leafNote: function (n, p) { return 'It landed where ' + n + ' training rows sit, ' + p + ' of which left.'; },
+      halfTree: 'What the tree saw',
+      halfRec: 'What the record says',
+      treeAsked: function (list) { return 'Then it asked about ' + list + '.'; },
+      recBacks: 'The record backs that up.',
+      recAgainst: function (said) { return 'You said ' + said + ', and the record pointed the other way.'; },
+      evFact: function (phrase, pct, n, base) { return '<b>' + phrase + '</b>: ' + pct + ' of the ' + n + ' people like that left, against ' + base + ' overall.'; },
+      evAnd: 'And',
+      treeMissed: 'The tree missed this one too.',
 
       resultKicker: 'End of the round',
       resultTitle: 'Your twelve calls',
@@ -177,7 +185,7 @@
       briefLede: '12 موظف هيجيلك واحد ورا التاني، وكل واحد معاه الأرقام اللي السجل عارفها عنه. قرر في كل واحد قبل ما تشوف حصل إيه، وقراراتك هتتجمّع في confusion matrix قدامك على طول. ولما الجولة تخلص، هتاخد درجات الـ tree على 318 موظف في الـ test set وتحرّك الـ threshold اللي بيحدد مين يتعمله flag.',
       fact1: 'موظف في السجل',
       fact2: 'فضلوا بعد الدمج والتنضيف، وكل واحد فيهم 37 feature',
-      fact3: 'منهم سابوا: 16.1% من السجل',
+      fact3: 'منهم سابوا: 18.6% من السجل',
       fact4: 'موظف في الجولة دي، من الـ test set',
       trailSummary: 'السجل وصل لـ 1,271 صف إزاي',
       trail1: '<b>الاختيار والدمج.</b> الملف الخام فيه 6,843 review لـ 1,280 من الـ 1,470 موظف، مش صف لكل واحد. الـ reviews اللي ليها تاريخ ينفع فضلت 6,575 من 6,709. الأعمدة التمانية بتاعة الـ scores اتجمعت لكل واحد واتقسمت على عددهم، وبعدين اتربطت بجدول الموظفين على الـ EmployeeID: 1,276 موظف طابقوا. وبعد ما شيلنا الصفوف الناقصة فضل 1,271.',
@@ -238,6 +246,14 @@
       treeStays: 'هيفضل',
       rootAsk: function (v) { return 'أول سؤال في الـ tree: سنين من آخر ترقية أكتر من 1.5؟ الشخص ده عنده ' + v + '.'; },
       leafNote: function (n, p) { return 'ووصل لـ leaf فيها ' + n + ' صف، ' + p + ' منهم سابوا.'; },
+      halfTree: 'الـ tree شاف إيه',
+      halfRec: 'والداتا بتقول إيه',
+      treeAsked: function (list) { return 'وبعدها سأل عن ' + list + '.'; },
+      recBacks: 'والداتا بتأكد كده.',
+      recAgainst: function (said) { return 'انت قلت ' + said + '، بس الداتا كانت بتقول العكس.'; },
+      evFact: function (phrase, pct, n, base) { return '<b>' + phrase + '</b>: ' + pct + ' من ' + n + ' واحد كده سابوا، مقابل ' + base + ' في الشركة كلها.'; },
+      evAnd: 'وكمان',
+      treeMissed: 'والـ tree كمان غلط في الحالة دي.',
 
       resultKicker: 'آخر الجولة',
       resultTitle: 'الـ 12 قرار بتوعك',
@@ -479,6 +495,27 @@
 
   /* ---------- one call ---------- */
 
+  function pct(r) {
+    var v = 100 * r;
+    return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + '%';
+  }
+
+  /* the fact as the card said it, for a sentence */
+  function factPhrase(e, k) {
+    if (k === 'promo') return e.promo === 0 ? t('promoNone') : tf('promoYears', e.promo);
+    if (k === 'tenure') return e.tenure === 0 ? t('tenureFirst') : (e.tenure === 1 ? t('tenureOne') : tf('tenureYears', e.tenure));
+    if (k === 'overtime') return e.overtime === 'Yes' ? t('otYes') : t('otNo');
+    if (k === 'stock') return e.stock === 0 ? t('stockNone') : tf('stockHas', e.stock);
+    if (k === 'training') return tf('training', e.taken, e.offered);
+    return tf('distance', e.dist);
+  }
+
+  /* the two facts in this person's record that lean hardest the way it went */
+  function evPick(e) {
+    var want = e.y === 1 ? -1 : 1;
+    return e.ev.slice().sort(function (a, b) { return want * (a.r - b.r); }).slice(0, 2);
+  }
+
   function paintVerdict() {
     var e = TRI[at];
     var pick = calls[at];
@@ -489,9 +526,29 @@
     var said = pick === 1 ? t('saidLeavesW') : t('saidStaysW');
     line.innerHTML = '<em>' + truth + '</em> ' + t('called') + ' \u00ab' + said + '\u00bb. ' + (right ? t('right') : t('wrong'));
 
-    var treeCall = e.p >= 0.5 ? t('treeLeaves') : t('treeStays');
-    id('verdict-note').innerHTML = tf('treeSaid', treeCall, e.p.toFixed(2)) + (e.root ? tf('rootAsk', e.root.v) : '');
-    id('verdict-leaf').textContent = tf('leafNote', e.leafN, (100 * e.p).toFixed(1) + '%');
+    /* half one: what the model read in this person */
+    var treeLeaves = e.p >= 0.5;
+    var treeCall = treeLeaves ? t('treeLeaves') : t('treeStays');
+    var asked = (e.path || []).filter(function (p) { return p.card && p.card !== 'promo'; })
+      .slice(0, 2).map(function (p) { return factPhrase(e, p.card); });
+    var saw = tf('treeSaid', treeCall, e.p.toFixed(2)) +
+      (e.root ? tf('rootAsk', e.root.v) : '') +
+      (asked.length ? ' ' + tf('treeAsked', asked.join(', ')) : '') +
+      ' ' + tf('leafNote', e.leafN, pct(e.leafRate || 0));
+
+    /* half two: what the record actually says about people like this */
+    var base = pct(PLAY.base.rate);
+    var evs = evPick(e);
+    var rec = (right ? t('recBacks') : tf('recAgainst', said));
+    for (var i = 0; i < evs.length; i++) {
+      rec += ' ' + (i ? t('evAnd') + ' ' : '') + tf('evFact', factPhrase(e, evs[i].k), pct(evs[i].r), evs[i].n, base);
+    }
+    if (!right && treeLeaves !== (e.y === 1)) rec += ' ' + t('treeMissed');
+
+    id('verdict-note').innerHTML =
+      '<div class="half"><span class="half-label">' + t('halfTree') + '</span><p>' + saw + '</p></div>' +
+      '<div class="half"><span class="half-label">' + t('halfRec') + '</span><p>' + rec + '</p></div>';
+    id('verdict-leaf').textContent = '';
     id('next').textContent = (at === N - 1) ? t('nextLast') : t('next');
   }
 
@@ -511,6 +568,8 @@
     var which = pick === 1 ? (e.y === 1 ? 'tp' : 'fp') : (e.y === 1 ? 'fn' : 'tn');
     pop('c', which);
     markActive(which);
+    var board = document.querySelector('.side');
+    if (board) { board.classList.remove('flash'); void board.offsetWidth; board.classList.add('flash'); }
     var saidWord = pick === 1 ? t('saidLeavesW') : t('saidStaysW');
     var truthWord = (e.y === 1 ? t('truthLeft') : t('truthStayed')).replace('.', '');
     if (lang === 'en') truthWord = truthWord.charAt(0).toLowerCase() + truthWord.slice(1);

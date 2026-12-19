@@ -589,3 +589,39 @@ ol.actions li b { color: var(--ink); }
 #card.answered .verdict { margin-top: var(--s3); }
 #p-call .verdict .note { font-size: var(--t-small); margin-bottom: 6px; }
 #p-call .verdict #next { margin-top: 6px !important; }
+
+/* ---------- the verdict: two halves, and the board it belongs to ---------- */
+
+/* the matrix column is one board, not loose parts floating on the page */
+.side {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--s4) var(--s4) var(--s5);
+}
+.side .matrix-head { margin-bottom: var(--s3); }
+.side .dots { margin-top: var(--s4); }
+.side.flash { animation: boardflash 0.7s var(--ease) both; }
+@keyframes boardflash {
+  0% { border-color: var(--decide); box-shadow: 0 0 0 1px var(--decide), 0 18px 40px -26px var(--decide); }
+  100% { border-color: var(--line-2); box-shadow: none; }
+}
+
+#p-call .verdict {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+}
+.verdict .line { font-size: var(--t-lead); font-weight: 700; }
+.verdict .half { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.verdict .half:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.verdict .half-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--decide);
+}
+.verdict .half p { margin: 0; color: var(--text); line-height: 1.6; }
+.verdict .half p b { color: var(--ink); font-weight: 650; }
