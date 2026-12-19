@@ -625,3 +625,9 @@ ol.actions li b { color: var(--ink); }
 }
 .verdict .half p { margin: 0; color: var(--text); line-height: 1.6; }
 .verdict .half p b { color: var(--ink); font-weight: 650; }
+
+/* the answer lives in the board, next to the matrix it changes */
+.side .verdict { margin-top: var(--s4); background: var(--well); }
+.side .verdict .line { font-size: 1.05rem; }
+.side .verdict .half p { font-size: var(--t-small); }
+.side .verdict #next { width: 100%; margin-top: var(--s3) !important; }

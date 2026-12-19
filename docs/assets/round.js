@@ -51,7 +51,7 @@
       tagDistance: 'distance',
 
       promoNone: 'Promoted this year',
-      promoYears: function (n) { return 'No promotion in ' + n + ' years'; },
+      promoYears: function (n) { return n === 1 ? 'No promotion in 1 year' : 'No promotion in ' + n + ' years'; },
       tenureFirst: 'In their first year at the company',
       tenureOne: 'One year at the company',
       tenureYears: function (n) { return n + ' years at the company'; },
@@ -89,6 +89,7 @@
       halfTree: 'What the tree saw',
       halfRec: 'What the record says',
       treeAsked: function (list) { return 'Then it asked about ' + list + '.'; },
+      kShort: { promo: 'years since the last promotion', tenure: 'years at the company', overtime: 'overtime', stock: 'the profit share', training: 'the trainings taken', dist: 'distance from work' },
       recBacks: 'The record backs that up.',
       recAgainst: function (said) { return 'You said ' + said + ', and the record pointed the other way.'; },
       evFact: function (phrase, pct, n, base) { return '<b>' + phrase + '</b>: ' + pct + ' of the ' + n + ' people like that left, against ' + base + ' overall.'; },
@@ -249,6 +250,7 @@
       halfTree: 'الـ tree شاف إيه',
       halfRec: 'والداتا بتقول إيه',
       treeAsked: function (list) { return 'وبعدها سأل عن ' + list + '.'; },
+      kShort: { promo: 'سنين من آخر ترقية', tenure: 'سنين في الشركة', overtime: 'الأوفر تايم', stock: 'حصة الأرباح', training: 'التدريبات اللي خدها', dist: 'البعد عن الشغل' },
       recBacks: 'والداتا بتأكد كده.',
       recAgainst: function (said) { return 'انت قلت ' + said + '، بس الداتا كانت بتقول العكس.'; },
       evFact: function (phrase, pct, n, base) { return '<b>' + phrase + '</b>: ' + pct + ' من ' + n + ' واحد كده سابوا، مقابل ' + base + ' في الشركة كلها.'; },
@@ -530,7 +532,7 @@
     var treeLeaves = e.p >= 0.5;
     var treeCall = treeLeaves ? t('treeLeaves') : t('treeStays');
     var asked = (e.path || []).filter(function (p) { return p.card && p.card !== 'promo'; })
-      .slice(0, 2).map(function (p) { return factPhrase(e, p.card); });
+      .slice(0, 2).map(function (p) { return t('kShort')[p.card]; });
     var saw = tf('treeSaid', treeCall, e.p.toFixed(2)) +
       (e.root ? tf('rootAsk', e.root.v) : '') +
       (asked.length ? ' ' + tf('treeAsked', asked.join(', ')) : '') +
