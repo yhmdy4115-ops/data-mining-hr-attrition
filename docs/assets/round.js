@@ -2,7 +2,7 @@
    projector, and every number it shows comes from play-data.js, which was
    exported from the notebook's own pipeline. */
 (function () {
-  var D = window.PLAY;
+  var D = window.PLAY || PLAY;
   var TRI = D.triage;
   var N = TRI.length;
   var P = D.threshold.p;
