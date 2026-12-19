@@ -582,3 +582,10 @@ ol.actions li b { color: var(--ink); }
 #p-call .choices .btn { padding: var(--s3) var(--s5); }
 #p-call .verdict { margin-top: var(--s3); padding: var(--s3) var(--s4); }
 #p-call .verdict .line { font-size: 1rem; margin-bottom: 6px; }
+
+/* answered: the question has been answered, so the card drops it and the
+   next button stays on screen */
+#card.answered .ask { display: none; }
+#card.answered .verdict { margin-top: var(--s3); }
+#p-call .verdict .note { font-size: var(--t-small); margin-bottom: 6px; }
+#p-call .verdict #next { margin-top: 6px !important; }

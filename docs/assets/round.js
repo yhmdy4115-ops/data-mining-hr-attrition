@@ -396,6 +396,7 @@
 
     id('choices').classList.remove('hidden');
     id('verdict').classList.remove('show');
+    id('card').classList.remove('answered');
     id('last-call').textContent = '';
     clearActive();
     var card = id('card');
@@ -503,13 +504,17 @@
 
     id('choices').classList.add('hidden');
     id('verdict').classList.add('show');
+    id('card').classList.add('answered');
 
     paintCalls();
     drawDots();
     var which = pick === 1 ? (e.y === 1 ? 'tp' : 'fp') : (e.y === 1 ? 'fn' : 'tn');
     pop('c', which);
     markActive(which);
-    id('last-call').textContent = tf('lastCall', pick === 1 ? t('saidLeavesW') : t('saidStaysW'), e.y === 1 ? t('truthLeft').replace('.', '') : t('truthStayed').replace('.', ''));
+    var saidWord = pick === 1 ? t('saidLeavesW') : t('saidStaysW');
+    var truthWord = (e.y === 1 ? t('truthLeft') : t('truthStayed')).replace('.', '');
+    if (lang === 'en') truthWord = truthWord.charAt(0).toLowerCase() + truthWord.slice(1);
+    id('last-call').textContent = tf('lastCall', saidWord, truthWord);
   }
 
   function next() {
