@@ -1,0 +1,147 @@
+/* The written case: one column, room to breathe, and the same header the
+   rest of the site uses. Loaded after style.css, which owns the colours. */
+
+:root { --head-h: 72px; }
+
+body {
+  padding-left: 0;
+  padding-top: var(--head-h);
+}
+
+#nav, #nav-show, .float-bar { display: none !important; }
+
+/* ---------- the one header ---------- */
+
+.site-head {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--head-h);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+  direction: ltr;
+  background: rgba(4, 6, 13, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+[data-theme="light"] .site-head { background: rgba(255, 255, 255, 0.9); }
+
+.site-head .brand { display: flex; flex-direction: column; line-height: 1.15; }
+.site-head .brand b {
+  font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.site-head .brand span { font-size: 1.06rem; color: var(--ink-strong); font-weight: 700; letter-spacing: -0.01em; }
+
+.head-right { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.links { display: flex; gap: 20px; flex-wrap: wrap; }
+.links a {
+  color: var(--muted); text-decoration: none; font-size: 0.9rem;
+  border-bottom: 1px solid transparent; padding-bottom: 2px;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.links a:hover, .links a:focus-visible { color: var(--ink-strong); border-color: var(--cool); }
+
+.controls { display: flex; align-items: center; gap: 6px; padding-left: 20px; border-left: 1px solid var(--rule); }
+.ctrl {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px;
+  border-radius: 9px; border: 1px solid var(--rule-strong); background: transparent;
+  color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.ctrl:hover { background: rgba(69, 168, 255, 0.14); color: var(--ink-strong); border-color: var(--cool); }
+.ctrl-glyph { font-size: 0.95rem; line-height: 1; }
+.ctrl-text { font-weight: 600; }
+
+/* ---------- the page ---------- */
+
+main {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 28px 90px;
+}
+
+main > header {
+  display: block;
+  min-height: 0;
+  padding: 54px 0 34px;
+  border-bottom: 0;
+}
+main > header .kicker { margin-bottom: 10px; }
+main > header h1 {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  max-width: 20ch;
+}
+main > header .lede { font-size: 1.08rem; line-height: 1.7; max-width: 60ch; margin: 0 0 18px; }
+main > header .repo-link { margin: 0 0 8px; }
+main > header .repo-link + .repo-link { margin-top: 0; }
+main > header .hero-art { display: none; }
+
+/* contents, under the hero, sticky while the page scrolls */
+.toc {
+  position: sticky;
+  top: var(--head-h);
+  z-index: 40;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  margin: 0 0 6px;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  scrollbar-width: thin;
+}
+[data-theme="light"] .toc { background: #ffffff; }
+.toc a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.toc a span { color: var(--cool); font-variant-numeric: tabular-nums; font-size: 0.78rem; }
+.toc a:hover, .toc a:focus-visible { color: var(--ink-strong); border-color: var(--cool); }
+
+/* each section is its own block */
+section {
+  padding: 58px 0 10px;
+  border-top: 1px solid var(--rule);
+}
+main > section:first-of-type { border-top: 0; padding-top: 44px; }
+section > h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+}
+section .sec-num { margin: 0 0 8px; }
+section p, section li, section .say { max-width: 68ch; }
+section p { line-height: 1.75; }
+section .say { font-size: 1.16rem; line-height: 1.55; margin: 0 0 22px; }
+section .stat { margin: 18px 0 22px; }
+section .table-wrap, section figure { margin: 22px 0; }
+section ul, section ol { padding-left: 22px; }
+section li { margin-bottom: 8px; }
+
+@media (max-width: 720px) {
+  .site-head { padding: 0 14px; gap: 10px; }
+  .site-head .brand span { font-size: 0.95rem; }
+  .links { display: none; }
+  main { padding: 0 16px 60px; }
+  main > header { padding: 34px 0 22px; }
+  section { padding: 40px 0 8px; }
+}

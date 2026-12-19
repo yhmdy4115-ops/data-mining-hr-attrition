@@ -8,9 +8,26 @@
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
 <link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="case.css?v=1">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
+
+<header class="site-head">
+  <div class="brand"><b>Data Mining course project</b><span>Employee attrition</span></div>
+  <div class="head-right">
+    <nav class="links" aria-label="Site">
+      <a href="index.html">Play the round</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="notebook.html">Notebook</a>
+      <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">Repository</a>
+    </nav>
+    <div class="controls" role="group" aria-label="Display">
+      <button type="button" class="ctrl" id="lang-toggle" aria-label="Switch language"><span class="ctrl-glyph" aria-hidden="true">&#9737;</span><span class="ctrl-text label-for-en" lang="ar" dir="rtl">العربية</span><span class="ctrl-text label-for-ar">English</span></button>
+      <button type="button" class="ctrl" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="ctrl-glyph" aria-hidden="true">&#9681;</span><span class="ctrl-text label-for-light">Light</span><span class="ctrl-text label-for-dark">Dark</span></button>
+    </div>
+  </div>
+</header>
 
 <div id="bg-art" aria-hidden="true">
   <img class="bg-a" src="assets/bg-grid.svg" alt="">
@@ -18,41 +35,6 @@
   <img class="bg-c" src="assets/bg-dist.svg" alt="">
 </div>
 
-
-<nav id="nav" aria-label="Sections">
-  <div class="nav-tools" role="group" aria-label="Section list">
-    <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
-  </div>
-  <p class="nav-title">Employee attrition</p>
-  <ol>
-    <li class="nav-play"><a href="index.html"><span aria-hidden="true">&#9654;</span>Play the round</a></li>
-    <li><a href="#question"><span>1</span>The question</a></li>
-    <li><a href="#data"><span>2</span>The data</a></li>
-    <li><a href="#kdd"><span>3</span>KDD stages</a></li>
-    <li><a href="#models"><span>4</span>Models</a></li>
-    <li><a href="#tree"><span>5</span>The tree</a></li>
-    <li><a href="#try"><span>6</span>Score an employee</a></li>
-    <li><a href="#why"><span>7</span>Why they leave</a></li>
-    <li><a href="#groups"><span>8</span>Groups and rules</a></li>
-    <li><a href="#actions"><span>9</span>Actions</a></li>
-    <li><a href="#limits"><span>10</span>Limits</a></li>
-    <li><a href="#files"><span>11</span>Files</a></li>
-    <li><a href="#team"><span>12</span>Team</a></li>
-    <li class="nav-ext"><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span>Repository</a></li>
-    <li><a href="dashboard.html"><span aria-hidden="true">&rarr;</span>Dashboard</a></li>
-    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
-  </ol>
-</nav>
-<div class="float-bar">
-  <div class="float-tool float-theme" role="group" aria-label="Theme">
-    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label label-for-light">Light</span><span class="tool-label label-for-dark">Dark</span></button>
-  </div>
-  <div class="float-tool float-lang" role="group" aria-label="Language">
-    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language"><span class="tool-label label-for-en" lang="ar" dir="rtl">العربية</span><span class="tool-label label-for-ar">English</span></button>
-  </div>
-</div>
-
-<button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
 
 <main>
 
@@ -64,6 +46,21 @@
   <p class="repo-link"><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener"><span class="ext" aria-hidden="true">&#8599;</span>The repository on GitHub</a></p>
   <div class="hero-art hero-art-img" aria-hidden="true"><img src="assets/bg-hero.svg" alt=""></div>
 </header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#question"><span>1</span>The question</a>
+  <a href="#data"><span>2</span>The data</a>
+  <a href="#kdd"><span>3</span>KDD stages</a>
+  <a href="#models"><span>4</span>Models</a>
+  <a href="#tree"><span>5</span>The tree</a>
+  <a href="#try"><span>6</span>Score an employee</a>
+  <a href="#why"><span>7</span>Why they leave</a>
+  <a href="#groups"><span>8</span>Groups and rules</a>
+  <a href="#actions"><span>9</span>Actions</a>
+  <a href="#limits"><span>10</span>Limits</a>
+  <a href="#files"><span>11</span>Files</a>
+  <a href="#team"><span>12</span>Team</a>
+</nav>
 
 <section id="question">
   <p class="sec-num">1</p>
