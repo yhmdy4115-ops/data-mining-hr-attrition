@@ -89,14 +89,13 @@ main > header .hero-art { display: none; }
   top: var(--head-h);
   z-index: 40;
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding: 12px 0;
   margin: 0 0 6px;
   background: var(--panel);
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
-  scrollbar-width: thin;
 }
 [data-theme="light"] .toc { background: #ffffff; }
 .toc a {
@@ -138,6 +137,8 @@ section ul, section ol { padding-left: 22px; }
 section li { margin-bottom: 8px; }
 
 @media (max-width: 720px) {
+  .toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
   .site-head { padding: 0 14px; gap: 10px; }
   .site-head .brand span { font-size: 0.95rem; }
   .links { display: none; }
