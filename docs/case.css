@@ -146,3 +146,89 @@ section li { margin-bottom: 8px; }
   main > header { padding: 34px 0 22px; }
   section { padding: 40px 0 8px; }
 }
+
+/* ===========================================================
+   The case page on the same system as the round.
+
+   Colour keeps its three jobs: --decide is the thing the visitor
+   acts on (the contents pills, links, the highlight), --right and
+   --wrong only ever mean a correct or a wrong outcome, and every
+   other surface is ink. Type and space come from the round's scales,
+   and the one motion idea is the same: blocks arrive as you reach
+   them.
+   =========================================================== */
+
+:root {
+  --decide: #4cc2ff;
+  --decide-soft: rgba(76, 194, 255, 0.14);
+  --right: #2ee6a8;
+  --wrong: #ff4d6d;
+
+  --t-hero: clamp(2.2rem, 4.2vw, 3.3rem);
+  --t-title: clamp(1.5rem, 2.2vw, 1.95rem);
+  --t-lead: 1.1rem;
+  --t-body: 1.02rem;
+  --t-small: 0.9rem;
+  --t-label: 0.74rem;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+}
+
+/* the palette the older components read, pointed at the round's values */
+[data-theme="dark"] {
+  --ink-strong: #f4f7ff;
+  --text: #b9c6dd;
+  --muted: #7d8ba6;
+  --rule: rgba(126, 158, 224, 0.16);
+  --rule-strong: rgba(126, 158, 224, 0.32);
+  --cool: #4cc2ff;
+  --panel: #0b1120;
+}
+
+body { font-size: var(--t-body); }
+
+main > header .kicker,
+section .sec-num {
+  display: inline-block;
+  padding: 4px var(--s3);
+  border-radius: 999px;
+  border: 1px solid rgba(76, 194, 255, 0.32);
+  background: var(--decide-soft);
+  color: var(--decide);
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+main > header h1 {
+  font-size: var(--t-hero);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  max-width: 22ch;
+}
+main > header .lede { font-size: var(--t-lead); line-height: 1.65; }
+
+section > h2 {
+  font-size: var(--t-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+section .say { font-size: var(--t-lead); line-height: 1.6; }
+section { padding: var(--s8) 0 var(--s3); }
+
+.toc a { border-color: var(--rule-strong); }
+.toc a:hover, .toc a:focus-visible { color: var(--ink-strong); border-color: var(--decide); }
+
+/* the one motion idea: blocks arrive as you reach them */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; transition: none; }
+}
