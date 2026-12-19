@@ -567,3 +567,18 @@ ol.actions li b { color: var(--ink); }
   .wrap { padding-top: var(--s5); }
   .read-list li { flex-direction: column; gap: 2px; }
 }
+
+/* ---------- the call screen has to fit one laptop screen ---------- */
+/* the card already asks the question, so the headline steps back here */
+#p-call .kicker { margin-bottom: var(--s2); }
+#p-call h2 { font-size: var(--t-title); margin-bottom: var(--s2); }
+#p-call .stage { margin-top: var(--s2); }
+#p-call .card { padding: var(--s4) var(--s5) var(--s5); }
+#p-call .sub { margin-bottom: var(--s3); }
+#p-call .read-list { gap: 6px; }
+#p-call .read-list li { padding: 8px var(--s4); }
+#p-call .read-list .sent { font-size: 1rem; }
+#p-call .ask { margin: var(--s4) 0 var(--s3); font-size: 1.18rem; }
+#p-call .choices .btn { padding: var(--s3) var(--s5); }
+#p-call .verdict { margin-top: var(--s3); padding: var(--s3) var(--s4); }
+#p-call .verdict .line { font-size: 1rem; margin-bottom: 6px; }
