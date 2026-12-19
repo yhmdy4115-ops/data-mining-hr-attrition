@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css">
+<link rel="stylesheet" href="assets/round.css?v=2">
 </head>
 <body>
 
@@ -55,8 +55,9 @@
   <!-- ===================== 2. the calls ===================== -->
   <section id="p-call" class="phase hidden">
     <p class="kicker" id="call-kicker">Employee 1 of 12</p>
-    <h2 id="call-title">Call it</h2>
+    <h2 id="call-title">Call it: will they leave?</h2>
     <p class="ar">الموظف قدامك. اختار: هيسيب الشركة ولا هيفضل؟</p>
+    <p class="lede">Everything the company's record holds on this person, and nothing else: age, role, pay, years, overtime, stock options, trainings. Decide, then see what the tree said.</p>
 
     <div class="stage">
       <div>
@@ -120,11 +121,11 @@
           <div class="h">said stays</div>
           <div class="h">said leaves</div>
           <div class="rh">stayed</div>
-          <div class="cell hit"><b id="r-tn">0</b><span>right</span></div>
-          <div class="cell miss"><b id="r-fp">0</b><span>false alarm</span></div>
+          <div class="cell hit" id="r-tn"><b>0</b><span>right</span></div>
+          <div class="cell miss" id="r-fp"><b>0</b><span>false alarm</span></div>
           <div class="rh">left</div>
-          <div class="cell miss"><b id="r-fn">0</b><span>missed</span></div>
-          <div class="cell hit"><b id="r-tp">0</b><span>caught</span></div>
+          <div class="cell miss" id="r-fn"><b>0</b><span>missed</span></div>
+          <div class="cell hit" id="r-tp"><b>0</b><span>caught</span></div>
         </div>
         <p class="small" style="margin-top:12px" id="res-line"></p>
       </div>
@@ -261,7 +262,7 @@
 
 </div>
 
-<script src="assets/play-data.js"></script>
-<script src="assets/round.js"></script>
+<script src="assets/play-data.js?v=2"></script>
+<script src="assets/round.js?v=2"></script>
 </body>
 </html>
