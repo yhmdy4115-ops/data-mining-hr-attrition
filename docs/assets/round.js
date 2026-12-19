@@ -217,8 +217,8 @@
       matrixTitle: 'قراراتك',
       saidStays: 'قلت هيفضل',
       saidLeaves: 'قلت هيسيب',
-      rhStayed: 'فضل',
-      rhLeft: 'ساب',
+      rhStayed: 'فضل في الشركة',
+      rhLeft: 'ساب الشركة',
       cellTn: 'فضل وانت قلت هيفضل',
       cellFp: 'فضل وانت قلت هيسيب',
       cellFn: 'ساب وانت قلت هيفضل',
@@ -399,9 +399,9 @@
     id('last-call').textContent = '';
     clearActive();
     var card = id('card');
-    card.classList.remove('enter');
+    card.classList.remove('arrive');
     void card.offsetWidth;
-    card.classList.add('enter');
+    card.classList.add('arrive');
     open = false;
   }
 
@@ -420,10 +420,10 @@
   }
 
   function paintMatrix(prefix, c) {
-    id(prefix + '-tn').querySelector('b').textContent = c.tn;
-    id(prefix + '-fp').querySelector('b').textContent = c.fp;
-    id(prefix + '-fn').querySelector('b').textContent = c.fn;
-    id(prefix + '-tp').querySelector('b').textContent = c.tp;
+    roll(id(prefix + '-tn').querySelector('b'), c.tn);
+    roll(id(prefix + '-fp').querySelector('b'), c.fp);
+    roll(id(prefix + '-fn').querySelector('b'), c.fn);
+    roll(id(prefix + '-tp').querySelector('b'), c.tp);
   }
 
   function clearActive() {
@@ -433,6 +433,20 @@
   function markActive(which) {
     clearActive();
     id('c-' + which).classList.add('active');
+  }
+
+
+  function roll(el, to) {
+    var from = parseInt(el.textContent, 10);
+    if (isNaN(from)) { el.textContent = to; return; }
+    if (from === to) { el.textContent = to; return; }
+    var start = (window.performance && performance.now) ? performance.now() : Date.now();
+    function step(now) {
+      var t = Math.min(1, (now - start) / 240);
+      el.textContent = Math.round(from + (to - from) * t);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   function pop(prefix, which) {
@@ -514,7 +528,7 @@
   function paintResult() {
     var c = counts();
     paintMatrix('r', c);
-    id('res-score').textContent = c.tn + c.tp;
+    roll(id('res-score'), c.tn + c.tp);
     var left = TRI.filter(function (e) { return e.y === 1; }).length;
     var stayed = N - left;
     var parts = [tf('caught', c.tp, left, c.fp, stayed)];
