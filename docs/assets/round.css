@@ -60,7 +60,7 @@ body::before {
   z-index: 1;
   width: min(1180px, 94vw);
   margin: 0 auto;
-  padding: 26px 0 64px;
+  padding: 16px 0 44px;
 }
 
 /* ---------- top bar ---------- */
@@ -71,7 +71,7 @@ body::before {
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
-  padding-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -120,7 +120,7 @@ body::before {
 }
 
 h2 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -128,8 +128,8 @@ h2 {
 }
 
 .ar {
-  margin: 0 0 18px;
-  font-size: 1rem;
+  margin: 0 0 12px;
+  font-size: 0.98rem;
   color: var(--muted);
   direction: rtl;
   text-align: left;
@@ -206,14 +206,14 @@ p { margin: 0 0 14px; }
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
   gap: 22px;
   align-items: start;
-  margin-top: 22px;
+  margin-top: 14px;
 }
 
 .card {
   border: 1px solid var(--line-2);
   border-radius: 18px;
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  padding: 22px 24px 24px;
+  padding: 16px 20px 18px;
   position: relative;
   overflow: hidden;
 }
@@ -238,11 +238,11 @@ p { margin: 0 0 14px; }
 .attrs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 14px;
-  margin: 0 0 4px;
+  gap: 7px 12px;
+  margin: 0 0 2px;
 }
 .attr {
-  padding: 10px 12px;
+  padding: 7px 10px;
   border-radius: 10px;
   background: rgba(4, 6, 13, 0.5);
   border: 1px solid var(--line);
@@ -252,16 +252,16 @@ p { margin: 0 0 14px; }
 .attr.key { border-color: rgba(255, 155, 61, 0.45); background: rgba(255, 155, 61, 0.07); }
 .attr.key dd { color: var(--warm); }
 
-.choices { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
-.choices .btn { flex: 1 1 180px; font-size: 1.1rem; padding: 18px 20px; }
+.choices { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.choices .btn { flex: 1 1 180px; font-size: 1.08rem; padding: 13px 18px; }
 .btn.leave { border-color: rgba(255, 63, 110, 0.55); background: rgba(255, 63, 110, 0.12); color: #ffd7e0; }
 .btn.leave:hover { background: rgba(255, 63, 110, 0.24); box-shadow: 0 12px 34px -16px rgba(255, 63, 110, 0.9); }
 .btn.stay { border-color: rgba(69, 168, 255, 0.55); background: rgba(69, 168, 255, 0.12); color: #d6ecff; }
 .btn.stay:hover { background: rgba(69, 168, 255, 0.24); box-shadow: 0 12px 34px -16px rgba(69, 168, 255, 0.9); }
 
 .verdict {
-  margin-top: 18px;
-  padding: 14px 16px;
+  margin-top: 12px;
+  padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: rgba(4, 6, 13, 0.55);
