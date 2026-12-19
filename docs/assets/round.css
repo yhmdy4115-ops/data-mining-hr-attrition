@@ -112,6 +112,11 @@ body::before {
 
 .kicker {
   margin: 0 0 10px;
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(69, 168, 255, 0.12);
+  border: 1px solid rgba(69, 168, 255, 0.35);
   font-size: 0.74rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -121,6 +126,9 @@ body::before {
 
 h2 {
   margin: 0 0 4px;
+  padding-bottom: 6px;
+  background: linear-gradient(90deg, var(--cool), var(--cool-2) 40%, transparent 85%) no-repeat 0 100%;
+  background-size: 140px 3px;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -128,9 +136,13 @@ h2 {
 }
 
 .ar {
-  margin: 0 0 12px;
-  font-size: 0.98rem;
-  color: var(--muted);
+  margin: 0 0 14px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid rgba(69, 168, 255, 0.55);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #dfe8f8;
+  font-weight: 500;
   direction: rtl;
   text-align: left;
   unicode-bidi: plaintext;
@@ -154,9 +166,15 @@ p { margin: 0 0 14px; }
 .btn:hover { transform: translateY(-2px); border-color: var(--cool); box-shadow: 0 10px 30px -14px rgba(69, 168, 255, 0.8); }
 .btn:active { transform: translateY(0); }
 .btn.primary {
-  background: linear-gradient(135deg, var(--cool), var(--cool-2));
+  background: linear-gradient(135deg, var(--cool), var(--cool-2) 60%, var(--cool));
+  background-size: 220% 100%;
   border-color: transparent;
   color: #04060d;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: 100% 0; }
 }
 .btn.ghost { background: transparent; }
 
@@ -168,6 +186,12 @@ p { margin: 0 0 14px; }
   gap: 14px;
   margin: 26px 0 30px;
 }
+.fact { position: relative; overflow: hidden; }
+.fact::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; }
+.fact:nth-child(1)::before { background: linear-gradient(90deg, var(--cool), transparent); }
+.fact:nth-child(2)::before { background: linear-gradient(90deg, var(--teal), transparent); }
+.fact:nth-child(3)::before { background: linear-gradient(90deg, var(--hot), transparent); }
+.fact:nth-child(4)::before { background: linear-gradient(90deg, var(--warm), transparent); }
 .fact {
   padding: 16px 18px;
   border: 1px solid var(--line);
@@ -222,7 +246,13 @@ p { margin: 0 0 14px; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, var(--cool), var(--cool-2), var(--hot));
+  background: linear-gradient(180deg, var(--cool), var(--cool-2), var(--hot), var(--warm), var(--cool));
+  background-size: 100% 300%;
+  animation: edge 9s linear infinite;
+}
+@keyframes edge {
+  from { background-position: 0 0; }
+  to { background-position: 0 300%; }
 }
 .card.enter { animation: deal 0.42s var(--ease) both; }
 @keyframes deal {
@@ -304,7 +334,7 @@ p { margin: 0 0 14px; }
 .cell.hit b { color: var(--teal); }
 .cell.miss { border-color: rgba(255, 63, 110, 0.4); }
 .cell.miss b { color: var(--hot); }
-.cell.pop { animation: pop 0.4s var(--ease); }
+.cell.pop { animation: pop 0.45s var(--ease); box-shadow: 0 0 0 1px rgba(69, 168, 255, 0.6), 0 0 26px -6px rgba(69, 168, 255, 0.8); }
 @keyframes pop {
   0% { transform: scale(1); }
   40% { transform: scale(1.08); }
