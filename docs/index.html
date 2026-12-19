@@ -1,103 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);var p=new URLSearchParams(location.search).get('lang');var l=p||localStorage.getItem('dm-lang')||'en';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css?v=3">
+<link rel="stylesheet" href="assets/round.css?v=4">
 </head>
 <body>
 
 <div class="wrap">
 
   <header class="top">
-    <p class="who"><b>Data Mining course project</b><span>The round</span></p>
-    <nav>
-      <a href="round-ar.html" lang="ar">العربية</a>
-      <a href="case.html">The case file</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="notebook.html">Notebook</a>
-      <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">Repository</a>
-    </nav>
+    <div class="brand">
+      <b data-i18n="brandKicker">Data Mining course project</b>
+      <span data-i18n="brandTitle">The round</span>
+    </div>
+    <div class="head-right">
+      <nav class="links" aria-label="Site">
+        <a href="case.html">The case file</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="notebook.html">Notebook</a>
+        <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">Repository</a>
+      </nav>
+      <div class="controls" role="group" aria-label="Display">
+        <button type="button" class="ctrl" id="lang-toggle" aria-label="Switch language"><span class="ctrl-glyph" aria-hidden="true">&#9737;</span><span class="ctrl-text" id="lang-text">العربية</span></button>
+        <button type="button" class="ctrl" id="theme-toggle" aria-label="Switch between light and dark" aria-pressed="false"><span class="ctrl-glyph" aria-hidden="true">&#9681;</span><span class="ctrl-text" id="theme-text">Light</span></button>
+      </div>
+    </div>
   </header>
 
   <!-- ===================== 1. brief ===================== -->
-  <section id="p-brief" class="phase" style="margin-top:34px">
-    <p class="kicker">One company, 1,470 employees</p>
-    <h2>You are the HR manager</h2>
-    <p class="ar">اللعبة: أنت مسؤول الموارد البشرية. الموظفين بيجيلك واحد واحد، وعليك تقرر مين هيسيب الشركة ومين هيفضل.</p>
-    <p class="lede">Twelve employees come to your desk one at a time, with the numbers the record holds on each of them. Call every one of them before you see what happened. Your calls build a confusion matrix as you go. When the round ends, you take the tree's scores for the 318 employees in the test set and move the cut that decides who gets flagged.</p>
+  <section id="p-brief" class="phase" style="margin-top:30px">
+    <p class="kicker" data-i18n="briefKicker">One company, 1,470 employees</p>
+    <h2 data-i18n="briefTitle">You are the HR manager</h2>
+    <p class="lede" data-i18n="briefLede">Twelve employees come to your desk one at a time, with the numbers the record holds on each of them. Call every one of them before you see what happened. Your calls build a confusion matrix as you go. When the round ends, you take the tree's scores for the 318 employees in the test set and move the cut that decides who gets flagged.</p>
 
     <div class="facts">
-      <div class="fact"><b>1,470</b><span>employees in the record</span></div>
-      <div class="fact"><b>1,271</b><span>left after integration and cleaning, with 37 features each</span></div>
-      <div class="fact"><b>237</b><span>of them left: 16.1% of the record</span></div>
-      <div class="fact"><b>12</b><span>employees in this round, drawn from the test set</span></div>
+      <div class="fact"><b>1,470</b><span data-i18n="fact1">employees in the record</span></div>
+      <div class="fact"><b>1,271</b><span data-i18n="fact2">left after integration and cleaning, with 37 features each</span></div>
+      <div class="fact"><b>237</b><span data-i18n="fact3">of them left: 16.1% of the record</span></div>
+      <div class="fact"><b>12</b><span data-i18n="fact4">employees in this round, drawn from the test set</span></div>
     </div>
 
     <details class="trail">
-      <summary>How the file got to those 1,271 rows</summary>
+      <summary data-i18n="trailSummary">How the file got to those 1,271 rows</summary>
       <div class="inner">
         <ol>
-          <li><b>Selection and integration.</b> The raw file is 6,843 performance reviews covering 1,280 of the 1,470 employees, not one row per person. Reviews with a usable date leave 6,575 of the 6,709 in the cleaned review file. The eight score columns are averaged per person and the employee table is joined on the employee ID: 1,276 employees match. Dropping rows with missing values leaves 1,271.</li>
-          <li><b>Cleaning.</b> 134 exact duplicate rows. 14 spellings for a handful of departments. 921 empty cells. 186 employees carry two different attrition labels inside their own reviews. 1,125 reviews are dated before the hire date. The label comes from the employee table, tenure from the recorded years at the company, and gender, ethnicity, state and education field are dropped because a manager cannot act on them.</li>
-          <li><b>Transformation.</b> Each text column becomes one 0/1 column per category, with one category left out of each group. One feature is built: the training gap, how many of the offered trainings the employee did not take. That gives 37 features.</li>
-          <li><b>Data mining.</b> k-nearest neighbours with k=5, Gaussian naive Bayes, and a decision tree of depth 4 with balanced class weights. Then k-means with k=3, association rules, and a linear regression that predicts salary.</li>
-          <li><b>Evaluation.</b> A 75/25 split, with the leaver share kept the same in both halves. The test set holds 318 employees, 59 of whom left. A model that always answers "stayed" is right 81.4% of the time.</li>
+          <li data-i18n-html="trail1"><b>Selection and integration.</b> The raw file is 6,843 performance reviews covering 1,280 of the 1,470 employees, not one row per person. Reviews with a usable date leave 6,575 of the 6,709 in the cleaned review file. The eight score columns are averaged per person and the employee table is joined on the employee ID: 1,276 employees match. Dropping rows with missing values leaves 1,271.</li>
+          <li data-i18n-html="trail2"><b>Cleaning.</b> 134 exact duplicate rows. 14 spellings for a handful of departments. 921 empty cells. 186 employees carry two different attrition labels inside their own reviews. 1,125 reviews are dated before the hire date. The label comes from the employee table, tenure from the recorded years at the company, and gender, ethnicity, state and education field are dropped because a manager cannot act on them.</li>
+          <li data-i18n-html="trail3"><b>Transformation.</b> Each text column becomes one 0/1 column per category, with one category left out of each group. One feature is built: the training gap, how many of the offered trainings the employee did not take. That gives 37 features.</li>
+          <li data-i18n-html="trail4"><b>Data mining.</b> k-nearest neighbours with k=5, Gaussian naive Bayes, and a decision tree of depth 4 with balanced class weights. Then k-means with k=3, association rules, and a linear regression that predicts salary.</li>
+          <li data-i18n-html="trail5"><b>Evaluation.</b> A 75/25 split, with the leaver share kept the same in both halves. The test set holds 318 employees, 59 of whom left. A model that always answers "stayed" is right 81.4% of the time.</li>
         </ol>
       </div>
     </details>
 
-    <button type="button" class="btn primary" id="start">Start the round</button>
+    <button type="button" class="btn primary" id="start" data-i18n="startBtn">Start the round</button>
   </section>
 
   <!-- ===================== 2. the calls ===================== -->
   <section id="p-call" class="phase hidden">
     <p class="kicker" id="call-kicker">Employee 1 of 12</p>
-    <h2 id="call-title">Call it: will they leave?</h2>
-    <p class="ar">الموظف قدامك. اختار: هيسيب الشركة ولا هيفضل؟</p>
-    <p class="lede">Everything the company's record holds on this person, and nothing else: age, role, pay, years, overtime, stock options, trainings. Decide, then see what the tree said.</p>
+    <h2 data-i18n="callTitle">Call it: will they leave?</h2>
 
     <div class="stage">
       <div>
         <div class="card enter" id="card">
           <div class="who-row">
             <span class="name" id="emp-name">—</span>
-            <span class="step" id="emp-step">1 / 12</span>
+            <span class="step"><bdi id="emp-step">1 / 12</bdi></span>
           </div>
           <p class="sub" id="emp-sub">—</p>
-          <dl class="attrs" id="emp-attrs"></dl>
+          <ul class="read-list" id="emp-read"></ul>
+
+          <p class="ask" data-i18n="ask">Will this person still be here in a year?</p>
           <div class="choices" id="choices">
-            <button type="button" class="btn leave" id="b-leave">Leaves</button>
-            <button type="button" class="btn stay" id="b-stay">Stays</button>
+            <button type="button" class="btn leave" id="b-leave"><span data-i18n="leaveBtn">Will leave</span></button>
+            <button type="button" class="btn stay" id="b-stay"><span data-i18n="stayBtn">Will stay</span></button>
           </div>
           <div class="verdict" id="verdict">
             <p class="line" id="verdict-line"></p>
             <p class="note" id="verdict-note"></p>
-            <button type="button" class="btn ghost" id="next" style="margin-top:12px">Next employee</button>
+            <p class="note dim" id="verdict-leaf"></p>
+            <button type="button" class="btn ghost" id="next" style="margin-top:10px">Next employee</button>
           </div>
         </div>
       </div>
 
       <aside class="side">
         <div class="matrix-head">
-          <h3>Your calls</h3>
-          <span class="who-calls" id="calls-made">0 of 12</span>
+          <h3 data-i18n="matrixTitle">Your calls</h3>
+          <span class="who-calls"><bdi id="calls-made">0 of 12</bdi></span>
         </div>
-        <div class="matrix">
+        <div class="matrix" dir="ltr">
           <div></div>
-          <div class="h">said stays</div>
-          <div class="h">said leaves</div>
-          <div class="rh">stayed</div>
-          <div class="cell hit" id="c-tn"><b>0</b><span>right</span></div>
-          <div class="cell miss" id="c-fp"><b>0</b><span>false alarm</span></div>
-          <div class="rh">left</div>
-          <div class="cell miss" id="c-fn"><b>0</b><span>missed</span></div>
-          <div class="cell hit" id="c-tp"><b>0</b><span>caught</span></div>
+          <div class="h" data-i18n="saidStays">said stays</div>
+          <div class="h" data-i18n="saidLeaves">said leaves</div>
+          <div class="rh" data-i18n="rhStayed">stayed</div>
+          <div class="cell hit" id="c-tn"><b>0</b><span data-i18n="cellTn">stayed, you said stays</span></div>
+          <div class="cell miss" id="c-fp"><b>0</b><span data-i18n="cellFp">stayed, you said leaves</span></div>
+          <div class="rh" data-i18n="rhLeft">left</div>
+          <div class="cell miss" id="c-fn"><b>0</b><span data-i18n="cellFn">left, you said stays</span></div>
+          <div class="cell hit" id="c-tp"><b>0</b><span data-i18n="cellTp">left, you said leaves</span></div>
         </div>
-        <div class="readouts">
+        <p class="last-call" id="last-call"></p>
+        <div class="readouts" dir="ltr">
           <div class="readout"><span>precision</span><b id="r-prec">—</b></div>
           <div class="readout"><span>recall</span><b id="r-rec">—</b></div>
         </div>
@@ -108,162 +118,160 @@
 
   <!-- ===================== 3. end of round ===================== -->
   <section id="p-result" class="phase hidden">
-    <p class="kicker">End of the round</p>
-    <h2>Your twelve calls</h2>
-    <p class="ar">خلّصت الجولة. شوف عملت إيه، وبعدين جرّب تحدّد العتبة بنفسك.</p>
+    <p class="kicker" data-i18n="resultKicker">End of the round</p>
+    <h2 data-i18n="resultTitle">Your twelve calls</h2>
+    <p class="lede" data-i18n="resultLede">Six of the twelve left. A visitor who calls everyone "stays" scores 6 of 12 and finds nobody who left.</p>
 
     <div class="panels">
       <div class="panel">
-        <h3>What you got right</h3>
-        <p class="small">Six of the twelve left. A visitor who calls everyone "stays" scores 6 of 12 and finds nobody who left.</p>
-        <p class="score-line"><b id="res-score">0</b><span>of 12 called correctly</span></p>
-        <div class="matrix" style="margin-top:14px">
+        <h3 data-i18n="scoreTitle">What you got right</h3>
+        <p class="score-line"><b id="res-score">0</b><span data-i18n="scoreOf">of 12 called correctly</span></p>
+        <div class="matrix" style="margin-top:14px" dir="ltr">
           <div></div>
-          <div class="h">said stays</div>
-          <div class="h">said leaves</div>
-          <div class="rh">stayed</div>
-          <div class="cell hit" id="r-tn"><b>0</b><span>right</span></div>
-          <div class="cell miss" id="r-fp"><b>0</b><span>false alarm</span></div>
-          <div class="rh">left</div>
-          <div class="cell miss" id="r-fn"><b>0</b><span>missed</span></div>
-          <div class="cell hit" id="r-tp"><b>0</b><span>caught</span></div>
+          <div class="h" data-i18n="saidStays">said stays</div>
+          <div class="h" data-i18n="saidLeaves">said leaves</div>
+          <div class="rh" data-i18n="rhStayed">stayed</div>
+          <div class="cell hit" id="r-tn"><b>0</b><span data-i18n="cellTn">stayed, you said stays</span></div>
+          <div class="cell miss" id="r-fp"><b>0</b><span data-i18n="cellFp">stayed, you said leaves</span></div>
+          <div class="rh" data-i18n="rhLeft">left</div>
+          <div class="cell miss" id="r-fn"><b>0</b><span data-i18n="cellFn">left, you said stays</span></div>
+          <div class="cell hit" id="r-tp"><b>0</b><span data-i18n="cellTp">left, you said leaves</span></div>
         </div>
         <p class="small" style="margin-top:12px" id="res-line"></p>
       </div>
 
       <div class="panel">
-        <h3>The same twelve, through the models</h3>
-        <p class="small">The tree, k-nearest neighbours and Gaussian naive Bayes, each fitted on the 75% training half and asked about these twelve.</p>
+        <h3 data-i18n="modelsTitle">The same twelve, through the models</h3>
+        <p class="small" data-i18n="modelsLede">The tree, k-nearest neighbours and Gaussian naive Bayes, each fitted on the 75% training half and asked about these twelve.</p>
         <div class="models" style="grid-template-columns:1fr;gap:8px">
-          <div class="model"><b>Decision tree, depth 4</b><span id="m-tree">—</span><i>the model the notebook reads in detail</i></div>
-          <div class="model"><b>k-nearest neighbours, k=5</b><span id="m-knn">—</span><i>the five most similar employees vote</i></div>
-          <div class="model"><b>Gaussian naive Bayes</b><span id="m-gnb">—</span><i>a probability per column, multiplied out</i></div>
+          <div class="model"><b>Decision tree, depth 4</b><span id="m-tree">—</span><i data-i18n="mTreeNote">the model the notebook reads in detail</i></div>
+          <div class="model"><b>k-nearest neighbours, k=5</b><span id="m-knn">—</span><i data-i18n="mKnnNote">the five most similar employees vote</i></div>
+          <div class="model"><b>Gaussian naive Bayes</b><span id="m-gnb">—</span><i data-i18n="mGnbNote">a probability per column, multiplied out</i></div>
         </div>
-        <p class="small" style="margin-top:12px">Twelve people is a small sample. On the whole test set the tree calls 84.0% correctly and catches 51 of the 59 leavers; the round is there to make that trade-off visible, not to settle it.</p>
+        <p class="small" style="margin-top:12px" data-i18n="modelsNote">Twelve people is a small sample. On the whole test set the tree calls 84.0% correctly and catches 51 of the 59 leavers; the round is there to make that trade-off visible, not to settle it.</p>
       </div>
     </div>
 
-    <p style="margin-top:24px"><button type="button" class="btn primary" id="to-lab">Now move the threshold</button></p>
+    <p style="margin-top:24px"><button type="button" class="btn primary" id="to-lab" data-i18n="toLab">Now move the threshold</button></p>
   </section>
 
   <!-- ===================== 4. threshold lab ===================== -->
   <section id="p-lab" class="phase hidden">
-    <p class="kicker">All 318 employees in the test set</p>
-    <h2>The threshold</h2>
-    <p class="ar">الماكينة بترجع احتمال لكل موظف. العتبة اللي انت بتحددها هي اللي بتقرر مين يتعمله فلاج.</p>
-    <p class="lede">The tree gives every employee in the test set a probability of leaving. The cut decides who is flagged. Move it and watch the two errors trade places: flag more people and you catch more leavers, and you also flag more of the people who were going to stay.</p>
+    <p class="kicker" data-i18n="labKicker">All 318 employees in the test set</p>
+    <h2 data-i18n="labTitle">The threshold</h2>
+    <p class="lede" data-i18n="labLede">The tree gives every employee in the test set a probability of leaving. The cut decides who is flagged. Move it and watch the two errors trade places: flag more people and you catch more leavers, and you also flag more of the people who were going to stay.</p>
 
     <div class="stage">
       <div>
         <div class="card">
           <div class="slider-box">
             <div class="slider-top">
-              <label for="thr">Flag anyone above</label>
+              <label for="thr" data-i18n="sliderLabel">Flag anyone above</label>
               <output id="thr-out">0.50</output>
             </div>
             <input type="range" id="thr" min="0" max="1" step="0.01" value="0.5">
-            <div class="ticks"><span>0.00 flag everybody</span><span>0.50 the notebook's cut</span><span>1.00 flag nobody</span></div>
+            <div class="ticks"><span data-i18n="tick0">0.00 flag everybody</span><span data-i18n="tick1">0.50 the notebook's cut</span><span data-i18n="tick2">1.00 flag nobody</span></div>
           </div>
-          <div class="readouts" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+          <div class="readouts" style="grid-template-columns:repeat(3,1fr);margin-top:18px" dir="ltr">
             <div class="readout"><span>precision</span><b id="l-prec">—</b></div>
             <div class="readout"><span>recall</span><b id="l-rec">—</b></div>
             <div class="readout"><span>accuracy</span><b id="l-acc">—</b></div>
           </div>
-          <p class="note" id="l-note" style="margin-top:14px;font-size:0.95rem;color:var(--muted)"></p>
+          <p class="note" id="l-note" style="margin-top:14px"></p>
         </div>
       </div>
 
       <aside class="side">
         <div class="matrix-head">
-          <h3>The tree's calls</h3>
-          <span class="who-calls" id="l-count">318 employees</span>
+          <h3 data-i18n="matrixTitleLab">The tree's calls</h3>
+          <span class="who-calls"><bdi id="l-count">318 employees</bdi></span>
         </div>
-        <div class="matrix">
+        <div class="matrix" dir="ltr">
           <div></div>
-          <div class="h">said stays</div>
-          <div class="h">said leaves</div>
-          <div class="rh">stayed</div>
-          <div class="cell hit" id="l-tn"><b>0</b><span>right</span></div>
-          <div class="cell miss" id="l-fp"><b>0</b><span>false alarm</span></div>
-          <div class="rh">left</div>
-          <div class="cell miss" id="l-fn"><b>0</b><span>missed</span></div>
-          <div class="cell hit" id="l-tp"><b>0</b><span>caught</span></div>
+          <div class="h" data-i18n="saidStays">said stays</div>
+          <div class="h" data-i18n="saidLeaves">said leaves</div>
+          <div class="rh" data-i18n="rhStayed">stayed</div>
+          <div class="cell hit" id="l-tn"><b>0</b><span data-i18n="mTn">right</span></div>
+          <div class="cell miss" id="l-fp"><b>0</b><span data-i18n="mFp">false alarm</span></div>
+          <div class="rh" data-i18n="rhLeft">left</div>
+          <div class="cell miss" id="l-fn"><b>0</b><span data-i18n="mFn">missed</span></div>
+          <div class="cell hit" id="l-tp"><b>0</b><span data-i18n="mTp">caught</span></div>
         </div>
         <div class="readouts">
-          <div class="readout"><span>leavers caught</span><b id="l-caught">—</b></div>
-          <div class="readout"><span>stayers flagged</span><b id="l-flag">—</b></div>
+          <div class="readout"><span data-i18n="caughtLabel">leavers caught</span><b id="l-caught">—</b></div>
+          <div class="readout"><span data-i18n="flaggedLabel">stayers flagged</span><b id="l-flag">—</b></div>
         </div>
       </aside>
     </div>
 
     <div class="models">
-      <div class="model"><b>Always "stayed"</b><span>81.4%</span><i>accuracy, and no leaver found</i></div>
-      <div class="model"><b>KNN, k=5</b><span>0.63 / 0.68</span><i>precision / recall, 40 of 59 caught</i></div>
-      <div class="model"><b>Gaussian naive Bayes</b><span>0.37 / 0.70</span><i>precision / recall, 41 of 59 caught</i></div>
-      <div class="model"><b>Tree, depth 4</b><span>0.54 / 0.86</span><i>precision / recall, 51 of 59 caught</i></div>
+      <div class="model"><b>Always "stayed"</b><span>81.4%</span><i data-i18n="mAlwaysNote">accuracy, and no leaver found</i></div>
+      <div class="model"><b>KNN, k=5</b><span>0.63 / 0.68</span><i data-i18n="mKnnCard">precision / recall, 40 of 59 caught</i></div>
+      <div class="model"><b>Gaussian naive Bayes</b><span>0.37 / 0.70</span><i data-i18n="mGnbCard">precision / recall, 41 of 59 caught</i></div>
+      <div class="model"><b>Tree, depth 4</b><span>0.54 / 0.86</span><i data-i18n="mTreeCard">precision / recall, 51 of 59 caught</i></div>
     </div>
 
-    <p style="margin-top:24px"><button type="button" class="btn primary" id="to-debrief">What the round says</button></p>
+    <p style="margin-top:24px"><button type="button" class="btn primary" id="to-debrief" data-i18n="toDebrief">What the round says</button></p>
   </section>
 
   <!-- ===================== 5. debrief ===================== -->
   <section id="p-debrief" class="phase hidden">
-    <p class="kicker">Back at the desk</p>
-    <h2>What the record says, and what to do</h2>
-    <p class="ar">الأرقام بتقول حاجة واحدة واضحة: أول سنة في الشركة هي اللي بتخسر الناس.</p>
+    <p class="kicker" data-i18n="debKicker">Back at the desk</p>
+    <h2 data-i18n="debTitle">What the record says, and what to do</h2>
+    <p class="lede" data-i18n="debLede">The numbers point one way: the first year is where the company loses people.</p>
 
     <div class="grid-3">
-      <div class="stat-card"><b>34.1%</b><span>of the 372 employees working overtime left, against 12.2% of the 899 who do not. A chi-square test gives 81.78 on one degree of freedom, p about 1.5 × 10⁻¹⁹.</span></div>
-      <div class="stat-card"><b>27.7%</b><span>of the 555 with no stock options left, against 11.0% of the 508 at the first level.</span></div>
-      <div class="stat-card"><b>69.1%</b><span>of the 175 in their first year left, against 4.3% of the 486 past seven years.</span></div>
+      <div class="stat-card"><b>34.1%</b><span data-i18n="stat1">of the 372 employees working overtime left, against 12.2% of the 899 who do not. A chi-square test gives 81.78 on one degree of freedom, p about 1.5 × 10⁻¹⁹.</span></div>
+      <div class="stat-card"><b>27.7%</b><span data-i18n="stat2">of the 555 with no stock options left, against 11.0% of the 508 at the first level.</span></div>
+      <div class="stat-card"><b>69.1%</b><span data-i18n="stat3">of the 175 in their first year left, against 4.3% of the 486 past seven years.</span></div>
     </div>
 
     <div class="panels">
       <div class="panel">
-        <h3>The strongest rule the data gives</h3>
-        <p class="small">Association rules over five conditions, keeping only rules that hold for at least 5% of the file, the same cut the notebook uses.</p>
-        <p style="font-size:1.12rem;color:var(--ink);margin:8px 0 6px">First year and no stock options &rarr; left</p>
-        <p class="small">79.4% of the 102 employees who match those two conditions left. That is 81 of the 1,271, 6.4% of the file, and a lift of 4.26 over the base rate. No other rule that clears the 5% cut comes close.</p>
-        <p class="small">The rule names a group, not a cause. It says where to look first.</p>
+        <h3 data-i18n="ruleTitle">The strongest rule the data gives</h3>
+        <p class="small" data-i18n="ruleLede">Association rules over five conditions, keeping only rules that hold for at least 5% of the file, the same cut the notebook uses.</p>
+        <p style="font-size:1.12rem;color:var(--ink);margin:8px 0 6px" data-i18n="ruleName">First year and no stock options &rarr; left</p>
+        <p class="small" data-i18n="ruleBody">79.4% of the 102 employees who match those two conditions left. That is 81 of the 1,271, 6.4% of the file, and a lift of 4.26 over the base rate. No other rule that clears the 5% cut comes close.</p>
+        <p class="small" data-i18n="ruleNote">The rule names a group, not a cause. It says where to look first.</p>
       </div>
       <div class="panel">
-        <h3>Three groups the file falls into</h3>
-        <p class="small">k-means on the five numeric columns, k=3, silhouette 0.339.</p>
+        <h3 data-i18n="clusterTitle">Three groups the file falls into</h3>
+        <p class="small" data-i18n="clusterLede">k-means on the five numeric columns, k=3, silhouette 0.339.</p>
         <div class="models" style="grid-template-columns:1fr;gap:8px">
-          <div class="model"><b>Cluster 1, youngest, 662 employees</b><span>29.9% left</span><i>average age 24.2, 3.3 years at the company</i></div>
-          <div class="model"><b>Cluster 0, higher paid, 169 employees</b><span>10.7% left</span><i>average age 37.8, average salary $322,226</i></div>
-          <div class="model"><b>Cluster 2, long-tenured, 440 employees</b><span>4.8% left</span><i>average age 34.8, 8.4 years at the company</i></div>
+          <div class="model"><b data-i18n="c1name">Cluster 1, youngest, 662 employees</b><span>29.9%</span><i data-i18n="c1note">average age 24.2, 3.3 years at the company</i></div>
+          <div class="model"><b data-i18n="c2name">Cluster 0, higher paid, 169 employees</b><span>10.7%</span><i data-i18n="c2note">average age 37.8, average salary $322,226</i></div>
+          <div class="model"><b data-i18n="c3name">Cluster 2, long-tenured, 440 employees</b><span>4.8%</span><i data-i18n="c3note">average age 34.8, 8.4 years at the company</i></div>
         </div>
       </div>
     </div>
 
-    <h3 style="margin-top:26px;color:var(--ink);font-size:1.2rem">Four things to do</h3>
+    <h3 style="margin-top:26px;color:var(--ink);font-size:1.2rem" data-i18n="actionsTitle">Four things to do</h3>
     <ol class="actions">
-      <li><b>Put the effort into the first year.</b> 69.1% of first-year employees left, against 4.3% of those past seven years.</li>
-      <li><b>Treat overtime as a warning sign, not a habit.</b> 34.1% against 12.2%, and the chi-square test says the gap is real.</li>
-      <li><b>Give stock options where the budget allows.</b> 27.7% of employees with none left, against 11.0% at the first level.</li>
-      <li><b>Work the tree's list, not the whole workforce.</b> At the notebook's cut it catches 51 of the 59 leavers and flags 43 of the 259 who stayed: a short list HR can actually work through.</li>
+      <li data-i18n-html="a1"><b>Put the effort into the first year.</b> 69.1% of first-year employees left, against 4.3% of those past seven years.</li>
+      <li data-i18n-html="a2"><b>Treat overtime as a warning sign, not a habit.</b> 34.1% against 12.2%, and the chi-square test says the gap is real.</li>
+      <li data-i18n-html="a3"><b>Give stock options where the budget allows.</b> 27.7% of employees with none left, against 11.0% at the first level.</li>
+      <li data-i18n-html="a4"><b>Work the tree's list, not the whole workforce.</b> At the notebook's cut it catches 51 of the 59 leavers and flags 43 of the 259 who stayed: a short list HR can actually work through.</li>
     </ol>
 
     <div class="limits">
-      <h3>What this cannot tell you</h3>
+      <h3 data-i18n="limitsTitle">What this cannot tell you</h3>
       <ul>
-        <li>These are associations in one company's records, not causes. Nothing here shows that the promotion gap makes people leave.</li>
-        <li>1,271 of the 1,470 employees are in the model. The rest have no usable review record, and nothing here describes them.</li>
-        <li>The test set holds 59 leavers, and one depth-4 tree moves from 0.931 to 0.0 on a single input. The scores order people usefully; they are not calibrated probabilities.</li>
-        <li>Salary is skewed and one cluster is a small group of 169 very high earners, so averages across clusters say little about a typical employee.</li>
+        <li data-i18n="l1">These are associations in one company's records, not causes. Nothing here shows that the promotion gap makes people leave.</li>
+        <li data-i18n="l2">1,271 of the 1,470 employees are in the model. The rest have no usable review record, and nothing here describes them.</li>
+        <li data-i18n="l3">The test set holds 59 leavers, and one depth-4 tree moves from 0.931 to 0.0 on a single input. The scores order people usefully; they are not calibrated probabilities.</li>
+        <li data-i18n="l4">Salary is skewed and one cluster is a small group of 169 very high earners, so averages across clusters say little about a typical employee.</li>
       </ul>
     </div>
 
     <div class="foot">
-      <span>Data Mining course project, December 2026. Every number here comes from HR_attrition_final.ipynb run on the three CSV files in the repository.</span>
-      <span><a href="case.html">The written case</a> · <a href="dashboard.html">Dashboard</a> · <a href="notebook.html">Notebook</a></span>
+      <span data-i18n="footNote">Data Mining course project, December 2026. Every number here comes from HR_attrition_final.ipynb run on the three CSV files in the repository.</span>
+      <span><a href="case.html" data-i18n="footCase">The written case</a> · <a href="dashboard.html">Dashboard</a> · <a href="notebook.html">Notebook</a></span>
     </div>
   </section>
 
 </div>
 
-<script src="assets/play-data.js?v=3"></script>
-<script src="assets/round.js?v=3"></script>
+<script src="assets/play-data.js?v=4"></script>
+<script src="assets/round.js?v=4"></script>
 </body>
 </html>
