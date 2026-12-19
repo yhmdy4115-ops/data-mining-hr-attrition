@@ -440,3 +440,22 @@ ol.actions li b { color: var(--ink); }
   body::before { animation: none; }
   .card.enter, .phase, .verdict.show, .cell.pop { animation: none; }
 }
+
+/* ---------- right-to-left: the Arabic page ---------- */
+
+[dir="rtl"] body { line-height: 1.75; }
+[dir="rtl"] p, [dir="rtl"] .lede { line-height: 1.85; }
+[dir="rtl"] .card::after { inset: 0 0 0 auto; }
+[dir="rtl"] .attr dt, [dir="rtl"] .attr dd { text-align: right; }
+[dir="rtl"] .matrix, [dir="rtl"] .readouts { direction: ltr; }
+[dir="rtl"] .trail ol { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] ol.actions { padding-left: 0; padding-right: 22px; }
+[dir="rtl"] .limits {
+  border-left: 0;
+  border-right: 3px solid var(--warm);
+  border-radius: 12px 0 0 12px;
+}
+[dir="rtl"] .slider-box { direction: ltr; }
+[dir="rtl"] .slider-box .ticks { direction: rtl; }
+[dir="rtl"] .name { letter-spacing: 0; }
+[dir="rtl"] .verdict .line, [dir="rtl"] .verdict .note { text-align: right; }
