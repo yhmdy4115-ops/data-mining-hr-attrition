@@ -8,7 +8,7 @@
 <title>Dashboard: employee attrition, from the notebook</title>
 <meta name="description" content="Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="head.css?v=1">
+<link rel="stylesheet" href="head.css?v=2">
 <link rel="stylesheet" href="dashboard.css?v=4">
 <script>document.documentElement.className += ' js';</script>
 </head>
@@ -21,7 +21,7 @@
       <a href="index.html">Play the round</a>
       <a href="case.html">The case file</a>
       <a href="notebook.html">Notebook</a>
-      <a href=""></a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
       <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">Repository</a>
     </nav>
     <div class="controls" role="group" aria-label="Display">
@@ -42,12 +42,8 @@
   <div class="nav-tools" role="group" aria-label="Section list">
     <button type="button" class="tool-btn" id="nav-toggle" aria-expanded="true" aria-controls="nav" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span class="tool-label nav-label-hide">Hide list</span><span class="tool-label nav-label-show">Show list</span></button>
   </div>
-  <p class="nav-title">Dashboard</p>
+  <p class="nav-title">On this page</p>
   <ol>
-    <li class="nav-back"><a href="case.html"><span aria-hidden="true">&larr;</span>The case study</a></li>
-    <li class="nav-play"><a href="index.html"><span aria-hidden="true">&#9654;</span>Play the round</a></li>
-    <li class="nav-ext"><a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span>Repository</a></li>
-    <li><a href="notebook.html"><span aria-hidden="true">&rarr;</span>The notebook</a></li>
     <li><a href="#data"><span>1</span>The data</a></li>
     <li><a href="#models"><span>2</span>The models</a></li>
     <li><a href="#why"><span>3</span>Why they leave</a></li>
@@ -56,15 +52,6 @@
     <li><a href="#limits"><span>6</span>The limits</a></li>
   </ol>
 </nav>
-<div class="float-bar">
-  <div class="float-tool float-theme" role="group" aria-label="Theme">
-    <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between light and dark"><span class="tool-glyph" aria-hidden="true">&#9681;</span><span class="tool-label label-for-light">Light</span><span class="tool-label label-for-dark">Dark</span></button>
-  </div>
-  <div class="float-tool float-lang" role="group" aria-label="Language">
-    <button type="button" class="tool-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch language"><span class="tool-label label-for-en" lang="ar" dir="rtl">العربية</span><span class="tool-label label-for-ar">English</span></button>
-  </div>
-</div>
-
 <button type="button" id="nav-show" hidden aria-controls="nav" aria-expanded="false" aria-label="Section list"><span class="tool-glyph" aria-hidden="true">&#9776;</span><span>Sections</span></button>
 
 <main>
