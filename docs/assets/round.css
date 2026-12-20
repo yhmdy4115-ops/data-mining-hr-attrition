@@ -795,3 +795,10 @@ ol.actions li b { color: var(--ink); }
 #p-brief .trail { margin-bottom: 6px; }
 #p-brief .start-row { margin-top: 6px; }
 #p-brief .lede { margin-bottom: var(--s3); }
+
+/* ---------- RTL fixes on the header and the entrance ---------- */
+[dir="rtl"] .top { flex-direction: row-reverse; }
+[dir="rtl"] .brand { align-items: flex-end; }
+[dir="rtl"] .brand b { letter-spacing: 0; }
+[dir="rtl"] #p-brief .lede { font-size: 0.97rem; line-height: 1.6; }
+[dir="rtl"] #p-brief .howcard p, [dir="rtl"] #p-brief .voice p { font-size: 0.82rem; line-height: 1.55; }
