@@ -386,3 +386,49 @@ section { padding: var(--s8) 0 var(--s3); }
 
 /* a section jumped to from the contents strip must clear the sticky strip */
 main > section, #try { scroll-margin-top: calc(var(--head-h) + 140px); }
+
+
+/* ---------- header: one list of the pages, the current one marked ---------- */
+.links a { background-image: none; padding: 6px 10px; border-radius: 8px; color: var(--muted); }
+.links a:hover, .links a:focus-visible { color: var(--ink-strong); background: rgba(69, 168, 255, 0.12); }
+.links a[aria-current="page"] { color: var(--ink-strong); background: rgba(69, 168, 255, 0.10); }
+
+/* ---------- this page's own section list, fixed on the left ---------- */
+@media (min-width: 900px) {
+  .toc {
+    position: fixed;
+    top: var(--head-h);
+    left: 0;
+    bottom: 0;
+    width: 212px;
+    margin: 0;
+    padding: 18px 10px 24px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    overflow-y: auto;
+    background: var(--panel);
+    border-top: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+    z-index: 45;
+  }
+  .toc::before {
+    content: "On this page";
+    display: block;
+    padding: 2px 12px 10px;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .toc a { border: 0; border-radius: 8px; padding: 7px 12px; white-space: normal; font-size: 0.87rem; }
+  .toc a:hover, .toc a:focus-visible { background: rgba(69, 168, 255, 0.08); }
+  .toc a.active { background: rgba(69, 168, 255, 0.14); color: var(--ink-strong); }
+  main { margin: 0 0 0 212px; max-width: 1040px; padding: 0 40px 90px; }
+  main > section, #try { scroll-margin-top: calc(var(--head-h) + 24px); }
+  [dir="rtl"] .toc { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--rule); }
+  [dir="rtl"] main { margin-left: 0; margin-right: 212px; }
+}
