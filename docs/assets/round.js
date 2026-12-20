@@ -20,9 +20,28 @@
       themeDark: 'Dark',
       themeAria: 'Switch between light and dark',
 
-      briefKicker: 'One company, 1,470 employees',
+      briefKicker: 'Twelve employees, twelve calls',
       briefTitle: 'You are the HR manager',
-      briefLede: 'Twelve employees come to your desk one at a time, with the numbers the record holds on each of them. Call every one of them before you see what happened. Your calls build a confusion matrix as you go. When the round ends, you take the tree\u2019s scores for the 318 employees in the test set and move the cut that decides who gets flagged.',
+      briefLede: 'A company\u2019s HR record holds 1,271 employees. Twelve of them are about to come to your desk, one at a time, each with the same six facts the record keeps on them. You make one decision per person: will they still be here next year, or will they leave? You call it before you see what happened, and then you find out.',
+      step1Title: 'Read the record',
+      step1Body: 'Six lines per person: age, role and pay, years at the company, years since the last promotion, overtime, the profit share, the trainings taken, the distance from home.',
+      step2Title: 'Call it',
+      step2Body: 'Leaves or stays. No hints and no score while you decide. Both buttons are the same size, because the record does not favour either answer.',
+      step3Title: 'See why',
+      step3Body: 'After each call the answer opens in two halves: what the model read in this person, and what the record says about the people who share those facts.',
+      voiceTreeTitle: 'The tree',
+      voiceTreeBody: 'A decision tree trained on 953 of the 1,271 employees. It asks a chain of yes/no questions about the same facts on the card and lands in a group of similar people. The share of leavers in that group is its answer.',
+      voiceRecordTitle: 'The record',
+      voiceRecordBody: 'The 1,271 rows themselves. For any fact on the card, the record says how many people shared it and how many of them left. That is the check on the model, and on your own call.',
+      startNote: 'Twelve calls, about four minutes. You can leave and come back to the same place.',
+      closingTitle: 'What you just did',
+      closing1: 'You called twelve employees the tree was never trained on, and you saw each answer only after you had committed to your own.',
+      closing2a: 'On these twelve you got',
+      closing2b: 'right, and the tree got',
+      closing2c: '.',
+      closing3: 'Twelve people is a small sample. On all 318 in the test set the tree calls 84.0% correctly and catches 51 of the 59 leavers at the 0.5 cut.',
+      meansTitle: 'What it means',
+      meansBody: 'A model is not right or wrong in the abstract. It turns a probability into a yes at some cut, and moving that cut trades one mistake for the other: lower it and you catch more leavers while flagging more people who would have stayed. The next screen is that dial, on the tree\u2019s own scores.',
       fact1: 'employees in the record',
       fact2: 'left after integration and cleaning, with 37 features each',
       fact3: 'of them left: 18.6% of the record',
@@ -181,9 +200,28 @@
       themeDark: 'غامق',
       themeAria: 'بدّل بين الفاتح والغامق',
 
-      briefKicker: 'شركة واحدة، 1,470 موظف',
+      briefKicker: '12 موظف، 12 قرار',
       briefTitle: 'انت مدير الـ HR',
-      briefLede: '12 موظف هيجيلك واحد ورا التاني، وكل واحد معاه الأرقام اللي السجل عارفها عنه. قرر في كل واحد قبل ما تشوف حصل إيه، وقراراتك هتتجمّع في confusion matrix قدامك على طول. ولما الجولة تخلص، هتاخد درجات الـ tree على 318 موظف في الـ test set وتحرّك الـ threshold اللي بيحدد مين يتعمله flag.',
+      briefLede: 'داتا شركة فيها 1,271 موظف. 12 منهم هيقعدوا قصادك واحد ورا التاني، وكل واحد معاه نفس الـ 6 حقائق اللي الداتا محتفظة بيها عنه. قرارك لكل واحد: هيفضل في الشركة السنة الجاية ولا هيسيب؟ بتقرر قبل ما تشوف اللي حصل، وبعدها تعرف.',
+      step1Title: 'اقرأ الداتا',
+      step1Body: '6 سطور لكل واحد: السن، الوظيفة والمرتب، سنين في الشركة، سنين من آخر ترقية، الأوفر تايم، حصة الأرباح، التدريبات اللي خدها، والبعد عن الشغل.',
+      step2Title: 'قرر',
+      step2Body: 'هيسيب ولا هيفضل. مفيش تلميحات ولا نتيجة وانت بتقرر. الزرارين بنفس الحجم، لأن الداتا مش بترجّح إجابة على التانية.',
+      step3Title: 'اعرف ليه',
+      step3Body: 'بعد كل قرار الإجابة بتفتح على جزئين: الـ model شاف إيه في الشخص ده، والداتا بتقول إيه عن الناس اللي عندها نفس الحقائق.',
+      voiceTreeTitle: 'الـ tree',
+      voiceTreeBody: 'decision tree اتدرب على 953 من الـ 1,271 موظف. بيسأل سلسلة أسئلة بـ yes/no على نفس الحقائق اللي على الكارت وبيوصل لمجموعة ناس شبه بعض. نسبة اللي سابوا في المجموعة دي هي إجابته.',
+      voiceRecordTitle: 'الداتا',
+      voiceRecordBody: 'الـ 1,271 صف نفسهم. لأي حقيقة على الكارت، الداتا بتقول كام واحد كان عنده الحقيقة دي وكام واحد فيهم ساب. دي المراجعة على الـ model وعلى قرارك انت كمان.',
+      startNote: '12 قرار، حوالي 4 دقايق. تقدر تخرج وترجع تكمل من نفس المكان.',
+      closingTitle: 'اللي عملته دلوقتي',
+      closing1: 'قررت في 12 موظف الـ tree ما اتدربش عليهم، وكل إجابة شفتها بعد ما تكون قررت انت.',
+      closing2a: 'في الـ 12 دول جبت',
+      closing2b: 'صح، والـ tree جاب',
+      closing2c: '.',
+      closing3: '12 واحد عينة صغيرة. على الـ 318 كلهم في الـ test set الـ tree بيجيب 84.0% صح وبيمسك 51 من الـ 59 اللي سابوا عند حد 0.5.',
+      meansTitle: 'ده معناه إيه',
+      meansBody: 'الـ model مش صح أو غلط في الفراغ. هو بيحوّل احتمال لإجابة عند حد معين، ولما تحرّك الحد ده بتستبدل غلطة بغلطة: لو نزّلته هتمسك ناس أكتر هتسيب وبتعلّم على ناس كانوا هيفضلوا. الشاشة الجاية هي العجلة دي، على درجات الـ tree نفسها.',
       fact1: 'موظف في السجل',
       fact2: 'فضلوا بعد الدمج والتنضيف، وكل واحد فيهم 37 feature',
       fact3: 'منهم سابوا: 18.6% من السجل',
@@ -609,6 +647,13 @@
 
   function finish() {
     paintResult();
+    var mine = 0, theirs = 0;
+    for (var i = 0; i < N; i++) {
+      if (calls[i] === TRI[i].y) mine++;
+      if ((TRI[i].p >= 0.5 ? 1 : 0) === TRI[i].y) theirs++;
+    }
+    id('c-you').textContent = mine;
+    id('c-tree').textContent = theirs;
     phase('p-result');
   }
 

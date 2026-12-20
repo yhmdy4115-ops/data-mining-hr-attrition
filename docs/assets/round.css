@@ -662,3 +662,96 @@ ol.actions li b { color: var(--ink); }
 #card .verdict { padding: var(--s3); }
 #card .verdict .half p { font-size: 0.84rem; line-height: 1.45; }
 #card .verdict #next { padding: 10px var(--s5); }
+
+/* ---------- the entrance: a real screen, not a caption ---------- */
+
+#p-brief .lede { max-width: 78ch; }
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  margin: var(--s5) 0 var(--s4);
+}
+.step {
+  position: relative;
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border-top: 2px solid var(--decide);
+}
+.step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--s2);
+  border-radius: 999px;
+  background: var(--decide-soft);
+  color: var(--decide);
+  font-size: var(--t-small);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.step b { display: block; margin-bottom: 4px; font-size: 1.02rem; color: var(--ink); font-weight: 750; }
+.step p { margin: 0; font-size: var(--t-small); line-height: 1.55; color: var(--text); }
+
+.voices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+.voice {
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--well);
+}
+.voice b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--decide);
+  font-weight: 700;
+}
+.voice p { margin: 0; font-size: var(--t-small); line-height: 1.55; color: var(--text); }
+
+#p-brief .facts { margin: var(--s4) 0; gap: var(--s2); }
+#p-brief .fact { padding: var(--s3) var(--s3); }
+#p-brief .fact b { font-size: 1.35rem; }
+#p-brief .fact span { font-size: 0.8rem; line-height: 1.4; }
+#p-brief .trail { margin-bottom: var(--s4); }
+
+.start-row { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; margin: 0; }
+.start-note { font-size: var(--t-small); color: var(--muted); }
+
+/* ---------- the ending: what he did, what it means ---------- */
+
+.closing {
+  margin-top: var(--s5);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.closing h3 {
+  margin: 0 0 var(--s3);
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--decide);
+  font-weight: 700;
+}
+.closing-list { margin: 0; padding-left: 18px; }
+.closing-list li { font-size: var(--t-small); line-height: 1.6; color: var(--text); margin-bottom: 6px; }
+.closing-list b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.closing p { margin: 0; font-size: var(--t-small); line-height: 1.6; color: var(--text); }
+
+@media (max-width: 900px) {
+  .how, .voices { grid-template-columns: 1fr; }
+}
