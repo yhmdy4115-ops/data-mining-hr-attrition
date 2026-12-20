@@ -133,7 +133,9 @@ body {
   transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
 }
 .links a:hover, .links a:focus-visible { color: var(--ink); border-color: var(--decide); }
-.links a[aria-current="page"] { color: var(--ink); border-color: var(--decide); }
+.links a { border-bottom: 0; padding: 6px 10px; border-radius: 8px; }
+.links a:hover, .links a:focus-visible { border-color: transparent; background: rgba(69, 168, 255, 0.12); }
+.links a[aria-current="page"] { color: var(--ink-strong); background: rgba(69, 168, 255, 0.10); }
 
 .controls {
   display: flex;
