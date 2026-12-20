@@ -383,3 +383,6 @@ section { padding: var(--s8) 0 var(--s3); }
   .score-inputs { grid-template-columns: minmax(0, 1fr); }
   #try .panel { padding: var(--s4); }
 }
+
+/* a section jumped to from the contents strip must clear the sticky strip */
+main > section, #try { scroll-margin-top: calc(var(--head-h) + 84px); }
