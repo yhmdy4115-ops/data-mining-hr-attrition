@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);var p=new URLSearchParams(location.search).get('lang');var l=p||localStorage.getItem('dm-lang')||'en';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css?v=13">
+<link rel="stylesheet" href="assets/round.css?v=14">
 </head>
 <body>
 
@@ -34,15 +34,37 @@
 
   <!-- ===================== 1. brief ===================== -->
   <section id="p-brief" class="phase" style="margin-top:30px">
-    <p class="kicker" data-i18n="briefKicker">One company, 1,470 employees</p>
+    <p class="kicker" data-i18n="briefKicker">Twelve employees, twelve calls</p>
     <h2 data-i18n="briefTitle">You are the HR manager</h2>
-    <p class="lede" data-i18n="briefLede">Twelve employees come to your desk one at a time, with the numbers the record holds on each of them. Call every one of them before you see what happened. Your calls build a confusion matrix as you go. When the round ends, you take the tree's scores for the 318 employees in the test set and move the cut that decides who gets flagged.</p>
+    <p class="lede" data-i18n="briefLede">A company's HR record holds 1,271 employees. Twelve of them are about to come to your desk, one at a time, each with the same six facts the record keeps on them. You make one decision per person: will they still be here next year, or will they leave? You call it before you see what happened, and then you find out.</p>
 
-    <div class="facts">
-      <div class="fact"><b>1,470</b><span data-i18n="fact1">employees in the record</span></div>
-      <div class="fact"><b>1,271</b><span data-i18n="fact2">left after integration and cleaning, with 37 features each</span></div>
-      <div class="fact"><b>237</b><span data-i18n="fact3">of them left: 18.6% of the record</span></div>
-      <div class="fact"><b>12</b><span data-i18n="fact4">employees in this round, drawn from the test set</span></div>
+    <div class="how">
+      <div class="step">
+        <span class="step-n">1</span>
+        <b data-i18n="step1Title">Read the record</b>
+        <p data-i18n="step1Body">Six lines per person: age, role and pay, years at the company, years since the last promotion, overtime, the profit share, the trainings taken, the distance from home.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">2</span>
+        <b data-i18n="step2Title">Call it</b>
+        <p data-i18n="step2Body">Leaves or stays. No hints and no score while you decide. Both buttons are the same size, because the record does not favour either answer.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">3</span>
+        <b data-i18n="step3Title">See why</b>
+        <p data-i18n="step3Body">After each call the answer opens in two halves: what the model read in this person, and what the record says about the people who share those facts.</p>
+      </div>
+    </div>
+
+    <div class="voices">
+      <div class="voice">
+        <b data-i18n="voiceTreeTitle">The tree</b>
+        <p data-i18n="voiceTreeBody">A decision tree trained on 953 of the 1,271 employees. It asks a chain of yes/no questions about the same facts on the card and lands in a group of similar people. The share of leavers in that group is its answer.</p>
+      </div>
+      <div class="voice">
+        <b data-i18n="voiceRecordTitle">The record</b>
+        <p data-i18n="voiceRecordBody">The 1,271 rows themselves. For any fact on the card, the record says how many people shared it and how many of them left. That is the check on the model, and on your own call.</p>
+      </div>
     </div>
 
     <details class="trail">
@@ -58,7 +80,10 @@
       </div>
     </details>
 
-    <button type="button" class="btn primary" id="start" data-i18n="startBtn">Start the round</button>
+    <p class="start-row">
+      <button type="button" class="btn primary" id="start" data-i18n="startBtn">Start the round</button>
+      <span class="start-note" data-i18n="startNote">Twelve calls, about four minutes. You can leave and come back to the same place.</span>
+    </p>
   </section>
 
   <!-- ===================== 2. the calls ===================== -->
@@ -150,6 +175,17 @@
         </div>
         <p class="small" style="margin-top:12px" data-i18n="modelsNote">Twelve people is a small sample. On the whole test set the tree calls 84.0% correctly and catches 51 of the 59 leavers; the round is there to make that trade-off visible, not to settle it.</p>
       </div>
+    </div>
+
+    <div class="closing">
+      <h3 data-i18n="closingTitle">What you just did</h3>
+      <ul class="closing-list">
+        <li data-i18n="closing1">You called twelve employees the tree was never trained on, and you saw each answer only after you had committed to your own.</li>
+        <li><span data-i18n="closing2a">On these twelve you got</span> <b id="c-you">—</b> <span data-i18n="closing2b">right, and the tree got</span> <b id="c-tree">—</b><span data-i18n="closing2c">.</span></li>
+        <li data-i18n="closing3">Twelve people is a small sample. On all 318 in the test set the tree calls 84.0% correctly and catches 51 of the 59 leavers at the 0.5 cut.</li>
+      </ul>
+      <h3 style="margin-top:22px" data-i18n="meansTitle">What it means</h3>
+      <p data-i18n="meansBody">A model is not right or wrong in the abstract. It turns a probability into a yes at some cut, and moving that cut trades one mistake for the other: lower it and you catch more leavers while flagging more people who would have stayed. The next screen is that dial, on the tree's own scores.</p>
     </div>
 
     <p style="margin-top:24px"><button type="button" class="btn primary" id="to-lab" data-i18n="toLab">Now move the threshold</button></p>
@@ -272,6 +308,6 @@
 </div>
 
 <script src="assets/play-data.js?v=6"></script>
-<script src="assets/round.js?v=12"></script>
+<script src="assets/round.js?v=14"></script>
 </body>
 </html>
