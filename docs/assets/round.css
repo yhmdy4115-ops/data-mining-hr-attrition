@@ -653,3 +653,12 @@ ol.actions li b { color: var(--ink); }
 #card .verdict .half p { font-size: 0.88rem; line-height: 1.5; }
 #card .verdict #next { width: 100%; margin-top: var(--s3) !important; padding: var(--s3) var(--s5); }
 #card.answered .ask { margin-bottom: var(--s2); font-size: 1.05rem; }
+
+/* the question stays on screen while the answer sits under it */
+#card.answered .ask { display: block; }
+#card.answered .read-list li { padding: 5px 10px; }
+#card.answered .read-list .sent { font-size: 0.88rem; }
+#p-call h2 { font-size: clamp(1.35rem, 1.9vw, 1.6rem); }
+#card .verdict { padding: var(--s3); }
+#card .verdict .half p { font-size: 0.84rem; line-height: 1.45; }
+#card .verdict #next { padding: 10px var(--s5); }
