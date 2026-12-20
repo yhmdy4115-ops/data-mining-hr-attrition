@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);var p=new URLSearchParams(location.search).get('lang');var l=p||localStorage.getItem('dm-lang')||'en';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css?v=11">
+<link rel="stylesheet" href="assets/round.css?v=12">
 </head>
 <body>
 
@@ -81,6 +81,12 @@
             <button type="button" class="btn leave" id="b-leave"><span data-i18n="leaveBtn">Will leave</span></button>
             <button type="button" class="btn stay" id="b-stay"><span data-i18n="stayBtn">Will stay</span></button>
           </div>
+          <div class="verdict" id="verdict">
+            <p class="line" id="verdict-line"></p>
+            <p class="note" id="verdict-note"></p>
+            <p class="note dim" id="verdict-leaf"></p>
+            <button type="button" class="btn ghost" id="next" style="margin-top:10px">Next employee</button>
+          </div>
         </div>
       </div>
 
@@ -106,12 +112,6 @@
           <div class="readout"><span>recall</span><b id="r-rec">—</b></div>
         </div>
         <div class="dots" id="dots"></div>
-          <div class="verdict" id="verdict">
-            <p class="line" id="verdict-line"></p>
-            <p class="note" id="verdict-note"></p>
-            <p class="note dim" id="verdict-leaf"></p>
-            <button type="button" class="btn ghost" id="next" style="margin-top:10px">Next employee</button>
-          </div>
       </aside>
     </div>
   </section>
@@ -272,6 +272,6 @@
 </div>
 
 <script src="assets/play-data.js?v=6"></script>
-<script src="assets/round.js?v=10"></script>
+<script src="assets/round.js?v=12"></script>
 </body>
 </html>
