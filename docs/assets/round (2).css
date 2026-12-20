@@ -582,3 +582,83 @@ ol.actions li b { color: var(--ink); }
 #p-call .choices .btn { padding: var(--s3) var(--s5); }
 #p-call .verdict { margin-top: var(--s3); padding: var(--s3) var(--s4); }
 #p-call .verdict .line { font-size: 1rem; margin-bottom: 6px; }
+
+/* answered: the question has been answered, so the card drops it and the
+   next button stays on screen */
+#card.answered .ask { display: none; }
+#card.answered .verdict { margin-top: var(--s3); }
+#p-call .verdict .note { font-size: var(--t-small); margin-bottom: 6px; }
+#p-call .verdict #next { margin-top: 6px !important; }
+
+/* ---------- the verdict: two halves, and the board it belongs to ---------- */
+
+/* the matrix column is one board, not loose parts floating on the page */
+.side {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--s4) var(--s4) var(--s5);
+}
+.side .matrix-head { margin-bottom: var(--s3); }
+.side .dots { margin-top: var(--s4); }
+.side.flash { animation: boardflash 0.7s var(--ease) both; }
+@keyframes boardflash {
+  0% { border-color: var(--decide); box-shadow: 0 0 0 1px var(--decide), 0 18px 40px -26px var(--decide); }
+  100% { border-color: var(--line-2); box-shadow: none; }
+}
+
+#p-call .verdict {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+}
+.verdict .line { font-size: var(--t-lead); font-weight: 700; }
+.verdict .half { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.verdict .half:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.verdict .half-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--decide);
+}
+.verdict .half p { margin: 0; color: var(--text); line-height: 1.6; }
+.verdict .half p b { color: var(--ink); font-weight: 650; }
+
+/* the answer lives in the board, next to the matrix it changes */
+.side .verdict { margin-top: var(--s4); background: var(--well); }
+.side .verdict .line { font-size: 1.05rem; }
+.side .verdict .half p { font-size: var(--t-small); }
+.side .verdict #next { width: 100%; margin-top: var(--s3) !important; }
+
+/* answered: the six facts fold into two columns so the answer fits beside them */
+#card.answered .read-list { grid-template-columns: 1fr 1fr; gap: 6px; }
+#card.answered .read-list li { padding: 6px 10px; }
+#card.answered .read-list .sent { font-size: 0.92rem; }
+#card.answered .read-list .tag { display: none; }
+@media (max-width: 900px) { #card.answered .read-list { grid-template-columns: 1fr; } }
+
+/* the answer sits under the question, in the left column, filling the space
+   the two buttons leave when they go away */
+#card .verdict {
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--well);
+  border: 1px solid var(--line-2);
+}
+#card .verdict .line { font-size: 1.02rem; margin: 0 0 var(--s2); }
+#card .verdict .half { margin-top: var(--s3); padding-top: var(--s3); }
+#card .verdict .half-label { margin-bottom: 2px; }
+#card .verdict .half p { font-size: 0.88rem; line-height: 1.5; }
+#card .verdict #next { width: 100%; margin-top: var(--s3) !important; padding: var(--s3) var(--s5); }
+#card.answered .ask { margin-bottom: var(--s2); font-size: 1.05rem; }
+
+/* the question stays on screen while the answer sits under it */
+#card.answered .ask { display: block; }
+#card.answered .read-list li { padding: 5px 10px; }
+#card.answered .read-list .sent { font-size: 0.88rem; }
+#p-call h2 { font-size: clamp(1.35rem, 1.9vw, 1.6rem); }
+#card .verdict { padding: var(--s3); }
+#card .verdict .half p { font-size: 0.84rem; line-height: 1.45; }
+#card .verdict #next { padding: 10px var(--s5); }
