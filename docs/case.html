@@ -19,7 +19,6 @@
     <nav class="links" aria-label="Site">
       <a href="index.html">Play the round</a>
       <a href="case.html" aria-current="page">The case file</a>
-      <a href="dashboard.html">Dashboard</a>
       <a href="notebook.html">Notebook</a>
       <a href="https://github.com/yhmdy4115-ops/data-mining-hr-attrition" target="_blank" rel="noopener">Repository</a>
     </nav>
@@ -427,6 +426,27 @@ plt.<span class="tok-call">show</span>()</code></pre>
     </table>
   </div>
 
+  <div class="table-wrap">
+    <table>
+      <caption>The full list: the ten strongest inputs, out of the 37 features</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col" class="n">Importance</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Years since last promotion</td><td class="n">0.485</td></tr>
+        <tr><td>Training gap</td><td class="n">0.103</td></tr>
+        <tr><td>Works overtime</td><td class="n">0.096</td></tr>
+        <tr><td>Trainings taken</td><td class="n">0.089</td></tr>
+        <tr><td>Trainings offered</td><td class="n">0.063</td></tr>
+        <tr><td>Job satisfaction</td><td class="n">0.042</td></tr>
+        <tr><td>Years at the company</td><td class="n">0.036</td></tr>
+        <tr><td>Distance from home</td><td class="n">0.030</td></tr>
+        <tr><td>Manager rating</td><td class="n">0.030</td></tr>
+        <tr><td>Relationship satisfaction</td><td class="n">0.021</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <p>One employee scored through the tree: 27 years old, two years at the company, promoted last year, no overtime, one of two trainings taken. The tree predicts this person leaves, with probability 0.931. Change the trainings taken to zero and the same tree answers stayed at 0.0. One input moves the answer from 0.93 to 0.00, which is worth knowing before a score like this is used on a real person.</p>
 <figure class="code-panel">
   <figcaption class="code-head"><span class="code-lang">Python</span><span class="code-file">HR_attrition_final.ipynb</span></figcaption>
@@ -640,6 +660,13 @@ table</code></pre>
       </tbody>
     </table>
   </div>
+
+  <figure>
+    <div class="scroll-x">
+      <img src="assets/dash-pca.png" alt="Scatter plot of the employees on the first two principal components, coloured yellow for leavers and purple for stayers. The leavers sit mostly on the low side of the first component.">
+    </div>
+    <figcaption>PCA on the five numeric columns: the two components keep 69.9% of the variance, 47.0% and 22.9%. The leavers sit at the low end of the first component rather than in a cloud of their own.</figcaption>
+  </figure>
 
   <figure>
     <div class="scroll-x">
