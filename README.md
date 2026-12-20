@@ -35,7 +35,7 @@ The deliverable is the whole chain, not only a model: the notebook that runs it 
 - [What the analysis concludes](#what-the-analysis-concludes)
 - [The team](#the-team)
 - [What is in the repository](#what-is-in-the-repository)
-- [The site and the dashboard](#the-site-and-the-dashboard)
+- [The site](#the-site)
 - [Running it](#running-it)
 
 ## The data
@@ -242,25 +242,18 @@ The limits are part of the result, not a footnote.
 - `requirements.txt` - pinned versions of streamlit, pandas, numpy, scikit-learn and mlxtend.
 - `docs/index.html` - the case study site, one page in eleven sections.
 - `docs/style.css` - the styles for that page.
-- `docs/dashboard.html` - the dashboard: the notebook's charts and tables on one screen, in five sections.
-- `docs/dashboard.css` - the styles for the dashboard.
 - `docs/assets/score.js` - the fitted tree exported as splits and leaf values and evaluated in the browser, so the site can score an employee with no server behind it.
-- `docs/assets/*.png` - the charts the site and the dashboard show: salary, the tree, the confusion matrix, attrition by factor, the clusters, the rules, the PCA plot.
+- `docs/assets/*.png` - the charts the site shows: the tree, the confusion matrix, attrition by factor, the clusters, the rules and the PCA plot.
 - `docs/notebook.html` and `docs/assets/notebook.js` - the notebook page, which runs the same notebook cell by cell in the browser.
 - `Employee.csv`, `HR_merged_Data_raw.csv`, `HR_merged_Data_clean.csv` - the three tables the notebook reads.
 
-## The site and the dashboard
+## The site
 
-Both are served from the `docs/` folder in this repository by GitHub Pages, which publishes that folder at the addresses below.
+The site is served from the `docs/` folder in this repository by GitHub Pages, which publishes that folder at the address below.
 
 - Case study: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/
-- Dashboard: https://yhmdy4115-ops.github.io/data-mining-hr-attrition/dashboard.html
 
-![The dashboard](docs/assets/dash-salary.png)
-
-The dashboard's salary view: the same figures the notebook produces, at full size.
-
-The case study walks the five stages, shows the three models compared, lets you score an employee in the browser with the exported tree, and lists what the analysis cannot tell you. The dashboard is the same material arranged for reading at a glance, with the charts at full size.
+The case study walks the five stages, shows the three models compared, lets you score an employee in the browser with the exported tree, and lists what the analysis cannot tell you. The notebook page runs the same notebook cell by cell in the browser, and the round turns the case into something you play.
 
 ## Running it
 
