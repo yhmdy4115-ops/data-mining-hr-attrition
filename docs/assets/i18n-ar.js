@@ -31,7 +31,6 @@
  "Limits": "الحدود",
  "Files": "الملفات",
  "Team": "الفريق",
- "Dashboard": "لوحة العرض",
  "Data Mining course project": "مشروع مقرر تنقيب البيانات",
  "Employee attrition: who leaves, and why": "تسرّب الموظفين: من يغادر، ولماذا",
  "One company's HR records, taken through the five KDD stages, to answer two questions: who is likely to leave, and what in the record says so before they do.": "سجلات الموارد البشرية لشركة واحدة، مأخوذة عبر مراحل KDD الخمس، للإجابة عن سؤالين: من المرجّح أن يغادر، وما الذي يقوله السجل قبل أن يغادر.",
@@ -207,7 +206,6 @@
  "The models": "النماذج",
  "The segments": "المجموعات",
  "The limits": "الحدود",
- "Dashboard: the notebook on one screen": "لوحة العرض: الدفتر في شاشة واحدة",
  "Every chart and table from HR_attrition_final.ipynb, grouped by the question it answers: the data, the models, why people leave, the segments, and what this cannot tell you.": "كل رسم وجدول من HR_attrition_final.ipynb، مجموعة بحسب السؤال الذي تجيب عنه: البيانات، والنماذج، ولماذا يغادر الناس، والمجموعات، وما لا يمكن لهذا أن يقوله.",
  "On a phone the wide charts scroll sideways.": "على الهاتف تُمرَّر الرسوم العريضة أفقياً.",
  "employees in the record": "موظفاً في السجل",
@@ -392,20 +390,12 @@
   "index": [
    "Employee attrition: who leaves, and why",
    "تسرّب الموظفين: من يغادر، ولماذا"
-  ],
-  "dashboard": [
-   "Dashboard: employee attrition, from the notebook",
-   "لوحة العرض: تسرّب الموظفين من الدفتر"
   ]
  },
  "description": {
   "index": [
    "A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.",
    "دراسة حالة في تنقيب البيانات على 1,470 سجل موظف: من المرجّح أن يغادر، وما الذي يقوله سجله قبل ذلك."
-  ],
-  "dashboard": [
-   "Every chart and table from the attrition notebook on one page: the data, the three models, why people leave, the segments and the limits.",
-   "كل رسم وجدول من دفتر التسرّب في صفحة واحدة: البيانات، والنماذج الثلاثة، ولماذا يغادر الناس، والمجموعات، والحدود."
   ]
  }
 };
@@ -533,7 +523,7 @@
         translatePath(ar);
       }
       observe(ar);
-      var page = /dashboard/.test(location.pathname) ? 'dashboard' : 'index';
+      var page = 'index';
       document.title = ar ? META.title[page][1] : META.title[page][0];
       var d = document.querySelector('meta[name="description"]');
       if (d) d.setAttribute('content', ar ? META.description[page][1] : META.description[page][0]);
