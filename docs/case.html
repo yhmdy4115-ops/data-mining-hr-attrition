@@ -290,6 +290,73 @@ plt.<span class="tok-call">show</span>()</code></pre>
   <button class="code-toggle" type="button" aria-expanded="false">Show all 43 lines</button>
 </figure>
 
+
+  <!-- how far apart two people are: the five distances on the same pair -->
+  <style>
+  #distances { margin: 26px 0 8px; border: 1px solid var(--rule); border-radius: 14px; padding: 22px 24px 18px; background: rgba(255,255,255,0.015); }
+  #distances .dz-kick { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  #distances .dz-say { font-size: 1rem; line-height: 1.6; color: var(--text); max-width: 70ch; margin: 0 0 16px; }
+  #distances .dz-people { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  #distances .dz-person { flex: 1 1 240px; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; background: rgba(69,168,255,.04); }
+  #distances .dz-person b { display: block; font-size: .95rem; color: var(--ink-strong); margin-bottom: 4px; }
+  #distances .dz-person span { display: block; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+  #distances .dz-row { display: grid; grid-template-columns: 128px 1fr 74px; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-radius: 8px; padding: 7px 8px; cursor: pointer; font: inherit; text-align: left; color: var(--text); }
+  #distances .dz-row:hover { background: rgba(69,168,255,.07); }
+  #distances .dz-row[aria-pressed="true"] { background: rgba(69,168,255,.13); }
+  #distances .dz-name { font-size: .88rem; color: var(--muted); }
+  #distances .dz-row[aria-pressed="true"] .dz-name { color: var(--ink-strong); font-weight: 600; }
+  #distances .dz-track { height: 9px; border-radius: 5px; background: rgba(255,255,255,.06); overflow: hidden; }
+  #distances .dz-bar { height: 100%; border-radius: 5px; background: linear-gradient(90deg, rgba(69,168,255,.55), #45a8ff); width: 0; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  #distances .dz-row[aria-pressed="true"] .dz-bar { background: linear-gradient(90deg, rgba(69,168,255,.8), #7cc4ff); }
+  #distances .dz-val { font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--ink-strong); text-align: right; font-weight: 600; }
+  #distances .dz-note { margin: 14px 0 0; padding: 12px 14px; border-left: 2px solid var(--cool, #45a8ff); background: rgba(69,168,255,.05); border-radius: 0 8px 8px 0; font-size: .92rem; line-height: 1.6; color: var(--text); min-height: 58px; }
+  #distances .dz-src { margin: 10px 0 0; font-size: .76rem; color: var(--dim-2, var(--muted)); }
+  @media (max-width: 620px) {
+    #distances { padding: 18px 16px 14px; }
+    #distances .dz-row { grid-template-columns: 96px 1fr 58px; gap: 8px; }
+  }
+  </style>
+  <div id="distances">
+    <p class="dz-kick">The same two people, five ways of measuring the gap</p>
+    <p class="dz-say">Every column is z-scored before any distance is taken, so a difference of 1 is one standard deviation and all five numbers sit on one scale. Pick a measure to see what it is actually saying.</p>
+    <div class="dz-people">
+      <div class="dz-person"><b>Leonelle S.</b><span>30 years old, $102,059, 10 years at the company, 9 since the last promotion, 27 km from home.</span></div>
+      <div class="dz-person"><b>Leonerd A.</b><span>38 years old, $157,718, 10 years at the company, 10 since the last promotion, 23 km from home.</span></div>
+    </div>
+    <div class="dz-rows" role="group" aria-label="Distance measures">
+      <button class="dz-row" type="button" data-k="euclid" data-v="1.249" aria-pressed="true"><span class="dz-name">Euclidean</span><span class="dz-track"><span class="dz-bar" data-w="56"></span></span><span class="dz-val">1.249</span></button>
+      <button class="dz-row" type="button" data-k="manhattan" data-v="2.226" aria-pressed="false"><span class="dz-name">Manhattan</span><span class="dz-track"><span class="dz-bar" data-w="100"></span></span><span class="dz-val">2.226</span></button>
+      <button class="dz-row" type="button" data-k="minkowski3" data-v="1.093" aria-pressed="false"><span class="dz-name">Minkowski p=3</span><span class="dz-track"><span class="dz-bar" data-w="49"></span></span><span class="dz-val">1.093</span></button>
+      <button class="dz-row" type="button" data-k="supremum" data-v="1.024" aria-pressed="false"><span class="dz-name">Chebyshev</span><span class="dz-track"><span class="dz-bar" data-w="46"></span></span><span class="dz-val">1.024</span></button>
+      <button class="dz-row" type="button" data-k="cosine" data-v="0.985" aria-pressed="false"><span class="dz-name">Cosine</span><span class="dz-track"><span class="dz-bar" data-w="44"></span></span><span class="dz-val">0.985</span></button>
+    </div>
+    <p class="dz-note" id="dz-note">Euclidean, 1.249: the straight line between the two profiles once every column is on the same z-scale. It is the default, and it is the one the neighbours and the clusters were built on.</p>
+    <p class="dz-src">All five computed on the cleaned file (1,271 employees, z-scored per column); the two rows are Leonelle S. and Leonerd A. from HR_merged_Data_clean.csv.</p>
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById('distances'); if(!box) return;
+    var note=document.getElementById('dz-note');
+    var txt={
+      euclid:'Euclidean, 1.249: the straight line between the two profiles once every column is on the same z-scale. It is the default, and it is the one the neighbours and the clusters were built on.',
+      manhattan:'Manhattan, 2.226: add up the gaps column by column, without letting a big gap and a small one cancel. It reads larger than Euclidean here because five columns each contribute a little.',
+      minkowski3:'Minkowski with p = 3, 1.093: the same recipe as Euclidean, but a single large gap counts for more. It sits between Euclidean and Chebyshev, which is exactly what the exponent is for.',
+      supremum:'Chebyshev, 1.024: forget the total and take only the single worst column. Here the widest gap is about one standard deviation, on one feature alone.',
+      cosine:'Cosine, 0.985: not a distance but an angle. The two profiles point in almost the same direction, so the measure calls them near-identical even though their totals differ.'
+    };
+    var rows=[].slice.call(box.querySelectorAll('.dz-row'));
+    rows.forEach(function(r){
+      r.addEventListener('click',function(){
+        rows.forEach(function(o){o.setAttribute('aria-pressed', o===r ? 'true':'false');});
+        note.textContent=txt[r.getAttribute('data-k')];
+      });
+    });
+    requestAnimationFrame(function(){
+      box.querySelectorAll('.dz-bar').forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
+    });
+  })();
+  </script>
+
 </section>
 
 <section id="tree">
