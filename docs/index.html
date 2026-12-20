@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);var p=new URLSearchParams(location.search).get('lang');var l=p||localStorage.getItem('dm-lang')||'en';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css?v=16">
+<link rel="stylesheet" href="assets/round.css?v=17">
 </head>
 <body>
 
@@ -39,17 +39,17 @@
     <p class="lede" data-i18n="briefLede">A company's HR record holds 1,271 employees. Twelve of them are about to come to your desk, one at a time, each with the same six facts the record keeps on them. You make one decision per person: will they still be here next year, or will they leave? You call it before you see what happened, and then you find out.</p>
 
     <div class="how">
-      <div class="step">
+      <div class="howcard">
         <span class="step-n">1</span>
         <b data-i18n="step1Title">Read the record</b>
         <p data-i18n="step1Body">Six lines per person: age, role and pay, years at the company, years since the last promotion, overtime, the profit share, the trainings taken, the distance from home.</p>
       </div>
-      <div class="step">
+      <div class="howcard">
         <span class="step-n">2</span>
         <b data-i18n="step2Title">Call it</b>
         <p data-i18n="step2Body">Leaves or stays. No hints and no score while you decide. Both buttons are the same size, because the record does not favour either answer.</p>
       </div>
-      <div class="step">
+      <div class="howcard">
         <span class="step-n">3</span>
         <b data-i18n="step3Title">See why</b>
         <p data-i18n="step3Body">After each call the answer opens in two halves: what the model read in this person, and what the record says about the people who share those facts.</p>
@@ -315,6 +315,6 @@
 </div>
 
 <script src="assets/play-data.js?v=6"></script>
-<script src="assets/round.js?v=16"></script>
+<script src="assets/round.js?v=17"></script>
 </body>
 </html>
