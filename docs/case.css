@@ -385,4 +385,4 @@ section { padding: var(--s8) 0 var(--s3); }
 }
 
 /* a section jumped to from the contents strip must clear the sticky strip */
-main > section, #try { scroll-margin-top: calc(var(--head-h) + 84px); }
+main > section, #try { scroll-margin-top: calc(var(--head-h) + 140px); }
