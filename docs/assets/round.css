@@ -638,3 +638,18 @@ ol.actions li b { color: var(--ink); }
 #card.answered .read-list .sent { font-size: 0.92rem; }
 #card.answered .read-list .tag { display: none; }
 @media (max-width: 900px) { #card.answered .read-list { grid-template-columns: 1fr; } }
+
+/* the answer sits under the question, in the left column, filling the space
+   the two buttons leave when they go away */
+#card .verdict {
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--well);
+  border: 1px solid var(--line-2);
+}
+#card .verdict .line { font-size: 1.02rem; margin: 0 0 var(--s2); }
+#card .verdict .half { margin-top: var(--s3); padding-top: var(--s3); }
+#card .verdict .half-label { margin-bottom: 2px; }
+#card .verdict .half p { font-size: 0.88rem; line-height: 1.5; }
+#card .verdict #next { width: 100%; margin-top: var(--s3) !important; padding: var(--s3) var(--s5); }
+#card.answered .ask { margin-bottom: var(--s2); font-size: 1.05rem; }
