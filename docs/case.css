@@ -188,8 +188,7 @@ section li { margin-bottom: 8px; }
 
 body { font-size: var(--t-body); }
 
-main > header .kicker,
-section .sec-num {
+main > header .kicker {
   display: inline-block;
   padding: 4px var(--s3);
   border-radius: 999px;
@@ -211,6 +210,10 @@ main > header h1 {
 }
 main > header .lede { font-size: var(--t-lead); line-height: 1.65; }
 
+/* the section number stays a large ghost behind the heading, now in the
+   decide colour rather than a second grey */
+section .sec-num { color: transparent; -webkit-text-stroke: 1.5px rgba(76, 194, 255, 0.26); }
+
 section > h2 {
   font-size: var(--t-title);
   font-weight: 800;
@@ -231,4 +234,152 @@ section { padding: var(--s8) 0 var(--s3); }
 .rise.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .rise { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===========================================================
+   The live scoring block on the case page.
+
+   Two columns that line up: the six inputs on a real grid on the
+   left, the answer and the tree's path on the right. Nothing
+   overlaps, and below 980px the answer moves under the inputs.
+   =========================================================== */
+
+#try .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.92fr);
+  gap: var(--s6);
+  align-items: stretch;
+  margin: var(--s5) 0 var(--s6);
+  padding: var(--s5);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: visible;
+}
+
+.score-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3) var(--s4);
+  align-content: start;
+  min-width: 0;
+}
+
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field label {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--muted);
+  font-weight: 600;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+  background: rgba(6, 11, 22, 0.9);
+  border: 1px solid var(--rule-strong);
+  border-radius: 9px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--decide);
+  box-shadow: 0 0 0 3px var(--decide-soft);
+}
+[data-theme="light"] .field input,
+[data-theme="light"] .field select { background: #ffffff; color: #0b1120; }
+
+.score-inputs .gap-line {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.score-inputs .gap-line strong { color: var(--decide); font-variant-numeric: tabular-nums; }
+
+#score-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--decide);
+  background: var(--decide-soft);
+  border: 1px solid rgba(76, 194, 255, 0.45);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+#score-form button:hover { background: var(--decide); color: #04101c; }
+
+#try .output {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: var(--s5);
+  border-left: 1px solid var(--rule);
+}
+.out-label {
+  margin: 0 0 6px;
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+}
+.out-num {
+  display: block;
+  font-size: clamp(2.6rem, 4.2vw, 3.4rem);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+.out-line {
+  margin: var(--s2) 0 var(--s4);
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--ink-strong);
+}
+.path-title {
+  margin: 0 0 var(--s2);
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--decide);
+}
+.path { margin: 0; padding-left: 1.1em; font-size: 0.9rem; line-height: 1.55; color: var(--text); }
+.path li { margin-bottom: 6px; }
+.path li.leaf { color: var(--muted); }
+
+@media (max-width: 980px) {
+  #try .panel { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  #try .output {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--s4);
+  }
+}
+@media (max-width: 560px) {
+  .score-inputs { grid-template-columns: minmax(0, 1fr); }
+  #try .panel { padding: var(--s4); }
 }

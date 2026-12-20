@@ -8,7 +8,7 @@
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="case.css?v=2">
+<link rel="stylesheet" href="case.css?v=4">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 <main>
 
 <header>
-  <p class="kicker">Data Mining course project</p>
+  <p class="kicker">The case file</p>
   <h1>Employee attrition: who leaves, and why</h1>
   <p class="lede">One company's HR records, taken through the five KDD stages, to answer two questions: who is likely to leave, and what in the record says so before they do.</p>
   <p class="repo-link"><a href="index.html"><span class="ext" aria-hidden="true">&#9654;</span>Play the round: call twelve employees yourself</a></p>
@@ -346,37 +346,35 @@ importance.<span class="tok-call">head</span>(<span class="tok-number">10</span>
   <p class="say">The same tree, running in this page: move one input and the answer changes.</p>
 
   <div class="panel">
-    <form id="score-form" class="controls" autocomplete="off">
-      <div class="row">
+    <form id="score-form" class="score-inputs" autocomplete="off">
+      <div class="field">
         <label for="in-ysp">Years since last promotion</label>
         <input type="number" id="in-ysp" min="0" max="20" step="1" value="1">
       </div>
-      <div class="row">
+      <div class="field">
         <label for="in-yac">Years at the company</label>
         <input type="number" id="in-yac" min="0" max="40" step="1" value="2">
       </div>
-      <div class="row two">
-        <div>
-          <label for="in-offered">Trainings offered</label>
-          <input type="number" id="in-offered" min="0" max="6" step="1" value="2">
-        </div>
-        <div>
-          <label for="in-taken">Trainings taken</label>
-          <input type="number" id="in-taken" min="0" max="6" step="1" value="1">
-        </div>
+      <div class="field">
+        <label for="in-offered">Trainings offered</label>
+        <input type="number" id="in-offered" min="0" max="6" step="1" value="2">
       </div>
-      <p class="gap-line">Training gap: <strong id="gap-readout">1</strong></p>
-      <div class="row">
+      <div class="field">
+        <label for="in-taken">Trainings taken</label>
+        <input type="number" id="in-taken" min="0" max="6" step="1" value="1">
+      </div>
+      <div class="field">
         <label for="in-overtime">Works overtime</label>
         <select id="in-overtime">
           <option value="no" selected>No</option>
           <option value="yes">Yes</option>
         </select>
       </div>
-      <div class="row">
+      <div class="field">
         <label for="in-education">Education level, 1 to 5</label>
         <input type="number" id="in-education" min="1" max="5" step="1" value="3">
       </div>
+      <p class="gap-line">Training gap: <strong id="gap-readout">1</strong></p>
       <button type="button" id="reset-row">Back to the notebook example</button>
     </form>
 
