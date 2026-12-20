@@ -780,3 +780,11 @@ ol.actions li b { color: var(--ink); }
 #p-brief .how { margin: var(--s4) 0 var(--s3); }
 #p-brief .voices { margin-bottom: var(--s3); }
 #p-brief .trail { margin-bottom: var(--s3); }
+#p-brief .step b, #p-brief .voice b { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+#p-brief .step b { color: var(--ink); }
+#p-brief .voice b { color: var(--decide); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+#p-brief .how { margin: var(--s3) 0 var(--s2); }
+#p-brief .voices { margin-bottom: var(--s2); }
+#p-brief .facts { margin: var(--s2) 0 var(--s3); }
+#p-brief .trail { margin-bottom: var(--s2); }
+#p-brief .start-row { margin-top: var(--s2); }
