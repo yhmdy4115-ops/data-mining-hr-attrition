@@ -7,7 +7,7 @@
 <script>(function(){try{var t=localStorage.getItem('dm-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);var p=new URLSearchParams(location.search).get('lang');var l=p||localStorage.getItem('dm-lang')||'en';document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <title>The round: employee attrition</title>
 <meta name="description" content="Play the HR round: call twelve employees, watch the confusion matrix fill, then move the threshold on the tree's scores for 318 test employees.">
-<link rel="stylesheet" href="assets/round.css?v=15">
+<link rel="stylesheet" href="assets/round.css?v=16">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
   </header>
 
   <!-- ===================== 1. brief ===================== -->
-  <section id="p-brief" class="phase" style="margin-top:30px">
+  <section id="p-brief" class="phase" style="margin-top:10px">
     <p class="kicker" data-i18n="briefKicker">Twelve employees, twelve calls</p>
     <h2 data-i18n="briefTitle">You are the HR manager</h2>
     <p class="lede" data-i18n="briefLede">A company's HR record holds 1,271 employees. Twelve of them are about to come to your desk, one at a time, each with the same six facts the record keeps on them. You make one decision per person: will they still be here next year, or will they leave? You call it before you see what happened, and then you find out.</p>
@@ -65,6 +65,13 @@
         <b data-i18n="voiceRecordTitle">The record</b>
         <p data-i18n="voiceRecordBody">The 1,271 rows themselves. For any fact on the card, the record says how many people shared it and how many of them left. That is the check on the model, and on your own call.</p>
       </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>1,470</b><span data-i18n="fact1">employees in the record</span></div>
+      <div class="fact"><b>1,271</b><span data-i18n="fact2">after cleaning, 37 features each</span></div>
+      <div class="fact"><b>237</b><span data-i18n="fact3">left: 18.6% of the record</span></div>
+      <div class="fact"><b>12</b><span data-i18n="fact4">in this round, from the test set</span></div>
     </div>
 
     <details class="trail">
@@ -308,6 +315,6 @@
 </div>
 
 <script src="assets/play-data.js?v=6"></script>
-<script src="assets/round.js?v=15"></script>
+<script src="assets/round.js?v=16"></script>
 </body>
 </html>
