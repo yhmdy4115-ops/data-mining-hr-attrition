@@ -4,7 +4,6 @@
 
 body { padding-top: var(--head-h); }
 #nav { top: var(--head-h); height: calc(100vh - var(--head-h)); }
-.float-bar { display: none !important; }
 
 .site-head {
   position: fixed;
@@ -31,12 +30,15 @@ body { padding-top: var(--head-h); }
 
 .head-right { margin-left: auto; display: flex; align-items: center; gap: 22px; }
 .links { display: flex; gap: 20px; flex-wrap: wrap; }
+/* the shared underline rule from style.css makes the header look dated: drop it here */
+.links a, #nav a { background-image: none; }
 .links a {
   color: var(--muted); text-decoration: none; font-size: 0.9rem;
-  border-bottom: 1px solid transparent; padding-bottom: 2px;
-  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+  padding: 6px 10px; border-radius: 8px; margin: -6px -2px;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
 }
-.links a:hover, .links a:focus-visible { color: var(--ink-strong); border-color: var(--cool); }
+.links a:hover, .links a:focus-visible { color: var(--ink-strong); background: rgba(69, 168, 255, 0.12); }
+.links a[aria-current="page"] { color: var(--ink-strong); background: rgba(69, 168, 255, 0.10); }
 
 .controls { display: flex; align-items: center; gap: 6px; padding-left: 20px; border-left: 1px solid var(--rule); }
 .ctrl {
