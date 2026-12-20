@@ -8,7 +8,7 @@
 <title>Employee attrition: who leaves, and why</title>
 <meta name="description" content="A data mining case study on 1,470 employee records: which employees are likely to leave, and what in their record says so.">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="case.css?v=9">
+<link rel="stylesheet" href="case.css?v=10">
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
@@ -49,18 +49,55 @@
 </header>
 
 <nav class="toc" aria-label="Contents">
-  <a href="#question"><span>1</span>The question</a>
-  <a href="#data"><span>2</span>The data</a>
-  <a href="#kdd"><span>3</span>KDD stages</a>
-  <a href="#models"><span>4</span>Models</a>
-  <a href="#tree"><span>5</span>The tree</a>
-  <a href="#try"><span>6</span>Score an employee</a>
-  <a href="#why"><span>7</span>Why they leave</a>
-  <a href="#groups"><span>8</span>Groups and rules</a>
-  <a href="#actions"><span>9</span>Actions</a>
-  <a href="#limits"><span>10</span>Limits</a>
-  <a href="#files"><span>11</span>Files</a>
-  <a href="#team"><span>12</span>Team</a>
+  <p class="toc-title">On this page</p>
+  <details class="toc-card" data-for="question">
+    <summary><span class="toc-n">1</span><span class="toc-t">The question</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>Who leaves, and what in the record says so before they do.</p><a class="toc-go" href="#question">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="data">
+    <summary><span class="toc-n">2</span><span class="toc-t">The data</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>The three files, what was wrong with them, and the 1,271 employees left after cleaning.</p><a class="toc-go" href="#data">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="kdd">
+    <summary><span class="toc-n">3</span><span class="toc-t">KDD stages</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>The five stages the project ran through, and what each one produced.</p><a class="toc-go" href="#kdd">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="models">
+    <summary><span class="toc-n">4</span><span class="toc-t">Models</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>The tree, KNN and naive Bayes on one test set, and the five distances between two people.</p><a class="toc-go" href="#models">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="tree">
+    <summary><span class="toc-n">5</span><span class="toc-t">The tree</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>How it splits, which features it leans on, and how many leavers it catches.</p><a class="toc-go" href="#tree">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="try">
+    <summary><span class="toc-n">6</span><span class="toc-t">Score an employee</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>Move one input and watch the same tree answer again.</p><a class="toc-go" href="#try">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="why">
+    <summary><span class="toc-n">7</span><span class="toc-t">Why they leave</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>What the record says about the people who did leave.</p><a class="toc-go" href="#why">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="groups">
+    <summary><span class="toc-n">8</span><span class="toc-t">Groups and rules</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>K-means groups, the silhouette score, and the association rules.</p><a class="toc-go" href="#groups">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="actions">
+    <summary><span class="toc-n">9</span><span class="toc-t">Actions</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>What HR could do with this, and what a wrong call costs.</p><a class="toc-go" href="#actions">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="limits">
+    <summary><span class="toc-n">10</span><span class="toc-t">Limits</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>What this model cannot tell you.</p><a class="toc-go" href="#limits">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="files">
+    <summary><span class="toc-n">11</span><span class="toc-t">Files</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>The three data files and the notebook.</p><a class="toc-go" href="#files">Go to the section</a></div>
+  </details>
+  <details class="toc-card" data-for="team">
+    <summary><span class="toc-n">12</span><span class="toc-t">Team</span><span class="toc-chev" aria-hidden="true"></span></summary>
+    <div class="toc-body"><p>Who did what.</p><a class="toc-go" href="#team">Go to the section</a></div>
+  </details>
 </nav>
 
 <section id="question">
@@ -822,6 +859,6 @@ plt.<span class="tok-call">show</span>()</code></pre>
 <script src="assets/i18n-ar.js?v=4"></script>
 <script src="assets/ui.js?v=2"></script>
 <script>(function(){var r=document.querySelectorAll('main > section');if(!('IntersectionObserver' in window)){return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});for(var i=0;i<r.length;i++){r[i].classList.add('rise');o.observe(r[i]);}})();</script>
-<script>(function(){var links=[].slice.call(document.querySelectorAll('.toc a'));if(!links.length||!('IntersectionObserver' in window))return;var map={};links.forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);var s=id&&document.getElementById(id);if(s)map[id]=a;});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(l){l.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');});},{rootMargin:'-18% 0px -68% 0px'});Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();</script>
+<script>(function(){var cards=[].slice.call(document.querySelectorAll('.toc-card'));if(!cards.length||!('IntersectionObserver' in window))return;var map={};cards.forEach(function(c){var s=document.getElementById(c.getAttribute('data-for'));if(s)map[c.getAttribute('data-for')]=c;});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cards.forEach(function(c){c.classList.remove('active');});var c=map[e.target.id];if(c)c.classList.add('active');});},{rootMargin:'-18% 0px -68% 0px'});Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();</script>
 </body>
 </html>
