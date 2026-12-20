@@ -755,3 +755,28 @@ ol.actions li b { color: var(--ink); }
 @media (max-width: 900px) {
   .how, .voices { grid-template-columns: 1fr; }
 }
+
+/* the entrance fits one screen: the four numbers become one line of facts */
+#p-brief .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: var(--s3) 0;
+}
+#p-brief .fact {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+#p-brief .fact b { font-size: 1rem; color: var(--ink); }
+#p-brief .fact span { font-size: 0.8rem; margin: 0; color: var(--muted); }
+#p-brief h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); margin-bottom: var(--s2); }
+#p-brief .lede { font-size: 1.02rem; line-height: 1.55; }
+#p-brief .step, #p-brief .voice { padding: var(--s3) var(--s4); }
+#p-brief .step p, #p-brief .voice p { font-size: 0.84rem; line-height: 1.5; }
+#p-brief .how { margin: var(--s4) 0 var(--s3); }
+#p-brief .voices { margin-bottom: var(--s3); }
+#p-brief .trail { margin-bottom: var(--s3); }

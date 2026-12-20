@@ -22,7 +22,7 @@
 
       briefKicker: 'Twelve employees, twelve calls',
       briefTitle: 'You are the HR manager',
-      briefLede: 'A company\u2019s HR record holds 1,271 employees. Twelve of them are about to come to your desk, one at a time, each with the same six facts the record keeps on them. You make one decision per person: will they still be here next year, or will they leave? You call it before you see what happened, and then you find out.',
+      briefLede: 'A company\u2019s HR record holds 1,271 employees. Twelve of them come to your desk, one at a time, each with the same facts the record keeps on them. One decision per person: will they still be here next year, or will they leave?',
       step1Title: 'Read the record',
       step1Body: 'Six lines per person: age, role and pay, years at the company, years since the last promotion, overtime, the profit share, the trainings taken, the distance from home.',
       step2Title: 'Call it',
