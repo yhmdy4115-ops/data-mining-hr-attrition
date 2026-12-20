@@ -802,3 +802,5 @@ ol.actions li b { color: var(--ink); }
 [dir="rtl"] .brand b { letter-spacing: 0; }
 [dir="rtl"] #p-brief .lede { font-size: 0.97rem; line-height: 1.6; }
 [dir="rtl"] #p-brief .howcard p, [dir="rtl"] #p-brief .voice p { font-size: 0.82rem; line-height: 1.55; }
+[dir="rtl"] .brand b { line-height: 1.6; }
+[dir="rtl"] #p-brief .lede { line-height: 1.5; }
